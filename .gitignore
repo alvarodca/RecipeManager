@@ -1,2 +1,5 @@
 # Datasets
 *.csv
+
+# Environment file
+*.env
