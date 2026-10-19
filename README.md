@@ -1,5 +1,7 @@
 # RecipeManager
 
+Figma: https://www.figma.com/board/kjflXm2fqTwZvQAnga2pIf/RecipeManager-%E2%80%94-Next-Steps?node-id=0-1&p=f&t=xdaA49TeRLiyJd2q-0
+
 Following text is just a brief step by step of how the project should be made, more as a guideline. Changes can be made at any time.
 
 ## Question/Objective
