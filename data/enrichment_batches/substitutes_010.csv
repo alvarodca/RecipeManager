@@ -1,0 +1,102 @@
+ingredient,substitute,score
+lettuce,cabbage,0.7
+lettuce,napa cabbage,0.75
+lettuce,spinach,0.7
+lettuce,arugula,0.65
+lettuce,bok choy,0.6
+lima bean,butter bean,0.95
+lima bean,broad bean,0.8
+lima bean,cannellini bean,0.8
+lima bean,great northern bean,0.75
+lima bean,navy bean,0.75
+lime,lemon,0.9
+lime,orange,0.5
+lime,grapefruit,0.5
+lime juice,lemon juice,0.9
+lime juice,vinegar,0.5
+lime juice,orange juice,0.4
+linguine,fettuccine,0.95
+linguine,spaghetti,0.9
+linguine,noodle,0.7
+linguine,vermicelli,0.7
+linguine,farfalle,0.6
+lobster,crab,0.85
+lobster,shrimp,0.8
+lobster,monkfish,0.65
+lobster,seafood mix,0.6
+macaroni,penne,0.85
+macaroni,rigatoni,0.8
+macaroni,farfalle,0.75
+macaroni,paccheri,0.7
+macaroni,noodle,0.65
+mackerel,sardine,0.85
+mackerel,herring,0.85
+mackerel,tuna,0.75
+mackerel,salmon,0.7
+mackerel,trout,0.7
+mahleb,almond extract,0.7
+mahleb,almond paste,0.5
+mahleb,cardamom,0.5
+mahleb,almond,0.45
+mango,papaya,0.8
+mango,peach,0.8
+mango,apricot,0.7
+mango,pineapple,0.6
+maple syrup,syrup,0.85
+maple syrup,honey,0.8
+maple syrup,date molasses,0.65
+maple syrup,molasses,0.65
+maple syrup,simple syrup,0.6
+marjoram,oregano,0.9
+marjoram,thyme,0.8
+marjoram,summer savory,0.7
+marjoram,basil,0.65
+marjoram,sage,0.6
+marshmallow,meringue,0.5
+marshmallow,nougat,0.4
+marzipan,almond paste,0.9
+marzipan,pistachio paste,0.6
+marzipan,nougat,0.5
+marzipan,almond extract,0.5
+mascarpone,cream cheese,0.85
+mascarpone,ricotta,0.75
+mascarpone,sour cream,0.65
+mascarpone,quark,0.6
+mascarpone,cream,0.6
+mayonnaise,aioli,0.85
+mayonnaise,sour cream,0.7
+mayonnaise,yogurt,0.65
+meat,beef,0.9
+meat,pork,0.9
+meat,chicken,0.85
+meat,lamb,0.85
+meat,turkey,0.8
+meringue,marshmallow,0.5
+milk,cream,0.75
+milk,buttermilk,0.7
+milk,condensed milk,0.6
+milk,yogurt,0.6
+mincemeat,christmas pudding,0.7
+mincemeat,dried fruit,0.65
+mincemeat,raisin,0.6
+mincemeat,mixed peel,0.55
+mincemeat,jam,0.5
+mint,basil,0.7
+mint,tarragon,0.6
+mint,cilantro,0.5
+mint,parsley,0.5
+mixed berries,blackberry,0.8
+mixed berries,blueberry,0.8
+mixed berries,raspberry,0.8
+mixed berries,strawberry,0.8
+mixed berries,cranberry,0.6
+mixed fruit,dried fruit,0.8
+mixed fruit,raisin,0.7
+mixed fruit,mixed peel,0.7
+mixed fruit,candied peel,0.65
+mixed fruit,currant,0.65
+mixed grain,quinoa,0.8
+mixed grain,bulgur,0.75
+mixed grain,buckwheat,0.7
+mixed grain,freekeh,0.7
+mixed grain,rice,0.7

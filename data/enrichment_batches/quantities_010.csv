@@ -1,0 +1,187 @@
+recipe_id,ingredient,quantity,unit,importance
+52990,butter,200,g,0.7
+52990,sugar,200,g,0.7
+52990,flour,200,g,0.8
+52990,egg,4,piece,0.7
+52990,almond,50,g,0.5
+52990,sherry,100,ml,0.6
+52990,candied peel,85,g,0.6
+52990,cherry,85,g,0.6
+52990,raisin,250,g,1.0
+52990,currant,250,g,0.9
+52990,pecan,100,g,0.5
+52990,lemon,1,piece,0.3
+52990,mixed spice,1.5,tbsp,0.6
+52990,rose water,1.5,tbsp,0.4
+52990,vanilla,0.5,tsp,0.3
+52990,baking powder,0.5,tsp,0.4
+52788,butter,250,g,0.7
+52788,sugar,225,g,0.7
+52788,syrup,150,g,0.7
+52788,orange,1,piece,0.3
+52788,oat,500,g,1.0
+52788,christmas pudding,250,g,1.0
+52989,orange,3,piece,0.6
+52989,sugar,1,tbsp,0.3
+52989,orange liqueur,2,tbsp,0.5
+52989,christmas pudding,300,g,1.0
+52989,custard,500,g,0.8
+52989,mascarpone,250,g,0.7
+52989,cream,284,ml,0.7
+52989,almond,,to_taste,0.3
+52989,chocolate,,to_taste,0.2
+53283,garlic,4,piece,0.6
+53283,red chili,1,piece,0.5
+53283,cumin,1,tsp,0.6
+53283,paprika,1,tsp,0.6
+53283,black pepper,0.5,tsp,0.3
+53283,cayenne pepper,0.5,tsp,0.4
+53283,potato,908,g,1.0
+53283,tomato puree,1,tbsp,0.7
+53528,pork,4,piece,1.0
+53528,garlic,3,piece,0.5
+53528,mustard,,to_taste,0.4
+53528,cumin,1,tbsp,0.5
+53528,tomato,3,piece,0.8
+53528,onion,2,piece,0.7
+53528,cilantro,0.25,cup,0.4
+53528,black pepper,,to_taste,0.2
+53153,butter,50,g,0.6
+53153,vanilla,0.5,tsp,0.3
+53153,flour,250,g,1.0
+53153,baking powder,1,tsp,0.4
+53153,oil,1,l,0.5
+53153,bread,2,piece,0.3
+53153,chocolate,200,g,0.8
+53153,cream,100,ml,0.6
+53153,milk,100,ml,0.5
+53153,syrup,3,tbsp,0.4
+53153,sugar,100,g,0.6
+53153,cinnamon,2,tsp,0.5
+53116,butter,100,g,0.7
+53116,milk,200,ml,0.6
+53116,flour,500,g,1.0
+53116,yeast,1.5,tsp,0.7
+53116,cardamom,1,tsp,0.5
+53116,sugar,1,tbsp,0.5
+53116,egg,2,piece,0.6
+53116,cinnamon,2,tbsp,1.0
+53462,flour,250,g,1.0
+53462,butter,180,g,0.8
+53462,sugar,115,g,0.8
+53462,egg,1,piece,0.6
+53462,cinnamon,2,tsp,0.9
+52840,clam,1.5,kg,1.0
+52840,butter,50,g,0.5
+52840,bacon,150,g,0.7
+52840,onion,1,piece,0.6
+52840,thyme,,to_taste,0.3
+52840,bay leaf,1,piece,0.3
+52840,flour,1,tbsp,0.4
+52840,milk,150,ml,0.6
+52840,cream,150,ml,0.7
+52840,potato,2,piece,0.8
+52840,parsley,,to_taste,0.2
+53154,chorizo,50,g,0.8
+53154,onion,1,piece,0.6
+53154,garlic,1,piece,0.5
+53154,parsley,,to_taste,0.3
+53154,vegetable stock,200,ml,0.6
+53154,tomato,400,g,0.7
+53154,butter bean,400,g,0.9
+53154,vinegar,1,tsp,0.3
+53154,clam,600,g,1.0
+53154,bread,,to_taste,0.3
+52988,almond,50,g,0.5
+52988,apple,2,piece,0.6
+52988,candied peel,200,g,0.7
+52988,nutmeg,1,piece,0.4
+52988,raisin,1,kg,1.0
+52988,flour,140,g,0.7
+52988,breadcrumb,100,g,0.7
+52988,sugar,100,g,0.7
+52988,egg,3,piece,0.6
+52988,brandy,2,tbsp,0.5
+52988,butter,250,g,0.7
+53555,potato,600,g,1.0
+53555,asparagus,150,g,0.6
+53555,chive,,to_taste,0.3
+53555,onion,1,piece,0.5
+53555,radish,8,piece,0.5
+53555,cream,0.5,cup,0.7
+53555,mayonnaise,0.5,cup,0.8
+53555,mustard,2,tsp,0.5
+53555,sugar,1,tsp,0.3
+53555,vinegar,1,tbsp,0.5
+53555,black pepper,,to_taste,0.2
+53343,oil,2,tbsp,0.3
+53343,onion,1,piece,0.6
+53343,garlic,2,piece,0.5
+53343,beef,454,g,0.9
+53343,pork,454,g,0.9
+53343,summer savory,1,tsp,0.4
+53343,black pepper,,to_taste,0.2
+53343,clove,0.5,tsp,0.4
+53343,nutmeg,0.5,tsp,0.4
+53343,bay leaf,1,piece,0.3
+53343,beef stock,1,cup,0.5
+53343,potato,1,piece,0.6
+53343,shortcrust pastry,4,piece,1.0
+53343,egg,1,piece,0.4
+53446,semolina,120,g,1.0
+53446,butter,60,g,0.7
+53446,egg,1,piece,0.7
+53446,nutmeg,,to_taste,0.3
+53446,beef stock,1,l,1.0
+53446,parsley,,to_taste,0.2
+53524,milk,4,cup,0.8
+53524,cornstarch,1,cup,0.9
+53524,coconut,0.5,cup,1.0
+53524,cinnamon,2,piece,0.5
+53524,condensed milk,1,piece,0.8
+53524,vanilla,0.5,tsp,0.3
+53524,sugar,0.33,cup,0.7
+53524,butter,1,tbsp,0.4
+53477,butter,2,tbsp,0.5
+53477,egg yolk,10,piece,1.0
+53477,sugar,100,g,0.8
+53477,milk,300,ml,0.8
+53477,coconut,50,g,1.0
+53477,vanilla,1,tsp,0.3
+53037,butter,,to_taste,0.4
+53037,pork,2,piece,1.0
+53037,bacon,4,piece,0.7
+53037,potato,2,piece,0.7
+53037,carrot,1,piece,0.6
+53037,swede,0.5,piece,0.5
+53037,cabbage,0.5,piece,0.5
+53037,bay leaf,1,piece,0.3
+53037,cider,100,ml,0.9
+53037,chicken stock,100,g,0.6
+53561,egg,12,piece,1.0
+53561,mayonnaise,7,tbsp,0.8
+53561,mustard,1,tsp,0.5
+53561,black pepper,,to_taste,0.2
+53561,paprika,,to_taste,0.3
+53561,chive,,to_taste,0.3
+53561,cod,,to_taste,1.0
+53523,cornstarch,1.5,cup,0.9
+53523,tapioca,0.25,cup,0.7
+53523,feta,1,cup,1.0
+53523,farmer cheese,1,cup,1.0
+53523,egg,1,piece,0.6
+53523,baking powder,0.5,tsp,0.4
+53523,sugar,2,tbsp,0.5
+53523,milk,5,tbsp,0.5
+53526,potato,5,piece,1.0
+53526,tomato,1,cup,0.7
+53526,onion,0.33,cup,0.6
+53526,scallion,0.33,cup,0.6
+53526,garlic,1,piece,0.5
+53526,cumin,0.5,tsp,0.5
+53526,sazon,0.5,tsp,0.5
+53526,black pepper,0.25,tsp,0.3
+53526,beef,227,g,0.9
+53526,egg,1,piece,0.5
+53526,flour,0.25,cup,0.5
+53526,milk,0.25,cup,0.4

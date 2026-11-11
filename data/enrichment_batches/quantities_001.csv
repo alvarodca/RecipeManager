@@ -1,0 +1,150 @@
+recipe_id,ingredient,quantity,unit,importance
+53276,mascarpone,100,g,0.7
+53276,yogurt,50,g,0.6
+53276,sugar,25,g,0.4
+53276,orange blossom water,2,tbsp,0.3
+53276,meringue,1,piece,0.8
+53276,apricot,3,piece,1
+53276,turkish delight,2,piece,1
+53276,almond,25,g,0.3
+53276,mint,4,piece,0.1
+53439,cornstarch,1,cup,1
+53439,water,1.25,cup,0.5
+53334,arepa,2,piece,1
+53334,banana,1,piece,0.7
+53334,black bean,1,piece,0.7
+53334,salsa,1,piece,0.6
+53334,meat,2,kg,1
+53334,tomato,1,piece,0.4
+53334,black pepper,,to_taste,0.1
+53329,beef,500,g,1
+53329,onion,1,piece,0.5
+53329,bell pepper,1,piece,0.5
+53329,garlic,2,piece,0.4
+53329,cumin,1,tsp,0.3
+53329,oregano,1,tsp,0.3
+53329,paprika,1,tsp,0.3
+53329,beef stock,1,l,0.5
+53329,cheese,200,g,0.8
+53329,oil,,to_taste,0.2
+53392,puff pastry,5,piece,1
+53392,sugar,100,g,0.8
+53392,cinnamon,0.5,tsp,0.4
+53392,cardamom,0.5,piece,0.3
+53392,lime,1,piece,0.3
+53406,fig,4,piece,1
+53406,walnut,4,piece,0.9
+53406,sugar,60,g,0.6
+53156,oil,2,tbsp,0.3
+53156,pork,800,g,0.8
+53156,black pudding,150,g,0.7
+53156,bacon,100,g,0.6
+53156,onion,1,piece,0.4
+53156,bell pepper,2,piece,0.4
+53156,tomato,1,piece,0.4
+53156,garlic,8,piece,0.4
+53156,paprika,4,tsp,0.4
+53156,chili flakes,0.5,tsp,0.3
+53156,white bean,200,g,0.6
+53156,chicken stock,1.5,l,0.5
+53156,thyme,6,piece,0.2
+53156,rice,375,g,1
+53156,lemon juice,1,piece,0.3
+53147,shrimp,24,piece,0.9
+53147,onion,1,piece,0.4
+53147,bay leaf,1,piece,0.2
+53147,saffron,,to_taste,0.5
+53147,rice,450,g,1
+53147,tomato puree,2,tsp,0.4
+53147,white wine,200,ml,0.5
+53147,seafood stock,650,ml,0.6
+53147,squid,3,piece,0.8
+53522,rice,1,cup,1
+53522,cinnamon,4,piece,0.5
+53522,milk,4,cup,0.9
+53522,butter,2,tbsp,0.4
+53522,vanilla,2,tbsp,0.4
+53522,sugar,1,cup,0.7
+53522,condensed milk,336,g,0.7
+53133,beef,2,kg,1
+53133,chorizo,4,piece,0.8
+53133,blood sausage,2,piece,0.7
+53278,eggplant,2,piece,1
+53278,bread,3,piece,0.8
+53278,hummus,300,g,1
+53278,walnut,100,g,0.5
+53278,parsley,40,g,0.3
+53278,tomato,200,g,0.5
+53278,lemon,0.5,piece,0.3
+53278,oil,,to_taste,0.2
+53267,eggplant,1,piece,1
+53267,couscous,140,g,1
+53267,vegetable stock,225,g,0.5
+53267,tomato,200,g,0.5
+53267,mint,,to_taste,0.3
+53267,goat cheese,100,g,0.7
+53267,lemon,0.5,piece,0.3
+53099,beef,500,g,1
+53099,beet,100,g,0.7
+53099,naan,2,piece,0.8
+53099,arugula,50,g,0.4
+53099,sour cream,4,tbsp,0.5
+53425,water,1,cup,0.4
+53425,tapioca,3,tbsp,1
+53425,milk,392,g,0.8
+53425,sugar,2,tbsp,0.5
+53425,banana,3,cup,1
+53127,almond,3,cup,1
+53127,egg white,4,piece,0.8
+53127,sugar,4,cup,0.9
+53127,lemon juice,0.5,tsp,0.2
+53107,avocado,3,piece,1
+53107,yogurt,200,g,0.7
+53107,lime,1,piece,0.4
+53107,lemon,0.5,piece,0.3
+53107,potato,1.25,kg,1
+53107,chili powder,1,tsp,0.3
+53107,cumin,1,tsp,0.3
+53107,tortilla,200,g,0.6
+53050,chicken,6,piece,1
+53050,shallot,16,piece,0.6
+53050,ginger,1.5,piece,0.5
+53050,garlic,6,piece,0.5
+53050,cayenne pepper,8,piece,0.5
+53050,turmeric,2,tbsp,0.5
+53050,cumin,1.5,piece,0.4
+53050,cilantro,1.5,piece,0.4
+53050,fennel,1.5,piece,0.4
+53050,tamarind paste,2,tbsp,0.5
+53050,milk,1,piece,0.7
+53050,sugar,1,tsp,0.3
+53094,eggplant,4,piece,1
+53094,garlic,2,piece,0.4
+53094,salt,2,tsp,0.3
+53094,lemon,1,piece,0.5
+53094,tahini,3,tbsp,0.8
+53094,oil,3,tbsp,0.5
+53094,yogurt,2,tbsp,0.5
+53094,cayenne pepper,,to_taste,0.2
+53094,mint,1,piece,0.1
+53094,parsley,2,tbsp,0.2
+53396,flour,600,g,1
+53396,egg,3,piece,0.7
+53396,milk,450,ml,0.6
+53396,baking powder,1,tsp,0.4
+53396,walnut,50,g,0.7
+53396,cardamom,10,g,0.4
+53396,sugar,300,g,0.8
+53481,shrimp,450,g,1
+53481,lime juice,75,ml,0.5
+53481,garlic,3,piece,0.4
+53481,oil,3,tbsp,0.4
+53481,scallion,4,piece,0.4
+53481,onion,1,piece,0.5
+53481,bell pepper,1,piece,0.6
+53481,chili flakes,1,tsp,0.4
+53481,paprika,2,tsp,0.4
+53481,tomato,3,piece,0.6
+53481,milk,400,ml,0.8
+53481,cilantro,2,tbsp,0.3
+53481,rice,,to_taste,0.4

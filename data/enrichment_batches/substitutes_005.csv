@@ -1,0 +1,91 @@
+ingredient,substitute,score
+corn,pea,0.6
+corn,sweet potato,0.4
+corned beef,beef,0.7
+corned beef,ham,0.6
+corned beef,bacon,0.5
+corned beef,turkey ham,0.5
+cornmeal,semolina,0.8
+cornmeal,flour,0.5
+cornmeal,cassava flour,0.4
+cornstarch,potato starch,0.9
+cornstarch,starch,0.9
+cornstarch,tapioca,0.7
+cornstarch,rice flour,0.6
+cornstarch,flour,0.6
+cottage cheese,ricotta,0.85
+cottage cheese,quark,0.8
+cottage cheese,farmer cheese,0.8
+cottage cheese,fromage frais,0.7
+cottage cheese,paneer,0.6
+couscous,bulgur,0.8
+couscous,quinoa,0.7
+couscous,semolina,0.6
+couscous,freekeh,0.6
+couscous,rice,0.6
+crab,lobster,0.85
+crab,shrimp,0.75
+crab,seafood mix,0.6
+cranberry,redcurrant,0.8
+cranberry,currant,0.7
+cranberry,cherry,0.5
+cranberry,pomegranate,0.5
+cranberry,blueberry,0.5
+cream,coconut cream,0.7
+cream,sour cream,0.6
+cream,milk,0.6
+cream,mascarpone,0.5
+cream,buttermilk,0.5
+cream cheese,mascarpone,0.8
+cream cheese,quark,0.7
+cream cheese,ricotta,0.7
+cream cheese,farmer cheese,0.65
+cream cheese,fromage frais,0.6
+cream of tartar,lemon juice,0.75
+cream of tartar,vinegar,0.7
+cream of tartar,baking powder,0.6
+creamed corn,corn,0.7
+cucumber,zucchini,0.6
+cucumber,radish,0.5
+cucumber,daikon,0.5
+cucumber,celery,0.5
+cumin,caraway seed,0.7
+cumin,coriander seed,0.6
+cumin,garam masala,0.5
+cumin,fennel seed,0.5
+currant,raisin,0.85
+currant,dried fruit,0.7
+currant,cranberry,0.6
+currant,date,0.5
+currant,prune,0.5
+curry paste,curry powder,0.75
+curry paste,garam masala,0.5
+curry powder,curry paste,0.75
+curry powder,garam masala,0.7
+custard,ice cream,0.5
+custard,yogurt,0.4
+custard powder,cornstarch,0.75
+custard powder,starch,0.7
+custard powder,potato starch,0.6
+custard powder,flour,0.5
+daikon,radish,0.85
+daikon,turnip,0.7
+daikon,swede,0.6
+date,prune,0.75
+date,raisin,0.7
+date,fig,0.7
+date,dried fruit,0.65
+date molasses,molasses,0.8
+date molasses,pomegranate molasses,0.7
+date molasses,syrup,0.6
+date molasses,maple syrup,0.6
+date molasses,honey,0.6
+digestive biscuit,graham cracker crumbs,0.7
+digestive biscuit,cookie,0.7
+dill,fennel,0.6
+dill,tarragon,0.6
+dill,parsley,0.5
+doner meat,lamb,0.6
+doner meat,beef,0.6
+doner meat,chicken,0.5
+doner meat,meat,0.5

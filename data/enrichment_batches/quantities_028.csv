@@ -1,0 +1,180 @@
+recipe_id,ingredient,quantity,unit,importance
+52901,flour,225,g,1
+52901,sugar,75,g,0.7
+52901,baking powder,1,tsp,0.5
+52901,butter,125,g,0.8
+52901,dried fruit,150,g,0.9
+52901,egg,1,piece,0.6
+52901,milk,1,tbsp,0.4
+52901,vanilla,2,tsp,0.3
+52786,marshmallow,2,cup,0.9
+52786,chocolate chips,3,cup,1
+52786,peanut butter,0.5,cup,0.7
+52786,vanilla,1,tsp,0.3
+52786,peanut,1.25,cup,0.8
+53024,butter,1,cup,0.8
+53024,egg yolk,3,piece,0.6
+53024,cream cheese,224,g,0.8
+53024,baking powder,1,tsp,0.4
+53024,flour,3,cup,1
+53024,jam,1,piece,0.9
+53118,sour cream,2,cup,1
+53118,flour,0.75,cup,0.8
+53118,milk,2,cup,0.7
+53118,sugar,,to_taste,0.4
+53118,cinnamon,,to_taste,0.4
+53118,butter,,to_taste,0.4
+53545,beef,908,g,1
+53545,salt,3,tsp,0.4
+53545,bell pepper,2,piece,0.7
+53545,onion,1,piece,0.6
+53545,garlic,6,piece,0.5
+53545,tomato puree,2,tbsp,0.6
+53545,paprika,1,tbsp,0.5
+53545,cumin,2,tsp,0.5
+53545,oregano,2,tsp,0.4
+53545,white wine,0.5,cup,0.5
+53545,tomato,1,piece,0.7
+53545,bay leaf,2,piece,0.3
+53545,olive,1,cup,0.7
+53545,rice,,to_taste,0.4
+53545,black bean,,to_taste,0.4
+53545,cilantro,0.25,cup,0.3
+53315,red cabbage,0.5,piece,1
+53315,butter,,to_taste,0.3
+53315,onion,1,piece,0.5
+53315,vinegar,125,ml,0.6
+53315,sugar,140,g,0.6
+53315,red chili,1,piece,0.4
+53315,rosemary,2,piece,0.7
+53315,apple,1,piece,0.6
+53315,sausage,8,piece,0.9
+53020,chicken,4,piece,1
+53020,onion,2,piece,0.6
+53020,carrot,5,piece,0.7
+53020,leek,1,piece,0.5
+53020,celery,1,piece,0.5
+53020,cabbage,0.25,piece,0.5
+53020,clove,1,piece,0.3
+53020,allspice,1,tsp,0.4
+53020,bay leaf,2,piece,0.3
+53020,parsley,4,piece,0.4
+53020,dill,4,piece,0.4
+53020,black pepper,1,tsp,0.3
+53052,beef,113.5,g,0.9
+53052,onion,1,piece,0.6
+53052,egg,3,piece,0.9
+53052,chili pepper,1,tbsp,0.5
+53052,bread,0.5,piece,1
+53052,black pepper,,to_taste,0.2
+53052,mayonnaise,,to_taste,0.3
+53308,rye,200,g,1
+53308,flour,200,g,0.9
+53308,yeast,10,g,0.8
+53308,honey,1,tbsp,0.4
+53308,caraway seed,1,tsp,0.5
+52960,salmon,400,g,1
+52960,avocado,3,piece,0.9
+52960,cucumber,1,piece,0.6
+52960,spinach,400,g,0.7
+52960,mint,4,tbsp,0.4
+52960,lime,1,piece,0.5
+52960,honey,2,tsp,0.4
+52962,egg,4,piece,1
+52962,vinegar,2,tbsp,0.4
+52962,english muffin,2,piece,0.8
+52962,butter,125,g,0.7
+52962,salmon,8,piece,0.9
+52962,lemon juice,2,tsp,0.4
+53234,chicken stock,1,l,0.8
+53234,curry paste,2,tsp,0.7
+53234,rice noodle,100,g,0.9
+53234,shiitake mushroom,150,g,0.6
+53234,corn,125,g,0.5
+53234,salmon,2,piece,1
+53234,lime,2,piece,0.5
+53234,soy sauce,1,tbsp,0.5
+53234,sugar,,to_taste,0.2
+53234,cilantro,,to_taste,0.3
+53248,rice noodle,100,g,0.9
+53248,scallion,3,piece,0.5
+53248,pea,50,g,0.5
+53248,chili pepper,85,g,0.6
+53248,cilantro,85,g,0.5
+53248,lime,85,g,0.5
+53248,salmon,300,g,1
+52823,butter,50,g,0.5
+52823,onion,1,piece,0.5
+52823,rice,150,g,1
+52823,white wine,125,ml,0.6
+52823,vegetable stock,1,l,0.7
+52823,lemon,1,piece,0.5
+52823,shrimp,240,g,0.9
+52823,salmon,150,g,0.9
+52823,asparagus,100,g,0.6
+52823,black pepper,,to_taste,0.2
+52823,parmesan,50,g,0.6
+53233,cornstarch,85,g,0.7
+53233,flour,85,g,0.7
+53233,black pepper,2,tsp,0.5
+53233,sichuan pepper,2,tsp,0.7
+53233,oil,,to_taste,0.4
+53233,squid,400,g,1
+53233,scallion,,to_taste,0.4
+53233,green chili,,to_taste,0.4
+53233,red chili,1,piece,0.5
+53233,cucumber,0.5,piece,0.4
+53233,onion,1,piece,0.4
+53233,vinegar,100,ml,0.5
+53233,sugar,1,tbsp,0.4
+53233,fish sauce,2,tsp,0.4
+53511,corned beef,454,g,1
+53511,kidney bean,1.5,cup,0.9
+53511,scotch bonnet,1,piece,0.5
+53511,scallion,2,piece,0.5
+53511,thyme,0.25,tsp,0.3
+53511,garlic,1,piece,0.4
+53511,milk,3,cup,0.7
+53511,bay leaf,2,piece,0.3
+53511,allspice,6,piece,0.4
+53171,onion,1,piece,0.6
+53171,potato,300,g,0.9
+53171,garlic,2,piece,0.4
+53171,egg,8,piece,1
+53171,parsley,2.5,tbsp,0.3
+53171,cod,300,g,0.9
+52833,digestive biscuit,250,g,0.8
+52833,pretzel,75,g,0.5
+52833,butter,135,g,0.6
+52833,cream cheese,450,g,1
+52833,vanilla,1,tsp,0.3
+52833,sugar,100,g,0.6
+52833,caramel,150,g,0.9
+52833,salt,1,tsp,0.5
+52833,cream,300,ml,0.7
+52833,popcorn,,to_taste,0.3
+52936,cod,450,g,1
+52936,ackee,400,g,1
+52936,onion,1,piece,0.5
+52936,paprika,1,tsp,0.4
+52936,curry powder,2,tsp,0.4
+52936,jerusalem artichoke,2,tsp,0.3
+52936,hot sauce,1,tsp,0.4
+52936,bell pepper,2,piece,0.6
+52936,tomato,200,g,0.6
+52936,black pepper,,to_taste,0.2
+52936,flour,250,g,0.5
+52936,suet,30,g,0.4
+53498,chicken,454,g,1
+53498,onion,1,piece,0.5
+53498,garlic,3,piece,0.5
+53498,ginger,1,tbsp,0.5
+53498,curry paste,2,tbsp,0.9
+53498,milk,1,piece,0.8
+53498,chicken stock,1,cup,0.7
+53498,fish sauce,1,tbsp,0.6
+53498,sugar,1,tbsp,0.4
+53498,bamboo shoot,1,cup,0.6
+53498,bell pepper,1,piece,0.5
+53498,basil,,to_taste,0.2
+53498,lime,,to_taste,0.2

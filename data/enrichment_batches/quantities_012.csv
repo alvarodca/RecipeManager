@@ -1,0 +1,174 @@
+recipe_id,ingredient,quantity,unit,importance
+53056,potato,600,g,0.7
+53056,zucchini,1,piece,0.6
+53056,carrot,1,piece,0.6
+53056,bell pepper,1,piece,0.6
+53056,eggplant,1,piece,0.6
+53056,onion,1,piece,0.6
+53056,lamb,800,g,1
+53056,garlic sauce,1,tbsp,0.4
+53056,tomato puree,1,tbsp,0.4
+53056,thyme,,to_taste,0.3
+53056,white wine,250,ml,0.5
+53056,black pepper,,to_taste,0.2
+52830,chicken,5,piece,1
+52830,vinaigrette,1,piece,0.5
+52830,cumin,1.5,tbsp,0.4
+52830,paprika,1,tbsp,0.4
+52830,garlic,1,tsp,0.4
+52830,refried beans,1,piece,0.6
+52830,taco shell,12,piece,0.9
+52830,cheese,2,cup,0.7
+52830,tomato,,to_taste,0.3
+52830,jalapeno,,to_taste,0.3
+52830,avocado,,to_taste,0.3
+52830,salsa,2,tbsp,0.4
+52830,sour cream,3,tbsp,0.4
+52830,milk,1,tbsp,0.2
+53547,pork,454,g,1
+53547,salt,,to_taste,0.1
+53547,orange,1,piece,0.4
+53547,lime,1,piece,0.4
+53547,oregano,2,tsp,0.3
+53547,black pepper,1,tsp,0.2
+53547,garlic powder,1,tsp,0.3
+53547,mustard,2,tbsp,0.6
+53547,mayonnaise,2,tbsp,0.5
+53547,bread,224,g,1
+53547,butter,1,tbsp,0.4
+53547,swiss cheese,112,g,0.8
+53547,ham,224,g,0.8
+53547,pickle,2,piece,0.7
+53309,cucumber,1,piece,1
+53309,sugar,1,tsp,0.3
+53309,fennel,1,piece,1
+53309,sour cream,150,ml,0.7
+53309,lemon,1,piece,0.5
+53309,vinegar,1,tbsp,0.5
+53309,dill,,to_taste,0.4
+53098,celery,2,piece,0.4
+53098,onion,1,piece,0.5
+53098,carrot,2,piece,0.5
+53098,bay leaf,5,piece,0.3
+53098,thyme,3,piece,0.3
+53098,butter,1,tbsp,0.4
+53098,flour,2,tbsp,0.4
+53098,tomato puree,2,tbsp,0.4
+53098,worcestershire sauce,2,tbsp,0.4
+53098,beef stock,2,piece,0.5
+53098,beef,800,g,1
+53098,potato,800,g,0.9
+53098,cheddar,25,g,0.5
+53098,parmesan,25,g,0.5
+53473,spinach,1,piece,1
+53473,tomato,2,piece,0.6
+53473,onion,1,piece,0.6
+53473,curry powder,2,tsp,0.8
+52785,toor dal,1,cup,1
+52785,turmeric,0.25,tsp,0.5
+52785,butter,3,tbsp,0.6
+52785,tomato,1,cup,0.7
+52785,cumin,0.5,tsp,0.5
+52785,mustard seed,0.5,tsp,0.5
+52785,bay leaf,2,piece,0.3
+52785,green chili,1,tbsp,0.5
+52785,ginger,2,tsp,0.5
+52785,cilantro,2,tbsp,0.4
+52785,bell pepper,0.5,tsp,0.4
+52785,sugar,1,tsp,0.2
+52785,garam masala,0.25,tsp,0.5
+53556,rye,200,g,0.9
+53556,beer,0.75,cup,0.6
+53556,buttermilk,0.75,cup,0.6
+53556,yeast,10,g,0.8
+53556,seed,130,g,0.6
+53556,flour,0.75,cup,0.7
+53556,rye flour,2.5,cup,1
+53338,date,2.5,cup,1
+53338,vanilla,1.5,cup,0.4
+53338,oat,2,cup,0.9
+53338,flour,1,cup,0.8
+53338,sugar,1,cup,0.7
+53338,baking powder,0.5,tsp,0.5
+53338,butter,1,cup,0.8
+53411,grape leaf,600,g,1
+53411,lamb,400,g,0.9
+53411,onion,5,piece,0.6
+53411,rice,75,g,0.8
+53411,black pepper,1,tsp,0.2
+53411,paprika,1,tsp,0.4
+53411,vegetable stock,1,tsp,0.4
+53411,parsley,25,g,0.4
+53411,basil,1,tsp,0.4
+53411,water,2,l,0.3
+53563,flour,1362,g,1
+53563,sugar,1.5,tbsp,0.5
+53563,yeast,2,tbsp,0.8
+53563,shortening,0.5,cup,0.7
+53571,flour,4,cup,0.9
+53571,oat,1,cup,0.6
+53571,sugar,1.5,cup,0.8
+53571,coconut,2,cup,1
+53571,vanilla,1,tsp,0.4
+53571,milk,2.5,cup,0.7
+53571,baking soda,1,tsp,0.5
+53571,baking powder,0.5,tsp,0.5
+53571,cinnamon,1.5,tbsp,0.5
+53571,nutmeg,1.5,tsp,0.4
+53571,lime,1,piece,0.3
+53571,raisin,0.25,cup,0.5
+53567,flour,4,cup,1
+53567,baking powder,1,tbsp,0.7
+53567,sugar,0.5,tbsp,0.4
+53567,milk,2,cup,0.7
+53567,butter,1.5,tbsp,0.6
+53193,rice noodle,200,g,1
+53193,garlic,3,piece,0.5
+53193,bird's eye chili,3,piece,0.7
+53193,beef,225,g,0.8
+53193,broccoli,100,g,0.6
+53193,basil,,to_taste,0.8
+53193,soy sauce,4,tbsp,0.7
+53193,oyster sauce,4,tbsp,0.7
+53193,fish sauce,1,tsp,0.5
+53193,sugar,1,tbsp,0.4
+52907,salt,,to_taste,0.4
+52907,bay leaf,4,piece,0.4
+52907,garlic,4,piece,0.4
+52907,thyme,,to_taste,0.4
+52907,duck,4,piece,1
+52907,white wine,100,ml,0.4
+53137,milk,1,l,1
+53137,sugar,300,g,1
+53137,baking powder,0.25,tsp,0.4
+53137,vanilla,1,tsp,0.4
+53543,cookie,196,g,0.8
+53543,butter,0.5,cup,0.6
+53543,cream cheese,448,g,1
+53543,condensed milk,1,piece,0.7
+53543,egg,4,piece,0.8
+53543,vanilla,1.5,tbsp,0.4
+53543,dulce de leche,,to_taste,0.9
+52899,almond,200,g,0.8
+52899,butter,180,g,0.8
+52899,sugar,180,g,0.8
+52899,orange,1,piece,0.4
+52899,jam,3,tbsp,0.4
+52899,flour,225,g,0.9
+52899,baking powder,1,tsp,0.5
+52899,egg,3,piece,0.8
+52899,milk,2,tbsp,0.3
+52899,dried fruit,500,g,1
+52899,cherry,100,g,0.6
+53386,butter,175,g,0.8
+53386,egg yolk,2,piece,0.6
+53386,flour,300,g,0.9
+53386,sugar,200,g,0.8
+53386,cinnamon,1,piece,0.5
+53386,raisin,100,g,0.6
+53386,apple,6,piece,1
+53386,water,1,tbsp,0.2
+53393,flour,500,g,1
+53393,milk,500,ml,0.8
+53393,yeast,10,g,0.8
+53393,sugar,25,g,0.6

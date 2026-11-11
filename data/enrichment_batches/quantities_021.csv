@@ -1,0 +1,177 @@
+recipe_id,ingredient,quantity,unit,importance
+52947,tofu,450,g,1.0
+52947,beef,100,g,0.8
+52947,oil,0.5,tbsp,0.3
+52947,doubanjiang,1.5,tsp,0.8
+52947,fermented black bean,0.5,tsp,0.6
+52947,black pepper,1,tbsp,0.3
+52947,sichuan pepper,0.5,tsp,0.8
+52947,soy sauce,1,tbsp,0.5
+52947,scallion,6,piece,0.4
+52947,garlic,2,piece,0.4
+52947,ginger,4,piece,0.4
+52947,cornstarch,1,tbsp,0.4
+53461,macaroni,250,g,1.0
+53461,butter,1,tbsp,0.5
+53461,cheddar,375,g,0.9
+53461,egg,1,piece,0.6
+53461,milk,250,ml,0.6
+53461,onion,2,tsp,0.4
+53461,mustard,1,tsp,0.3
+53461,black pepper,1,tsp,0.2
+53461,cayenne pepper,0.5,tsp,0.2
+53461,breadcrumb,2,tbsp,0.4
+53504,macaroni,4,cup,1.0
+53504,milk,4,cup,0.8
+53504,sugar,3,cup,0.7
+53504,egg,4,piece,0.7
+53504,butter,0.25,cup,0.5
+53504,raisin,1,cup,0.5
+53504,nutmeg,2.5,tsp,0.4
+53504,vanilla,2,tbsp,0.4
+52900,butter,175,g,0.8
+52900,sugar,175,g,0.8
+52900,egg,3,piece,0.8
+52900,flour,250,g,1.0
+52900,milk,3,tbsp,0.4
+52900,lemon,1,piece,0.5
+52900,mixed peel,,to_taste,0.2
+53472,water,1.25,cup,0.5
+53472,sugar,2,tsp,0.3
+53472,yeast,2.5,tsp,0.7
+53472,flour,3,cup,1.0
+53474,flour,300,g,1.0
+53474,water,0.25,cup,0.4
+53474,sugar,0.5,cup,0.7
+53474,yeast,1.5,tsp,0.7
+53221,flour,300,g,1.0
+53221,semolina,200,g,0.9
+53221,oil,25,g,0.4
+53221,butter,250,g,0.8
+53221,milk,50,ml,0.4
+53221,sugar,60,g,0.6
+53433,mango,0.5,piece,1.0
+53433,scallion,1,piece,0.4
+53433,scotch bonnet,1,piece,0.6
+53433,cilantro,2,tbsp,0.5
+53433,lime,1,piece,0.6
+53433,black pepper,,to_taste,0.2
+53538,onion,0.25,cup,0.5
+53538,bell pepper,0.25,cup,0.5
+53538,tomato,2.5,cup,0.8
+53538,mango,1.5,cup,1.0
+53538,avocado,1,cup,0.7
+53538,cilantro,0.25,cup,0.5
+53538,lime juice,0.33,cup,0.6
+53538,black pepper,1,tsp,0.2
+53402,flour,450,g,1.0
+53402,lamb,450,g,1.0
+53402,green chili,1,piece,0.4
+53402,onion,450,g,0.6
+53402,black pepper,2,tbsp,0.3
+53402,tomato puree,1,tbsp,0.4
+53402,yogurt,425,ml,0.7
+53402,cilantro,,to_taste,0.1
+52827,peanut,85,g,0.7
+52827,coconut cream,400,ml,0.8
+52827,curry paste,4,tbsp,0.8
+52827,beef,600,g,1.0
+52827,potato,450,g,0.7
+52827,onion,1,piece,0.5
+52827,lime,4,piece,0.4
+52827,cinnamon,1,piece,0.4
+52827,tamarind paste,1,tbsp,0.5
+52827,sugar,1,tbsp,0.4
+52827,fish sauce,1,tbsp,0.5
+52827,chili pepper,1,piece,0.2
+52827,rice,,to_taste,0.3
+53400,lamb,700,g,1.0
+53400,onion,3,piece,0.5
+53400,turmeric,1,tsp,0.4
+53400,orange,1,piece,0.4
+53400,rice,150,g,0.9
+53400,yogurt,500,g,0.8
+53400,garlic,4,piece,0.4
+53400,dill,1,tbsp,0.4
+53400,black pepper,1,tbsp,0.3
+53400,chickpea,1,piece,0.6
+53140,beef,1,kg,1.0
+53140,tomato sauce,200,g,0.8
+53140,mozzarella,200,g,0.8
+53140,oregano,1,tbsp,0.4
+53140,green olive,100,g,0.5
+53140,black pepper,,to_taste,0.2
+52865,oil,1,tbsp,0.3
+52865,paneer,225,g,1.0
+52865,ginger,2,piece,0.4
+52865,cumin,1,tsp,0.4
+52865,turmeric,1,tsp,0.4
+52865,cilantro,1,tsp,0.4
+52865,green chili,1,piece,0.4
+52865,tomato,4,piece,0.7
+52865,pea,150,g,0.9
+52865,garam masala,1,tsp,0.4
+52865,naan,,to_taste,0.2
+53132,flour,3,cup,0.8
+53132,sugar,1.25,cup,0.7
+53132,butter,200,g,0.8
+53132,egg,1,piece,0.6
+53132,vanilla,2,tsp,0.4
+53132,almond flour,2,cup,1.0
+53132,almond extract,1,tsp,0.5
+53132,cream,3,tbsp,0.4
+52968,goat,1,kg,1.0
+52968,cornstarch,1,kg,0.7
+52968,tomato,2,piece,0.4
+52968,onion,1,piece,0.4
+52968,green chili,1,piece,0.3
+52968,cilantro,1,piece,0.3
+52880,cumin,2,tsp,0.4
+52880,oil,1,tbsp,0.3
+52880,onion,2,piece,0.5
+52880,garlic,6,piece,0.4
+52880,green chili,3,piece,0.4
+52880,bell pepper,1,piece,0.4
+52880,nutmeg,1,tsp,0.3
+52880,cilantro,2,tsp,0.3
+52880,lamb,1,kg,1.0
+52880,black pepper,1,tsp,0.2
+52880,flour,340,g,0.8
+52880,milk,90,ml,0.4
+52880,lard,150,g,0.6
+52880,egg yolk,,to_taste,0.2
+53423,dried shrimp,50,g,1.0
+53423,rice,40,g,0.6
+53423,coconut,100,g,0.7
+53423,orange zest,20,g,0.4
+53423,chili pepper,3,piece,0.5
+53423,peanut,50,g,0.6
+53423,scallion,100,g,0.6
+53423,brine,30,ml,0.4
+53423,galangal,25,g,0.5
+53423,shallot,30,g,0.5
+53423,orange juice,20,ml,0.4
+53423,lime juice,50,ml,0.5
+53423,fish sauce,50,ml,0.6
+53423,sugar,50,g,0.5
+52777,mozzarella,200,g,0.7
+52777,tomato,250,g,0.7
+52777,basil,1,piece,0.4
+52777,farfalle,350,g,1.0
+52777,oil,3,tbsp,0.4
+52777,green olive,40,g,0.5
+52777,tuna,200,g,0.8
+52777,black pepper,,to_taste,0.2
+53048,peanut,50,g,0.5
+53048,chili pepper,15,g,0.5
+53048,shrimp,10,g,0.6
+53048,tamarind paste,0.5,tbsp,0.4
+53048,potato,250,g,0.6
+53048,onion,2,piece,0.5
+53048,garlic,4,piece,0.4
+53048,cabbage,30,g,0.5
+53048,chinese broccoli,30,g,0.5
+53048,tofu,1,piece,0.6
+53048,soy sauce,1,tbsp,0.5
+53048,noodle,4,piece,1.0
+53048,egg,1,piece,0.6

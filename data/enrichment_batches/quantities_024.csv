@@ -1,0 +1,177 @@
+recipe_id,ingredient,quantity,unit,importance
+53150,padron pepper,500,g,1.0
+53151,shrimp,10,piece,0.8
+53151,parsley,,to_taste,0.2
+53151,sherry,100,ml,0.4
+53151,mussel,500,g,0.8
+53151,saffron,,to_taste,0.7
+53151,chorizo,150,g,0.7
+53151,onion,1,piece,0.5
+53151,garlic,3,piece,0.5
+53151,squid,1,piece,0.7
+53151,tomato,2,piece,0.5
+53151,rice,250,g,1.0
+53151,broad bean,100,g,0.4
+53151,lemon zest,1,piece,0.3
+53537,cassava,3,cup,1.0
+53537,butter,,to_taste,0.4
+53537,sugar,0.75,cup,0.6
+53537,egg,3,piece,0.6
+53537,vanilla,1,tsp,0.3
+53537,cream cheese,1,cup,0.8
+53537,flour,1,cup,0.7
+53537,baking powder,2,tsp,0.4
+53152,white bean,450,g,0.9
+53152,garlic,4,piece,0.4
+53152,bay leaf,2,piece,0.2
+53152,thyme,1,tsp,0.3
+53152,bread,100,g,0.4
+53152,chorizo,100,g,0.8
+53152,onion,1,piece,0.4
+53152,paprika,3,tsp,0.4
+53152,chicken stock,1,l,0.6
+53152,parsley,,to_taste,0.2
+53152,hake,6,piece,1.0
+53192,milk,400,ml,0.8
+53192,curry paste,1.5,tbsp,0.8
+53192,chicken,200,g,1.0
+53192,green bean,100,g,0.5
+53192,fish sauce,2.5,tbsp,0.5
+53192,sugar,1.5,tbsp,0.4
+53192,kaffir lime leaf,2,piece,0.5
+53192,basil,,to_taste,0.3
+53192,rice,,to_taste,0.5
+53192,red chili,6,piece,0.5
+53192,chili pepper,4,piece,0.4
+53192,shrimp paste,1,tsp,0.4
+53192,garlic,4,piece,0.4
+53192,galangal,1,tbsp,0.4
+53192,lemongrass,1,tbsp,0.4
+53192,lime,2,piece,0.3
+53192,nutmeg,1,tsp,0.3
+53192,coriander seed,1,tsp,0.3
+53192,cumin,1,tsp,0.3
+53192,peanut,2,tbsp,0.5
+52854,flour,100,g,1.0
+52854,egg,2,piece,0.9
+52854,milk,300,ml,0.9
+52854,oil,1,tbsp,0.3
+52854,sugar,,to_taste,0.2
+52854,raspberry,,to_taste,0.2
+52854,blueberry,,to_taste,0.2
+53534,potato,8,piece,1.0
+53534,chicken stock,1,piece,0.3
+53534,butter,1,tbsp,0.4
+53534,tomato,1.5,cup,0.7
+53534,scallion,3,piece,0.5
+53534,garlic powder,0.25,tsp,0.3
+53534,cumin,0.25,tsp,0.3
+53534,black pepper,,to_taste,0.2
+53534,cream,1,cup,0.8
+53534,cilantro,1,tbsp,0.3
+53534,mozzarella,1,cup,0.8
+53573,papaya,0.5,piece,1.0
+53573,lemon juice,1,tbsp,0.6
+53573,carrot,1,piece,0.5
+53573,tomato,1,cup,0.6
+53573,scallion,0.5,cup,0.4
+53573,peanut,0.25,cup,0.6
+53573,garlic,1,tbsp,0.4
+53429,peanut,5,cup,1.0
+53429,sugar,1,cup,0.8
+52902,butter,200,g,0.7
+52902,egg,1,piece,0.6
+52902,milk,4,tbsp,0.4
+52902,syrup,200,g,0.9
+52902,molasses,85,g,0.9
+52902,sugar,85,g,0.7
+52902,oatmeal,100,g,1.0
+52902,flour,250,g,0.9
+52902,ginger,1,tbsp,0.9
+53333,gelatin,1.5,tbsp,0.7
+53333,passion fruit,1,piece,1.0
+53333,sugar,1,cup,0.6
+53333,condensed milk,1,piece,0.8
+53333,egg white,6,piece,0.7
+53333,mint,1,piece,0.1
+53520,egg,2,piece,0.5
+53520,onion,2,piece,0.5
+53520,garlic,2,piece,0.4
+53520,paprika,0.5,tsp,0.3
+53520,black pepper,,to_taste,0.2
+53520,beef,454,g,0.8
+53520,chicken,0.5,piece,0.8
+53520,raisin,2,tbsp,0.4
+53520,green olive,2,tbsp,0.4
+53520,corn,3,piece,1.0
+53520,basil,2,tsp,0.3
+53520,butter,1,tbsp,0.3
+53520,milk,1,cup,0.5
+53520,sugar,2,tsp,0.3
+53517,potato,5,cup,1.0
+53517,butter,2,tbsp,0.4
+53517,egg,2,piece,0.5
+53517,onion,1,piece,0.5
+53517,garlic,1,piece,0.4
+53517,tomato,2,piece,0.5
+53517,tomato puree,1,tbsp,0.4
+53517,beef,454,g,0.9
+53517,cheese,2,tbsp,0.5
+53517,parsley,0.5,tsp,0.2
+53517,cayenne pepper,,to_taste,0.2
+53517,black pepper,,to_taste,0.2
+53017,flour,1,cup,0.9
+53017,egg,1,piece,0.5
+53017,butter,5,tbsp,0.6
+53017,onion,0.33,cup,0.5
+53017,swede,0.5,cup,0.5
+53017,beef,227,g,1.0
+53017,black pepper,0.25,tsp,0.2
+53172,onion,1,piece,0.5
+53172,garlic,2,piece,0.5
+53172,tomato,225,g,0.8
+53172,tomato puree,1,tbsp,0.6
+53172,paprika,2,tsp,0.7
+53172,chili powder,,to_taste,0.4
+53172,sugar,,to_taste,0.2
+53172,parsley,,to_taste,0.1
+53172,potato,900,g,1.0
+52930,potato,4,cup,0.9
+52930,butter,60,ml,0.4
+52930,milk,0.5,cup,0.4
+52930,beef,450,g,1.0
+52930,onion,1,piece,0.5
+52930,creamed corn,500,ml,0.9
+52930,paprika,,to_taste,0.2
+52930,parsley,,to_taste,0.2
+52930,black pepper,,to_taste,0.2
+52862,cornstarch,1,tsp,0.3
+52862,orange,2,piece,0.4
+52862,sugar,100,g,0.6
+52862,peach,6,piece,1.0
+52862,blueberry,250,g,0.9
+52862,flour,200,g,0.8
+52862,butter,50,g,0.5
+52862,cinnamon,1,tsp,0.3
+52862,milk,6,tbsp,0.4
+52861,butter,50,g,0.5
+52861,cookie,175,g,0.7
+52861,gelatin,5,piece,0.5
+52861,ricotta,500,g,0.9
+52861,peanut butter,175,g,1.0
+52861,syrup,175,g,0.6
+52861,milk,150,ml,0.5
+52861,cream,275,ml,0.8
+52861,sugar,2,tbsp,0.5
+52861,peanut brittle,,to_taste,0.2
+52958,peanut butter,1,cup,1.0
+52958,sugar,0.5,cup,0.8
+52958,egg,1,piece,0.7
+52916,pear,8,piece,1.0
+52916,sugar,100,g,0.8
+52916,butter,100,g,0.7
+52916,star anise,2,piece,0.3
+52916,cardamom,3,piece,0.3
+52916,cinnamon,1,piece,0.3
+52916,brandy,2,tbsp,0.3
+52916,puff pastry,500,g,0.9

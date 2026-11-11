@@ -1,0 +1,93 @@
+ingredient,substitute,score
+fettuccine,linguine,0.9
+fettuccine,spaghetti,0.85
+fettuccine,egg noodle,0.75
+fettuccine,noodle,0.7
+fettuccine,penne,0.65
+fig,date,0.8
+fig,prune,0.75
+fig,dried fruit,0.7
+fig,raisin,0.65
+fig,apricot,0.6
+fish,white fish,0.9
+fish,cod,0.85
+fish,salmon,0.8
+fish,haddock,0.8
+fish,sea bass,0.8
+fish sauce,soy sauce,0.75
+fish sauce,anchovy,0.7
+fish sauce,worcestershire sauce,0.6
+fish sauce,oyster sauce,0.6
+fish sauce,shrimp paste,0.55
+fish stock,seafood stock,0.9
+fish stock,shrimp stock,0.85
+fish stock,stock,0.7
+fish stock,chicken stock,0.7
+fish stock,vegetable stock,0.65
+five-spice powder,mixed spice,0.6
+five-spice powder,garam masala,0.55
+five-spice powder,allspice,0.5
+five-spice powder,star anise,0.5
+five-spice powder,cinnamon,0.4
+flour,semolina,0.7
+flour,rice flour,0.65
+flour,rye flour,0.6
+flour,chickpea flour,0.5
+flour,cornstarch,0.5
+food coloring,turmeric,0.6
+food coloring,beet,0.55
+food coloring,saffron,0.5
+food coloring,annatto,0.5
+freekeh,bulgur,0.85
+freekeh,quinoa,0.75
+freekeh,buckwheat,0.7
+freekeh,couscous,0.65
+freekeh,rice,0.6
+frog leg,chicken,0.85
+frog leg,white fish,0.5
+fromage frais,quark,0.9
+fromage frais,yogurt,0.8
+fromage frais,cottage cheese,0.75
+fromage frais,sour cream,0.7
+fromage frais,ricotta,0.7
+galangal,ginger,0.8
+galangal,lemongrass,0.5
+garam masala,biryani masala,0.85
+garam masala,curry powder,0.75
+garam masala,ras el hanout,0.7
+garam masala,mixed spice,0.55
+garam masala,allspice,0.5
+garlic,garlic powder,0.85
+garlic,shallot,0.65
+garlic,onion,0.6
+garlic,chive,0.55
+garlic,leek,0.5
+garlic powder,garlic,0.9
+garlic powder,onion salt,0.5
+garlic sauce,aioli,0.9
+garlic sauce,mayonnaise,0.6
+ginger,galangal,0.75
+ginger,ginger garlic paste,0.7
+ginger,allspice,0.4
+ginger garlic paste,garlic,0.6
+ginger garlic paste,ginger,0.6
+gingerbread spice,speculoos spice,0.95
+gingerbread spice,mixed spice,0.85
+gingerbread spice,allspice,0.7
+gingerbread spice,cinnamon,0.65
+gingerbread spice,five-spice powder,0.5
+glutinous rice flour,rice flour,0.75
+glutinous rice flour,tapioca,0.7
+glutinous rice flour,potato starch,0.55
+glutinous rice flour,cornstarch,0.5
+glutinous rice flour,starch,0.5
+goat,lamb,0.9
+goat,beef,0.7
+goat,veal,0.65
+goat,meat,0.6
+goat,pork,0.55
+goat cheese,feta,0.85
+goat cheese,bryndza,0.75
+goat cheese,farmer cheese,0.7
+goat cheese,ricotta,0.65
+goat cheese,brie,0.55

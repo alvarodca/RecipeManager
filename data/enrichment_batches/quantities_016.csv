@@ -1,0 +1,146 @@
+recipe_id,ingredient,quantity,unit,importance
+53346,cream,2,cup,0.9
+53346,condensed milk,35,g,0.7
+53346,vanilla,1,tsp,0.4
+53346,cereal,1,cup,1.0
+53274,eggplant,2,piece,1.0
+53274,yogurt,250,g,0.7
+53274,tahini,3,tbsp,0.8
+53274,garlic,1,piece,0.4
+53274,lemon,1,piece,0.4
+53274,cilantro,,to_taste,0.2
+53274,parsley,,to_taste,0.2
+53274,mint,,to_taste,0.2
+53272,flour,500,g,1.0
+53272,yeast,15,g,0.8
+53272,sugar,1,tsp,0.3
+53255,onion,1,piece,0.5
+53255,red chili,1,piece,0.4
+53255,ginger,1,piece,0.3
+53255,cumin,0.5,tsp,0.4
+53255,chickpea,400,g,0.9
+53255,tomato,200,g,0.6
+53255,lemon,0.5,piece,0.4
+53255,eggplant,2,piece,1.0
+53255,yogurt,200,g,0.6
+53255,garlic,1,piece,0.4
+53255,walnut,25,g,0.8
+53255,cilantro,,to_taste,0.2
+53478,corn,6,piece,1.0
+53478,garlic,2,piece,0.7
+53478,mayonnaise,6,tbsp,0.8
+53478,parmesan,4,tbsp,0.8
+53478,cilantro,2,tbsp,0.3
+53478,lime,1,piece,0.4
+53074,eggplant,6,piece,1.0
+53074,milk,1,piece,0.9
+53074,lemon juice,1,tbsp,0.4
+53074,chili flakes,,to_taste,0.3
+53074,onion,4,piece,0.4
+52829,macaroni,230,g,1.0
+52829,flour,0.33,cup,0.5
+52829,mustard powder,0.75,tsp,0.3
+52829,garlic powder,0.5,tsp,0.3
+52829,salt,0.5,tsp,0.3
+52829,black pepper,0.5,tsp,0.2
+52829,cayenne pepper,0.13,tsp,0.2
+52829,butter,85,g,0.6
+52829,milk,360,ml,0.6
+52829,cream,240,ml,0.6
+52829,monterey jack,455,g,0.9
+52829,bread,16,piece,1.0
+52829,cheddar,8,piece,0.8
+52829,colby jack,8,piece,0.8
+53041,sardine,8,piece,1.0
+53041,garlic,3,piece,0.5
+53041,paprika,1,tbsp,0.5
+53041,lemon,0.5,piece,0.5
+53041,rosemary,4,piece,0.4
+53041,red chili,1,piece,0.4
+53397,apricot,110,g,1.0
+53397,raisin,160,g,0.9
+53397,walnut,50,g,0.9
+53397,almond,50,g,0.9
+53397,pistachio,50,g,0.9
+53397,cherry,50,g,0.9
+53397,rose water,,to_taste,0.4
+53179,flour,75,g,0.8
+53179,egg,2,piece,0.6
+53179,breadcrumb,75,g,0.7
+53179,oil,4,tbsp,0.4
+53179,leek,0.5,piece,0.4
+53179,ham,70,g,1.0
+53179,vegetable stock,75,ml,0.4
+53179,milk,330,ml,0.8
+53179,nutmeg,,to_taste,0.3
+53035,potato,800,g,1.0
+53035,butter,50,g,0.6
+53035,garlic,3,piece,0.4
+53035,cabbage,1,piece,0.9
+53035,scallion,8,piece,0.5
+53035,cream,100,ml,0.5
+53035,mustard,2,tbsp,0.4
+53035,ham,180,g,1.0
+53035,egg,4,piece,0.6
+53452,date molasses,250,g,1.0
+53452,water,400,ml,0.4
+53452,rice flour,250,g,1.0
+53452,flour,150,g,0.7
+53452,cinnamon,0.25,tsp,0.3
+53452,cardamom,0.25,tsp,0.3
+53340,potato,454,g,1.0
+53340,carrot,454,g,0.8
+53340,green bean,1,cup,0.7
+53340,pea,0.5,cup,0.7
+53340,dill,1,tbsp,0.3
+53340,chive,1,tbsp,0.3
+53340,milk,3,cup,0.7
+53340,cream,0.5,cup,0.6
+53340,butter,0.5,cup,0.6
+53340,black pepper,0.25,tsp,0.2
+52967,flour,750,g,1.0
+52967,sugar,6,tbsp,0.7
+52967,egg,2,piece,0.6
+52967,milk,1,cup,0.7
+52993,potato,5,piece,0.8
+52993,broccoli,1,piece,0.8
+52993,garlic,2,piece,0.4
+52993,chicken,2,piece,1.0
+52993,vinegar,,to_taste,0.8
+52993,honey,,to_taste,0.8
+52993,chicken stock,,to_taste,0.4
+52993,butter,1,tbsp,0.4
+53579,honey,50,g,1.0
+53579,rye flour,300,ml,1.0
+52773,salmon,454,g,1.0
+52773,soy sauce,2,tbsp,0.8
+52773,rice wine,2,tbsp,0.7
+52773,sesame seed,4,tbsp,0.4
+53007,digestive biscuit,100,g,0.7
+53007,almond,85,g,0.5
+53007,butter,85,g,0.6
+53007,yogurt,250,ml,0.9
+53007,mascarpone,750,g,1.0
+53007,egg,2,piece,0.6
+53007,lemon,1,piece,0.3
+53007,orange,1,piece,0.3
+53007,honey,250,ml,0.9
+53007,mixed fruit,,to_taste,0.2
+52954,mushroom,0.33,cup,0.6
+52954,wood ear mushroom,0.33,cup,0.6
+52954,tofu,0.67,cup,0.7
+52954,pork,0.5,cup,0.8
+52954,chicken stock,2.5,cup,0.9
+52954,sugar,0.25,tsp,0.3
+52954,oil,1,tsp,0.4
+52954,black pepper,0.25,tsp,0.5
+52954,hot sauce,0.5,tsp,0.7
+52954,vinegar,1.5,cup,1.0
+52954,soy sauce,1,tsp,0.5
+52954,cornstarch,1,tbsp,0.5
+52954,scallion,0.25,cup,0.4
+52787,chocolate chips,3.33,cup,1.0
+52787,cream,2,tbsp,0.5
+52787,condensed milk,392,g,0.9
+52787,vanilla,1,tsp,0.3
+52787,marshmallow,1.5,cup,0.7

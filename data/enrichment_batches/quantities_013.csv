@@ -1,0 +1,177 @@
+recipe_id,ingredient,quantity,unit,importance
+53379,flour,125,g,1.0
+53379,buckwheat flour,125,g,0.9
+53379,egg,2,piece,0.7
+53379,butter,,to_taste,0.4
+53379,milk,300,ml,0.7
+53379,yeast,10,g,0.7
+53379,sugar,1,tsp,0.4
+53387,flour,250,g,1.0
+53387,sugar,250,g,0.8
+53387,milk,250,g,0.7
+53387,ginger,1,tbsp,0.7
+53387,cardamom,0.5,tsp,0.4
+53387,baking powder,1,tsp,0.4
+53382,milk,15,ml,0.3
+53382,yeast,10,g,0.5
+53382,flour,250,g,0.9
+53382,butter,120,g,0.7
+53382,sugar,200,g,0.7
+53382,egg,1,piece,0.5
+53382,stroop,200,g,1.0
+53382,cinnamon,1,tsp,0.4
+53285,sugar,1,cup,0.7
+53285,lemon juice,1,tsp,0.3
+53285,orange blossom water,2,tbsp,0.5
+53285,flour,2,cup,0.8
+53285,egg,1,piece,0.5
+53285,almond,4,cup,1.0
+53285,baking powder,0.5,tsp,0.3
+53285,vanilla,1,tsp,0.3
+53285,lemon,1,piece,0.4
+53285,cornstarch,,to_taste,0.1
+53285,pine nut,,to_taste,0.2
+53143,oil,2,tbsp,0.3
+53143,onion,1,piece,0.6
+53143,chorizo,150,g,0.8
+53143,bell pepper,2,piece,0.6
+53143,paprika,1,tsp,0.5
+53143,garlic,4,piece,0.5
+53143,tomato,400,g,0.7
+53143,green olive,150,g,0.6
+53143,butter bean,400,g,0.7
+53143,chicken,8,piece,1.0
+53143,parsley,,to_taste,0.2
+53486,cannellini bean,454,g,1.0
+53486,onion,2,piece,0.6
+53486,bell pepper,2,piece,0.6
+53486,tomato puree,0.33,cup,0.5
+53486,carrot,2,piece,0.6
+53486,mint,1,tsp,0.4
+53486,thyme,0.5,tsp,0.3
+53486,summer savory,1,tsp,0.4
+53486,black pepper,1,tsp,0.3
+53486,parsley,,to_taste,0.1
+52888,butter,250,g,0.8
+52888,flour,350,g,0.9
+52888,lemon,0.5,piece,0.3
+52888,currant,200,g,1.0
+52888,mixed peel,50,g,0.5
+52888,sugar,100,g,0.6
+52888,cinnamon,1,tsp,0.4
+52888,ginger,1,tsp,0.4
+52888,allspice,1,tsp,0.4
+52888,egg,1,piece,0.3
+52955,chicken stock,3,cup,1.0
+52955,sugar,0.25,tsp,0.2
+52955,black pepper,,to_taste,0.2
+52955,oil,1,tsp,0.3
+52955,pea,0.33,cup,0.4
+52955,mushroom,0.33,cup,0.4
+52955,cornstarch,1,tbsp,0.5
+52955,scallion,0.25,cup,0.4
+53370,beef stock,1,cup,0.5
+53370,soy sauce,1,tbsp,0.5
+53370,rice wine,1,tbsp,0.4
+53370,oyster sauce,1,tbsp,0.4
+53370,black pepper,0.5,tsp,0.2
+53370,cornstarch,1,tbsp,0.4
+53370,egg,8,piece,1.0
+53370,salt,0.5,tsp,0.2
+53370,sugar,0.25,tsp,0.2
+53370,scallion,1,piece,0.5
+53370,bean sprout,1,cup,0.6
+53370,shrimp,20,piece,0.8
+53370,rice,2,cup,0.5
+53073,eggplant,454,g,1.0
+53073,sugar,2,tbsp,0.4
+53073,black pepper,1,tsp,0.3
+53073,garlic,1,piece,0.6
+53073,pork,112,g,0.7
+53073,vinegar,3,tbsp,0.8
+53073,soy sauce,2,tbsp,0.8
+53073,bay leaf,2,piece,0.5
+53031,beef,454,g,1.0
+53031,onion,1,piece,0.5
+53031,chicken stock,1,piece,0.4
+53031,tomato,2,piece,0.5
+53031,garlic,4,piece,0.6
+53031,tomato puree,1,tbsp,0.5
+53031,rice,2,cup,0.8
+53031,noodle,0.25,cup,0.4
+53031,butter,0.25,cup,0.4
+53031,pita,1,piece,0.8
+53031,cumin,1,tbsp,0.4
+53031,vinegar,3,tbsp,0.6
+53031,black pepper,,to_taste,0.2
+53518,flour,3,cup,0.9
+53518,baking powder,1,tsp,0.3
+53518,lard,2,tbsp,0.5
+53518,milk,1,cup,0.5
+53518,egg,1,piece,0.4
+53518,swiss cheese,1,cup,1.0
+53149,yeast,5,g,0.6
+53149,sugar,200,g,0.7
+53149,egg,2,piece,0.6
+53149,flour,600,g,1.0
+53149,lard,100,g,0.9
+52944,red snapper,908,g,1.0
+52944,garlic,1,piece,0.4
+52944,ginger,0.5,tsp,0.4
+52944,thyme,2,piece,0.4
+52944,bay leaf,1,piece,0.3
+52944,bell pepper,1,piece,0.6
+52944,onion,1,piece,0.6
+52944,carrot,1,piece,0.6
+52944,sugar,1,tbsp,0.3
+52944,allspice,0.5,tsp,0.4
+52944,worcestershire sauce,1,tsp,0.3
+52944,scotch bonnet,1,piece,0.7
+52944,lime,1,piece,0.5
+52944,vinegar,0.75,cup,0.8
+52944,black pepper,,to_taste,0.2
+52791,strawberry,500,g,1.0
+52791,cream,400,ml,0.9
+52791,meringue,3,piece,1.0
+52791,ginger cordial,1,tbsp,0.3
+52791,mint,,to_taste,0.2
+53557,chicken,908,g,1.0
+53557,black pepper,1,tbsp,0.3
+53557,garlic powder,1,tbsp,0.5
+53557,turmeric,1,tsp,0.4
+53557,cassava,1.5,cup,0.8
+53254,tomato,3,piece,1.0
+53254,bell pepper,1,piece,0.8
+53254,green chili,1,piece,0.7
+53254,onion,1,piece,0.7
+53254,garlic,2,piece,0.6
+53254,parsley,25,g,0.6
+53254,red pepper paste,2,tbsp,0.8
+53254,tomato puree,1,tbsp,0.6
+53254,pomegranate molasses,2,tbsp,0.8
+53254,chili flakes,1,tbsp,0.6
+53254,sumac,2,tsp,0.6
+53254,mint,1,tbsp,0.5
+53254,oil,60,ml,0.5
+53139,chickpea flour,200,g,1.0
+53139,black pepper,,to_taste,0.2
+53266,oil,2,tbsp,0.4
+53266,onion,1,piece,0.6
+53266,garlic,1,piece,0.5
+53266,chickpea,400,g,1.0
+53266,cumin,1,tsp,0.6
+53266,coriander seed,1,tsp,0.6
+53266,parsley,,to_taste,0.5
+53266,egg,1,piece,0.4
+53091,falafel,12,piece,1.0
+53091,tahini,0.25,cup,0.9
+53091,lemon juice,2,tbsp,0.5
+53091,garlic,2,piece,0.5
+53091,paprika,0.25,tsp,0.3
+53091,pita,6,piece,1.0
+53091,lettuce,1,piece,0.5
+53091,tomato,1,piece,0.5
+53091,cucumber,0.5,piece,0.5
+53091,pickle,1,piece,0.5
+53091,onion,0.25,piece,0.4
+53091,harissa,3,tsp,0.5

@@ -1,0 +1,191 @@
+recipe_id,ingredient,quantity,unit,importance
+53348,flour,380,g,1.0
+53348,baking powder,2,tsp,0.4
+53348,cinnamon,2,tsp,0.7
+53348,egg,1,piece,0.6
+53348,sugar,150,g,0.7
+53348,beer,250,g,0.8
+53348,milk,0.33,cup,0.5
+53348,honey,0.25,cup,0.6
+53348,butter,4,tbsp,0.6
+53348,molasses,1,tbsp,0.6
+53348,caramel,1,tsp,0.4
+53348,vanilla,1,tsp,0.4
+53348,cranberry,0.5,cup,0.6
+53348,raisin,0.5,cup,0.6
+53348,cherry,0.5,cup,0.6
+53364,cabbage,0.5,piece,1.0
+53364,carrot,2,piece,0.7
+53364,tomato,1,piece,0.5
+53364,onion,1,piece,0.6
+53364,garlic,4,piece,0.6
+53364,scallion,4,piece,0.6
+53364,thyme,4,piece,0.5
+53364,scotch bonnet,0.5,piece,0.7
+53364,butter,4,tbsp,0.6
+53364,salt,2,tsp,0.4
+53364,black pepper,1,tsp,0.4
+53344,sweet potato,908,g,1.0
+53344,milk,1.5,cup,0.8
+53344,sugar,1.5,cup,0.7
+53344,flour,0.5,cup,0.6
+53344,vanilla,1,tbsp,0.4
+53344,allspice,1,tsp,0.5
+53344,cinnamon,1,tsp,0.5
+53344,nutmeg,1,tsp,0.5
+53344,ginger,0.5,tsp,0.4
+53344,raisin,0.5,cup,0.5
+53033,rice,300,g,1.0
+53033,rice wine,1,tbsp,0.5
+53033,pickle juice,,to_taste,0.2
+53033,scallion,,to_taste,0.2
+53034,onion,1,piece,0.6
+53034,pork,1,piece,1.0
+53034,vegetable stock,150,ml,0.6
+53034,soy sauce,1,tbsp,0.6
+53034,rice wine,1,tsp,0.5
+53034,sugar,1,tsp,0.4
+53034,egg,2,piece,0.8
+53034,rice,200,g,0.9
+53034,chive,,to_taste,0.2
+52937,chicken,12,piece,1.0
+52937,lime,0.5,piece,0.4
+52937,scallion,1,piece,0.5
+52937,ginger,1,tbsp,0.6
+52937,garlic,3,piece,0.6
+52937,onion,0.5,piece,0.5
+52937,red chili,3,piece,0.7
+52937,thyme,0.5,tsp,0.4
+52937,soy sauce,2,tbsp,0.5
+52937,sugar,3,tbsp,0.5
+52937,allspice,1,tbsp,0.7
+52937,rice,200,g,0.9
+52937,milk,400,g,0.7
+52937,kidney bean,800,g,0.8
+53335,beef,908,g,1.0
+53335,split pea,1,cup,0.7
+53335,cabbage,1,piece,0.7
+53335,carrot,6,piece,0.7
+53335,turnip,1,piece,0.7
+53335,potato,8,piece,0.8
+53335,butter,3,tbsp,0.5
+53335,black pepper,,to_taste,0.3
+53220,chicken,400,g,1.0
+53220,rice,1,cup,0.9
+53220,bell pepper,2,piece,0.6
+53220,mushroom,2,piece,0.5
+53220,corn,1,piece,0.5
+53220,carrot,2,piece,0.6
+53220,raisin,,to_taste,0.4
+53220,turmeric,1,tsp,0.6
+53220,kabsa spice,1,tsp,0.8
+53220,black pepper,,to_taste,0.3
+53398,squash,1,piece,1.0
+53398,onion,5,piece,0.8
+53398,green chili,,to_taste,0.5
+53398,turmeric,1,tsp,0.5
+53398,garlic,1,piece,0.7
+53398,sugar,7,tbsp,0.6
+53398,yogurt,4,tbsp,0.8
+52971,potato,5,piece,0.9
+52971,bell pepper,1,piece,0.7
+52971,onion,5,piece,0.7
+52971,ras el hanout,1,tbsp,0.6
+52971,pumpkin,500,g,0.9
+52971,egg,24,piece,1.0
+52971,black pepper,,to_taste,0.3
+52769,french fries,250,g,1.0
+52769,doner meat,500,g,1.0
+52769,garlic sauce,,to_taste,0.7
+52769,hot sauce,,to_taste,0.6
+52769,lettuce,1,piece,0.5
+52769,tomato,1,piece,0.5
+52769,cucumber,0.33,piece,0.4
+52769,gouda,100,g,0.9
+53125,onion,2,piece,0.8
+53125,butter,1,tbsp,0.4
+53125,beef,454,g,1.0
+53125,black pepper,0.5,tsp,0.3
+53125,nutmeg,0.5,tsp,0.4
+53125,cornstarch,0.5,tbsp,0.4
+53445,bread,250,g,1.0
+53445,cheese,250,g,1.0
+53445,egg,2,piece,0.7
+53445,parsley,,to_taste,0.2
+53445,potato,3,piece,0.6
+53445,flour,100,g,0.6
+53445,milk,250,ml,0.6
+53445,onion,1,piece,0.5
+53445,butter,,to_taste,0.4
+52820,chicken,4,piece,1.0
+52820,flour,2,tbsp,0.5
+52820,egg,1,piece,0.5
+52820,breadcrumb,100,g,0.7
+52820,oil,2,tbsp,0.4
+52820,onion,2,piece,0.6
+52820,garlic,5,piece,0.5
+52820,carrot,2,piece,0.6
+52820,curry powder,4,tsp,0.9
+52820,chicken stock,600,ml,0.7
+52820,honey,2,tsp,0.4
+52820,soy sauce,4,tsp,0.5
+52820,bay leaf,1,piece,0.3
+52820,garam masala,1,tsp,0.5
+53449,lamb,500,g,1.0
+53449,cabbage,1,piece,1.0
+53449,onion,227,g,0.7
+53449,black pepper,,to_taste,0.3
+53449,turmeric,0.5,tsp,0.4
+53449,cinnamon,0.5,tsp,0.4
+53449,cilantro,2,tbsp,0.5
+53449,dill,2,tbsp,0.5
+53449,rice,57,g,0.6
+53449,chickpea,57,g,0.6
+53449,lamb fat,85,g,0.5
+53449,tomato puree,1,tbsp,0.5
+52974,lamb,750,g,1.0
+52974,saffron,1.5,tsp,0.7
+52974,onion,1,piece,0.6
+52974,parsley,30,g,0.4
+52974,butter,1,tbsp,0.4
+52974,lemon,1,piece,0.5
+52813,chicken,1,piece,1.0
+52813,egg white,1,piece,0.4
+52813,flour,1.5,cup,0.7
+52813,sugar,1,tbsp,0.3
+52813,paprika,1,tbsp,0.6
+52813,onion salt,2,tsp,0.4
+52813,chili powder,1,tsp,0.5
+52813,black pepper,1,tsp,0.4
+52813,celery salt,0.5,tsp,0.4
+52813,sage,0.5,tsp,0.3
+52813,garlic powder,0.5,tsp,0.4
+52813,allspice,0.5,tsp,0.3
+52813,oregano,0.5,tsp,0.3
+52813,basil,0.5,tsp,0.3
+52813,marjoram,0.5,tsp,0.3
+53112,beef,908,g,1.0
+53112,garlic,4,piece,0.6
+53112,ginger,2,tsp,0.6
+53112,onion,2,piece,0.6
+53112,tomato,4,piece,0.7
+53112,paprika,2,tbsp,0.6
+53112,black pepper,0.5,tsp,0.3
+53112,curry powder,2,tsp,0.9
+53112,tomato puree,4,tbsp,0.6
+53112,chili pepper,1,piece,0.5
+53112,cilantro,,to_taste,0.3
+53494,egg,4,piece,0.9
+53494,butter,80,g,0.6
+53494,mozzarella,120,g,0.9
+53494,cream cheese,30,g,0.6
+53494,baking powder,1,tsp,0.4
+53494,feta,60,g,1.0
+53494,sesame seed,,to_taste,0.2
+52859,digestive biscuit,300,g,0.9
+52859,butter,150,g,0.7
+52859,condensed milk,400,g,0.9
+52859,egg yolk,3,piece,0.7
+52859,lime,4,piece,1.0
+52859,cream,300,ml,0.7
+52859,sugar,1,tbsp,0.4

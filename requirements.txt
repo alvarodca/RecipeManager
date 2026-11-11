@@ -3,3 +3,4 @@ supabase
 pandas
 python-dotenv
 neo4j
+google-generativeai

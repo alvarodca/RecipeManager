@@ -1,0 +1,169 @@
+recipe_id,ingredient,quantity,unit,importance
+53123,lamb,1362,g,1.0
+53123,cabbage,1,piece,0.9
+53123,black pepper,3,tbsp,0.5
+53123,flour,5,tbsp,0.4
+53188,pork,500,g,1.0
+53188,onion,1,piece,0.6
+53188,garlic,2,piece,0.5
+53188,bread,2,piece,0.6
+53188,milk,30,ml,0.3
+53188,egg,1,piece,0.6
+53188,black pepper,0.5,tsp,0.3
+53188,marjoram,1,tsp,0.5
+53188,mustard,1,tsp,0.4
+53188,parsley,1,tbsp,0.3
+53188,flour,0.5,cup,0.5
+53188,breadcrumb,1,cup,0.6
+53092,green bean,448,g,1.0
+53092,garlic,1,piece,0.6
+53092,cilantro,0.25,cup,0.5
+52919,potato,225,g,1.0
+52919,fennel,1,piece,0.9
+52919,garlic,1,piece,0.4
+52919,milk,75,ml,0.6
+52919,cream,100,ml,0.7
+52919,butter,,to_taste,0.2
+52919,parmesan,,to_taste,0.3
+53030,flour,4,cup,1.0
+53030,butter,1,cup,0.8
+52835,cream,227,g,0.8
+52835,butter,25,g,0.6
+52835,cornstarch,1,tsp,0.3
+52835,parmesan,100,g,0.8
+52835,nutmeg,,to_taste,0.2
+52835,fettuccine,250,g,1.0
+52835,parsley,,to_taste,0.2
+53342,flour,2,cup,0.9
+53342,sugar,0.5,cup,0.6
+53342,baking powder,2,tsp,0.4
+53342,ginger,1,tsp,0.4
+53342,allspice,1,tsp,0.4
+53342,cinnamon,1,tsp,0.4
+53342,raisin,1,cup,1.0
+53342,butter,0.33,cup,0.6
+53342,molasses,0.5,cup,0.8
+53399,milk,6,cup,1.0
+53399,cornstarch,5,tbsp,0.8
+53399,sugar,1.5,cup,0.7
+53399,cardamom,0.5,tsp,0.5
+53399,rose water,1,tsp,0.5
+53399,almond,,to_taste,0.3
+53399,pistachio,,to_taste,0.3
+53043,haddock,600,g,1.0
+53043,potato,300,g,0.8
+53043,green chili,1,piece,0.5
+53043,cilantro,3,tbsp,0.4
+53043,cumin,1,tsp,0.4
+53043,black pepper,0.5,tsp,0.3
+53043,garlic,3,piece,0.4
+53043,ginger,2,piece,0.4
+53043,flour,2,tbsp,0.4
+53043,egg,3,piece,0.6
+53043,breadcrumb,75,g,0.6
+52802,potato,900,g,0.9
+52802,milk,600,ml,0.6
+52802,white fish,800,g,1.0
+52802,flour,1,tbsp,0.4
+52802,nutmeg,,to_taste,0.2
+52802,cream,3,tbsp,0.5
+52802,jerusalem artichoke,200,g,0.5
+52802,leek,1,piece,0.5
+52802,shrimp,200,g,0.7
+52802,parsley,,to_taste,0.3
+52802,dill,,to_taste,0.3
+52802,lemon,1,piece,0.3
+52802,gruyere,25,g,0.4
+53079,onion,1,piece,0.5
+53079,carrot,2,piece,0.5
+53079,fish stock,3,cup,0.8
+53079,potato,4,piece,0.7
+53079,bay leaf,3,piece,0.3
+53079,cod,1,piece,1.0
+53079,salmon,1,piece,1.0
+52918,shrimp,6,piece,0.8
+52918,white wine,150,ml,0.6
+52918,fish stock,200,ml,0.7
+52918,fennel,1,piece,0.5
+52918,onion,1,piece,0.5
+52918,garlic,3,piece,0.4
+52918,potato,1,piece,0.5
+52918,orange,1,piece,0.4
+52918,star anise,1,piece,0.3
+52918,bay leaf,1,piece,0.3
+52918,harissa,1.5,tsp,0.5
+52918,tomato puree,2,tbsp,0.5
+52918,tomato,400,g,0.7
+52918,mussel,,to_taste,0.6
+52918,white fish,200,g,1.0
+52918,thyme,2,piece,0.3
+52918,bread,,to_taste,0.2
+53122,fish,454,g,1.0
+53122,garlic,1,piece,0.4
+53122,potato,2,piece,0.6
+53122,carrot,2,piece,0.6
+53122,leek,1,piece,0.6
+53122,butter,3,tbsp,0.5
+53122,flour,5,tbsp,0.5
+53122,fish stock,4,cup,0.8
+53122,milk,1,cup,0.7
+53122,cream,1.25,cup,0.8
+53122,shrimp,1,cup,0.7
+53122,chive,1,tbsp,0.3
+52906,butter,75,g,0.6
+52906,leek,1,kg,1.0
+52906,cream,300,ml,0.8
+52906,egg,1,piece,0.6
+52906,egg yolk,3,piece,0.6
+52906,nutmeg,0.25,tsp,0.3
+52906,flour,225,g,0.8
+52906,lard,60,g,0.5
+52906,cheddar,50,g,0.6
+53322,sugar,100,g,0.9
+53322,milk,350,g,0.9
+53322,vanilla,1,piece,0.5
+53322,egg yolk,4,piece,0.8
+53322,egg,2,piece,1.0
+53322,dulce de leche,,to_taste,0.3
+53341,graham cracker crumbs,1.5,cup,0.9
+53341,butter,6,tbsp,0.6
+53341,sugar,0.5,cup,0.7
+53341,cinnamon,0.5,tsp,0.4
+53341,milk,2.5,cup,1.0
+53341,cornstarch,0.25,cup,0.7
+53341,egg yolk,3,piece,0.8
+53341,vanilla,1,tsp,0.5
+53341,egg white,3,piece,0.8
+53341,cream of tartar,0.25,tsp,0.3
+53464,potato,600,g,0.9
+53464,carrot,200,g,0.7
+53464,turnip,200,g,0.7
+53464,leek,250,g,0.7
+53464,sausage,4,piece,1.0
+53464,onion,1,piece,0.5
+53464,garlic,3,piece,0.4
+53464,bay leaf,2,piece,0.3
+53464,thyme,4,piece,0.3
+53464,chicken stock,600,ml,0.7
+53464,mustard,1,tbsp,0.4
+53464,butter,1,tbsp,0.4
+53464,black pepper,,to_taste,0.2
+53413,flour,1,kg,1.0
+53413,butter,220,g,0.8
+53413,yogurt,5,tbsp,0.7
+53413,cream,3,tbsp,0.6
+53413,sour cream,500,ml,0.8
+52815,onion,1,piece,0.5
+52815,garlic,2,piece,0.6
+52815,carrot,1,piece,0.5
+52815,lentil,2.25,cup,1.0
+52815,thyme,1,tsp,0.6
+52815,bay leaf,3,piece,0.3
+52815,celery,2,piece,0.5
+52915,egg,3,piece,1.0
+52915,butter,,to_taste,0.5
+52915,parmesan,1,tsp,0.4
+52915,tarragon,3,piece,0.4
+52915,parsley,1,tbsp,0.4
+52915,chive,1,tbsp,0.4
+52915,gruyere,4,tbsp,0.6

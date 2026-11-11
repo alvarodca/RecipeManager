@@ -1,0 +1,80 @@
+ingredient,substitute,score
+doubanjiang,chili bean paste,0.95
+doubanjiang,gochujang,0.6
+doubanjiang,red pepper paste,0.5
+doubanjiang,chili sauce,0.4
+dried fruit,mixed fruit,0.85
+dried fruit,raisin,0.8
+dried fruit,currant,0.75
+dried fruit,date,0.7
+dried fruit,prune,0.7
+dried shrimp,shrimp paste,0.6
+dried shrimp,anchovy,0.5
+dried shrimp,fish sauce,0.5
+dried shrimp,shrimp,0.4
+duck,chicken,0.6
+duck,turkey,0.5
+duck,meat,0.5
+duck,pork,0.4
+duck sauce,plum sauce,0.9
+duck sauce,sweet chili sauce,0.5
+duck sauce,hoisin sauce,0.5
+dulce de leche,caramel,0.9
+dulce de leche,condensed milk,0.6
+egg,tofu,0.4
+egg noodle,noodle,0.9
+egg noodle,fettuccine,0.7
+egg noodle,linguine,0.7
+egg noodle,spaghetti,0.6
+egg noodle,udon,0.5
+egg roll wrapper,wonton wrapper,0.8
+egg roll wrapper,phyllo pastry,0.5
+egg roll wrapper,rice paper,0.4
+egg white,egg,0.5
+egg yolk,egg,0.6
+egg yolk,mayonnaise,0.4
+eggplant,zucchini,0.7
+eggplant,squash,0.6
+eggplant,mushroom,0.5
+eggplant,butternut squash,0.4
+emmental,swiss cheese,0.95
+emmental,gruyere,0.9
+emmental,gouda,0.7
+emmental,cheese,0.6
+emmental,cheddar,0.5
+enchilada sauce,salsa,0.6
+enchilada sauce,tomato sauce,0.5
+enchilada sauce,chili sauce,0.5
+enchilada sauce,tomato puree,0.4
+english muffin,bread,0.6
+english muffin,pita,0.5
+fajita seasoning,cajun seasoning,0.7
+fajita seasoning,chili powder,0.6
+fajita seasoning,sazon,0.5
+fajita seasoning,jerk seasoning,0.4
+farfalle,penne,0.8
+farfalle,rigatoni,0.8
+farfalle,macaroni,0.7
+farfalle,fettuccine,0.6
+farfalle,spaghetti,0.5
+farmer cheese,quark,0.85
+farmer cheese,cottage cheese,0.8
+farmer cheese,ricotta,0.8
+farmer cheese,queso fresco,0.7
+farmer cheese,goat cheese,0.6
+fennel,celery,0.6
+fennel,celeriac,0.4
+fennel,leek,0.4
+fennel seed,caraway seed,0.8
+fennel seed,star anise,0.7
+fennel seed,coriander seed,0.4
+fenugreek,mustard seed,0.5
+fenugreek,curry powder,0.5
+fermented black bean,doubanjiang,0.5
+fermented black bean,soy sauce,0.5
+fermented black bean,black bean,0.4
+feta,goat cheese,0.8
+feta,bryndza,0.8
+feta,queso fresco,0.7
+feta,ricotta,0.5
+feta,cheese,0.5

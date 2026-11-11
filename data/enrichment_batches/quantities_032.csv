@@ -1,0 +1,154 @@
+recipe_id,ingredient,quantity,unit,importance
+53201,chicken,450,g,1.0
+53201,garlic,3,tbsp,0.6
+53201,shallot,3,tbsp,0.5
+53201,red chili,3,piece,0.8
+53201,fish sauce,2,tbsp,0.7
+53201,soy sauce,2,tsp,0.6
+53201,sugar,2,tsp,0.4
+53201,basil,,to_taste,0.9
+52817,eggplant,6,piece,1.0
+52817,harissa,0.5,tbsp,0.8
+52817,chickpea,1,piece,0.8
+52817,tomato,2,cup,0.6
+52817,yogurt,1.5,cup,0.8
+52817,cumin,1,tbsp,0.7
+52817,parsley,0.5,cup,0.4
+53082,strawberry,1136,ml,1.0
+53082,sugar,4,tbsp,0.6
+53082,orange liqueur,4,tbsp,0.8
+53082,cream,1,cup,0.8
+53082,sour cream,0.25,cup,0.7
+53005,flour,350,g,0.8
+53005,sugar,2,tbsp,0.6
+53005,butter,1.13,cup,0.7
+53005,rhubarb,450,g,1.0
+53005,strawberry,450,g,1.0
+53005,cornstarch,3,tbsp,0.5
+53005,cinnamon,0.25,tsp,0.3
+53005,lemon juice,1,tsp,0.3
+53005,milk,2,tbsp,0.2
+53550,marzipan,250,g,0.8
+53550,sugar,80,g,0.6
+53550,butter,196,g,0.7
+53550,egg,4,piece,0.7
+53550,flour,50,g,0.6
+53550,chocolate,100,g,0.7
+53550,egg yolk,3,piece,0.6
+53550,cornstarch,2,tbsp,0.5
+53550,milk,0.75,cup,0.6
+53550,cream,0.5,cup,0.6
+53550,strawberry,500,g,1.0
+53550,mint,,to_taste,0.2
+53067,bell pepper,4,piece,1.0
+53067,onion,1,piece,0.5
+53067,garlic,2,piece,0.5
+53067,quinoa,1,cup,0.9
+53067,black bean,1,piece,0.9
+53067,corn,1,cup,0.6
+53067,tomato,1,piece,0.6
+53067,cumin,1,tsp,0.5
+53067,chili powder,0.5,tsp,0.5
+53067,paprika,0.5,tsp,0.4
+53067,black pepper,,to_taste,0.2
+53067,cheese,1.5,cup,0.7
+53067,cilantro,,to_taste,0.3
+53435,rice,1,cup,1.0
+53435,chicken stock,2,cup,0.6
+53435,tomato sauce,1,cup,0.6
+53435,allspice,0.25,tsp,0.4
+53435,cinnamon,0.5,tsp,0.4
+53435,onion,1,piece,0.6
+53435,raisin,0.5,cup,0.5
+53435,dill,0.5,cup,0.6
+53435,pine nut,0.5,cup,0.6
+53435,lemon,1,piece,0.5
+53435,black pepper,,to_taste,0.2
+53008,tomato,4,piece,1.0
+53008,sugar,,to_taste,0.2
+53008,onion,1,piece,0.5
+53008,garlic,2,piece,0.4
+53008,lamb,200,g,1.0
+53008,cinnamon,1,tbsp,0.4
+53008,tomato puree,2,tbsp,0.5
+53008,rice,50,g,0.7
+53008,chicken stock,100,ml,0.5
+53008,dill,4,tbsp,0.4
+53008,parsley,2,tbsp,0.4
+53008,mint,1,tbsp,0.4
+53558,plantain,3,piece,1.0
+52931,sugar,2,cup,1.0
+52931,butter,0.25,cup,0.7
+52931,egg,2,piece,0.7
+52931,vanilla,1,tsp,0.4
+52931,flour,0.5,cup,0.7
+52931,milk,1.5,cup,0.8
+53130,almond,2,cup,1.0
+53130,egg,3,piece,0.8
+53130,sugar,1.25,cup,0.8
+53130,flour,2,tbsp,0.5
+53130,baking powder,1,tsp,0.5
+53130,egg yolk,5,piece,0.8
+53130,cream,0.5,cup,0.7
+53130,vanilla,1,tsp,0.4
+53130,butter,100,g,0.8
+53113,onion,2,piece,0.6
+53113,kale,454,g,1.0
+53113,cream,1,cup,0.6
+53187,potato,700,g,1.0
+53187,flour,300,g,0.8
+53187,semolina,100,g,0.6
+53187,poppy seed,150,g,1.0
+53187,sugar,100,g,0.7
+53187,butter,100,g,0.7
+52911,oil,1,tbsp,0.3
+52911,leek,2,piece,0.7
+52911,zucchini,1,piece,0.7
+52911,vegetable stock,1,l,0.7
+52911,cannellini bean,400,g,0.8
+52911,green bean,200,g,0.7
+52911,tomato,3,piece,0.7
+52911,garlic,3,piece,0.8
+52911,basil,,to_taste,0.9
+52911,parmesan,40,g,0.8
+52889,strawberry,300,g,0.9
+52889,blackberry,250,g,0.9
+52889,redcurrant,100,g,0.8
+52889,raspberry,500,g,1.0
+52889,sugar,175,g,0.7
+52889,bread,7,piece,1.0
+53065,rice,300,ml,1.0
+53065,rice wine,100,ml,0.7
+53065,sugar,2,tbsp,0.5
+53065,mayonnaise,3,tbsp,0.5
+53065,soy sauce,1,tbsp,0.6
+53065,cucumber,1,piece,0.7
+53376,chicken,454,g,1.0
+53376,egg white,1,piece,0.4
+53376,salt,1,tsp,0.3
+53376,cornstarch,2,tsp,0.5
+53376,pineapple,280,g,0.9
+53376,pineapple juice,0.25,cup,0.7
+53376,vinegar,0.25,cup,0.8
+53376,ketchup,0.25,cup,0.7
+53376,sugar,3,tbsp,0.8
+53376,bell pepper,2,piece,0.7
+53376,ginger,1,tsp,0.5
+52949,pork,200,g,1.0
+52949,egg,1,piece,0.4
+52949,sugar,1,tsp,0.7
+52949,soy sauce,10,g,0.5
+52949,starch,10,g,0.5
+52949,tomato puree,30,g,0.7
+52949,vinegar,10,g,0.8
+52949,cilantro,,to_taste,0.2
+53275,sweet potato,1200,g,1.0
+53275,shallot,2,piece,0.6
+53275,scallion,4,piece,0.6
+53275,chive,,to_taste,0.5
+53275,vinegar,5,tbsp,0.7
+53275,oil,2,tbsp,0.4
+53275,honey,2,tbsp,0.6
+53089,sugar,0.5,tsp,0.3
+53089,flour,3,cup,1.0
+53089,yeast,1.5,tsp,0.9

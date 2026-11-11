@@ -1,0 +1,57 @@
+recipe_id,ingredient,quantity,unit,importance
+52917,cream,568,ml,1.0
+52917,chocolate chips,100,g,0.9
+52917,vanilla,1,piece,0.4
+52917,egg yolk,6,piece,1.0
+52917,sugar,2,tbsp,0.7
+52948,pork,454,g,1.0
+52948,garlic,3,piece,0.4
+52948,ginger,1,tsp,0.4
+52948,soy sauce,1,tbsp,0.5
+52948,oil,1,tsp,0.3
+52948,carrot,3,piece,0.5
+52948,celery,3,piece,0.4
+52948,scallion,6,piece,0.5
+52948,wonton wrapper,1,piece,1.0
+52871,udon,250,g,1.0
+52871,oil,2,tbsp,0.3
+52871,onion,1,piece,0.5
+52871,cabbage,0.25,piece,0.6
+52871,shiitake mushroom,10,piece,0.6
+52871,scallion,4,piece,0.5
+52871,rice wine,4,tbsp,0.6
+52871,soy sauce,2,tbsp,0.7
+52871,sugar,1,tbsp,0.4
+52871,worcestershire sauce,1,tbsp,0.5
+53097,flour,140,g,1.0
+53097,egg,4,piece,1.0
+53097,milk,200,ml,1.0
+53097,oil,,to_taste,0.5
+53294,bread,2,piece,1.0
+53294,butter,1,tbsp,0.3
+53294,onion,1,piece,0.5
+53294,mushroom,300,g,0.9
+53294,garlic,1,piece,0.3
+53294,mayonnaise,1,tbsp,0.3
+53294,cheddar,50,g,0.7
+53294,ham,75,g,0.7
+53294,sausage,75,g,0.7
+53294,mozzarella,50,g,0.7
+53294,dill,2,piece,0.2
+53294,chive,1,tbsp,0.2
+53294,ketchup,,to_taste,0.4
+53394,yeast,10,g,0.8
+53394,milk,200,ml,0.7
+53394,sugar,100,g,1.0
+53394,flour,400,g,1.0
+53394,egg,1,piece,0.6
+53394,butter,75,g,0.7
+53394,cinnamon,1,tbsp,0.9
+53394,cardamom,1,tbsp,0.5
+53189,potato,1,kg,1.0
+53189,onion,1,piece,0.6
+53189,garlic,2,piece,0.5
+53189,egg,4,piece,0.7
+53189,flour,4,tbsp,0.6
+53189,marjoram,1,tsp,0.6
+53189,black pepper,,to_taste,0.3

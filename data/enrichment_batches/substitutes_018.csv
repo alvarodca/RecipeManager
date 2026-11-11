@@ -1,0 +1,83 @@
+ingredient,substitute,score
+taro,yam,0.8
+taro,sweet potato,0.7
+taro,cassava,0.7
+taro,potato,0.6
+taro,breadfruit,0.5
+tarragon,marjoram,0.6
+tarragon,dill,0.6
+tarragon,basil,0.5
+tarragon,fennel seed,0.5
+tarragon,oregano,0.4
+tempeh,tofu,0.8
+tempeh,soybean,0.5
+thyme,marjoram,0.8
+thyme,oregano,0.8
+thyme,summer savory,0.8
+thyme,rosemary,0.7
+thyme,sage,0.6
+tofu,paneer,0.7
+tofu,tempeh,0.7
+tomato,tomato puree,0.7
+tomato,sun-dried tomato,0.6
+tomato puree,tomato sauce,0.8
+tomato puree,tomato,0.7
+tomato sauce,tomato puree,0.8
+tomato sauce,ketchup,0.6
+tomato sauce,salsa,0.5
+toor dal,split pea,0.8
+toor dal,lentil,0.8
+toor dal,chickpea,0.6
+tortilla,pita,0.8
+tortilla,arepa,0.7
+tortilla,naan,0.7
+tortilla,taco shell,0.6
+tortilla,cassava bread,0.5
+trout,salmon,0.9
+trout,sea bass,0.7
+trout,red snapper,0.7
+trout,white fish,0.7
+trout,mackerel,0.6
+tuna,salmon,0.7
+tuna,mackerel,0.7
+tuna,sardine,0.6
+tuna,white fish,0.6
+turkey,chicken,0.9
+turkey,duck,0.6
+turkey,meat,0.5
+turkey ham,ham,0.9
+turkey ham,bacon,0.6
+turkish delight,marshmallow,0.4
+turkish delight,nougat,0.4
+turmeric,saffron,0.7
+turmeric,annatto,0.6
+turmeric,curry powder,0.6
+turmeric,ginger,0.5
+turnip,swede,0.9
+turnip,daikon,0.8
+turnip,radish,0.7
+turnip,celeriac,0.7
+turnip,parsnip,0.6
+udon,noodle,0.8
+udon,egg noodle,0.7
+udon,rice noodle,0.6
+udon,fettuccine,0.6
+udon,spaghetti,0.6
+vanilla,almond extract,0.4
+vasterbottensost,cheddar,0.8
+vasterbottensost,parmesan,0.8
+vasterbottensost,gruyere,0.7
+vasterbottensost,gouda,0.7
+vasterbottensost,pecorino,0.7
+veal,beef,0.8
+veal,pork,0.7
+veal,lamb,0.6
+veal,chicken,0.5
+vegetable,mixed vegetables,0.9
+vegetable stock,stock,0.8
+vegetable stock,chicken stock,0.7
+vegetable stock,beef stock,0.5
+vermicelli,rice noodle,0.8
+vermicelli,noodle,0.8
+vermicelli,egg noodle,0.6
+vermicelli,spaghetti,0.6

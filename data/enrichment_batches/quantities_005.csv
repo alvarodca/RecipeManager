@@ -1,0 +1,152 @@
+recipe_id,ingredient,quantity,unit,importance
+53438,cheddar,454,g,1.0
+53438,feta,454,g,0.9
+53438,egg,1,piece,0.6
+53438,cornstarch,5,tbsp,0.6
+53385,butter,200,g,1.0
+53385,sugar,200,g,0.8
+53385,flour,250,g,0.9
+53385,dulce de leche,200,g,0.7
+53385,chocolate,75,g,0.5
+53385,egg,1,piece,0.5
+52914,onion,2,piece,0.7
+52914,thyme,,to_taste,0.3
+52914,potato,1.5,kg,1.0
+52914,vegetable stock,425,g,0.6
+53036,potato,4,piece,1.0
+53036,scallion,1,piece,0.5
+53036,flour,100,g,0.7
+53036,egg white,1,piece,0.5
+53036,milk,150,ml,0.5
+53036,baking soda,1,tsp,0.4
+53036,butter,3,tbsp,0.5
+53036,tomato,6,piece,0.4
+53036,bacon,12,piece,0.9
+53036,egg,6,piece,0.7
+52826,beef,1,kg,1.0
+52826,onion,3,piece,0.6
+52826,garlic,4,piece,0.5
+52826,chorizo,300,g,0.7
+52826,cumin,2,tsp,0.5
+52826,allspice,2,tsp,0.4
+52826,clove,1,tsp,0.4
+52826,cinnamon,1,piece,0.4
+52826,bay leaf,3,piece,0.3
+52826,oregano,2,tsp,0.4
+52826,ancho chili,2,piece,0.8
+52826,vinegar,3,tbsp,0.4
+52826,tomato,800,g,0.7
+52826,ketchup,2,tbsp,0.4
+52826,sugar,2,tbsp,0.4
+52826,borlotti bean,800,g,0.7
+53305,cabbage,6,piece,1.0
+53305,onion,1,piece,0.5
+53305,rosemary,2,tsp,0.4
+53305,celery,1,piece,0.5
+53305,rice,140,g,0.8
+53305,chestnut,140,g,0.7
+53305,cranberry,50,g,0.5
+53305,vegetable stock,300,ml,0.6
+53305,vinegar,1,tbsp,0.4
+53305,honey,1,tsp,0.3
+53476,milk,250,ml,0.6
+53476,butter,125,g,0.6
+53476,tapioca,300,g,1.0
+53476,egg,2,piece,0.6
+53476,parmesan,100,g,1.0
+53475,butter,3,tbsp,0.5
+53475,condensed milk,400,g,1.0
+53475,cocoa powder,4,tbsp,0.9
+53475,vanilla,1,tsp,0.3
+53475,pistachio,50,g,0.4
+53475,almond,50,g,0.4
+53475,coconut,50,g,0.4
+52792,butter,25,g,0.8
+52792,bread,8,piece,1.0
+52792,raisin,50,g,0.6
+52792,cinnamon,2,tsp,0.4
+52792,milk,350,ml,0.7
+52792,cream,50,ml,0.6
+52792,egg,2,piece,0.7
+52792,sugar,25,g,0.6
+52792,nutmeg,,to_taste,0.2
+53076,bread,2,piece,1.0
+53076,egg,2,piece,1.0
+53533,beef,908,g,1.0
+53533,alinos sauce,1,cup,0.6
+53533,flour,1,cup,0.7
+53533,breadcrumb,2,cup,0.8
+53533,cumin,1,tsp,0.4
+53533,egg,3,piece,0.6
+53533,black pepper,,to_taste,0.2
+53533,parsley,2,tbsp,0.3
+53454,breadfruit,0.5,piece,1.0
+53454,onion,0.5,piece,0.5
+53454,butter,125,g,0.9
+53454,garlic,1,tbsp,0.5
+53454,tomato,500,ml,0.6
+53454,parsley,3,tbsp,0.3
+53454,lime juice,1,tbsp,0.4
+53454,black pepper,,to_taste,0.2
+53454,red pepper paste,,to_taste,0.3
+53562,breadfruit,1,piece,1.0
+53562,cod,,to_taste,0.8
+53562,lettuce,,to_taste,0.4
+52965,potato,3,piece,1.0
+52965,bacon,2,piece,0.7
+52965,garlic,,to_taste,0.4
+52965,maple syrup,1,tbsp,0.4
+52965,parsley,,to_taste,0.1
+52965,black pepper,,to_taste,0.2
+52965,allspice,,to_taste,0.2
+52913,flour,375,g,0.8
+52913,sugar,50,g,0.4
+52913,yeast,7,g,0.6
+52913,milk,75,g,0.5
+52913,egg,3,piece,0.6
+52913,butter,180,g,0.7
+52913,brie,250,g,1.0
+52913,ham,8,piece,0.9
+52842,oil,2,tbsp,0.3
+52842,onion,1,piece,0.5
+52842,celery,1,piece,0.4
+52842,leek,1,piece,0.5
+52842,potato,1,piece,0.5
+52842,butter,,to_taste,0.3
+52842,vegetable stock,1,l,0.7
+52842,broccoli,1,piece,1.0
+52842,stilton,140,g,1.0
+52940,chicken,1,piece,1.0
+52940,tomato,1,piece,0.5
+52940,onion,2,piece,0.6
+52940,garlic,2,piece,0.5
+52940,bell pepper,1,piece,0.5
+52940,carrot,1,piece,0.5
+52940,lime,1,piece,0.4
+52940,thyme,2,tsp,0.4
+52940,allspice,1,tsp,0.5
+52940,soy sauce,2,tbsp,0.6
+52940,cornstarch,2,tsp,0.4
+52940,milk,2,cup,0.6
+53126,beef,908,g,1.0
+53126,onion,1,piece,0.6
+53126,beef stock,3,cup,0.7
+53126,swede,1,piece,0.6
+53126,celery,1,piece,0.5
+53126,carrot,4,piece,0.6
+53126,parsley,4,piece,0.3
+53126,potato,454,g,0.8
+53126,leek,0.5,piece,0.5
+53190,potato,500,g,1.0
+53190,flour,200,g,0.8
+53190,egg,1,piece,0.5
+53190,bryndza,250,g,1.0
+53190,bacon,200,g,0.9
+53190,chive,,to_taste,0.1
+52961,ricotta,500,g,1.0
+52961,egg,4,piece,0.8
+52961,flour,3,tbsp,0.5
+52961,sugar,250,g,0.8
+52961,cinnamon,1,tsp,0.4
+52961,lemon,2,piece,0.4
+52961,rum,5,tbsp,0.5

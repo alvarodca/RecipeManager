@@ -1,0 +1,106 @@
+ingredient,substitute,score
+rice noodle,vermicelli,0.85
+rice noodle,noodle,0.85
+rice noodle,egg noodle,0.8
+rice noodle,udon,0.7
+rice noodle,fettuccine,0.6
+rice paper,egg roll wrapper,0.7
+rice paper,wonton wrapper,0.6
+rice paper,grape leaf,0.5
+rice paper,phyllo pastry,0.4
+rice wine,sherry,0.8
+rice wine,white wine,0.8
+rice wine,wine,0.75
+rice wine,cider,0.5
+ricotta,cottage cheese,0.85
+ricotta,farmer cheese,0.8
+ricotta,mascarpone,0.75
+ricotta,quark,0.75
+ricotta,cream cheese,0.7
+rigatoni,paccheri,0.9
+rigatoni,penne,0.9
+rigatoni,macaroni,0.85
+rigatoni,farfalle,0.75
+rigatoni,fettuccine,0.65
+rose water,orange blossom water,0.8
+rose water,vanilla,0.5
+rose water,almond extract,0.4
+rosemary,thyme,0.8
+rosemary,sage,0.75
+rosemary,oregano,0.7
+rosemary,marjoram,0.65
+rosemary,summer savory,0.65
+rum,brandy,0.8
+rum,orange liqueur,0.5
+rum,sherry,0.5
+rye,whole wheat,0.8
+rye,buckwheat,0.7
+rye,freekeh,0.65
+rye,bulgur,0.65
+rye,oat,0.6
+rye flour,flour,0.8
+rye flour,buckwheat flour,0.7
+saffron,turmeric,0.7
+saffron,annatto,0.6
+saffron,paprika,0.4
+sage,rosemary,0.75
+sage,thyme,0.75
+sage,marjoram,0.7
+sage,oregano,0.65
+sage,summer savory,0.65
+salmon,trout,0.9
+salmon,mackerel,0.7
+salmon,tuna,0.65
+salmon,white fish,0.6
+salmon,cod,0.55
+salsa,chimichurri,0.6
+salsa,chili sauce,0.6
+salsa,tomato sauce,0.55
+salsa,hot sauce,0.5
+sardine,herring,0.85
+sardine,anchovy,0.85
+sardine,mackerel,0.8
+sardine,tuna,0.6
+sardine,salmon,0.5
+saskatoon berry,blueberry,0.9
+saskatoon berry,blackberry,0.8
+saskatoon berry,mixed berries,0.8
+saskatoon berry,currant,0.7
+saskatoon berry,cranberry,0.6
+sauce,gravy,0.7
+sauce,garlic sauce,0.6
+sauce,tomato sauce,0.6
+sauce,vinaigrette,0.5
+sauce,aioli,0.5
+sauerkraut,pickle,0.7
+sauerkraut,cabbage,0.6
+sauerkraut,red cabbage,0.5
+sausage,chorizo,0.8
+sausage,blood sausage,0.7
+sausage,black pudding,0.7
+sausage,bacon,0.7
+sausage,pork,0.65
+sazon,seasoning,0.7
+sazon,annatto,0.7
+sazon,achiote paste,0.7
+sazon,fajita seasoning,0.65
+sazon,cajun seasoning,0.65
+scallion,chive,0.85
+scallion,shallot,0.8
+scallion,onion,0.8
+scallion,leek,0.75
+scotch bonnet,habanero pepper,0.95
+scotch bonnet,bird's eye chili,0.8
+scotch bonnet,chili pepper,0.7
+scotch bonnet,red chili,0.7
+scotch bonnet,cayenne pepper,0.6
+sea bass,barramundi,0.9
+sea bass,red snapper,0.85
+sea bass,white fish,0.85
+sea bass,cod,0.8
+sea bass,haddock,0.8
+seafood mix,shrimp,0.75
+seafood mix,squid,0.7
+seafood mix,clam,0.7
+seafood mix,mussel,0.7
+seafood mix,crab,0.65

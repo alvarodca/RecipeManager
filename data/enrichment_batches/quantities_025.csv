@@ -1,0 +1,194 @@
+recipe_id,ingredient,quantity,unit,importance
+53471,flour,500,g,1.0
+53471,baking powder,1,tbsp,0.6
+53471,sugar,2,tsp,0.4
+53471,milk,1,cup,0.7
+53539,green bean,454,g,1.0
+53539,beef,2,cup,0.9
+53539,onion,0.5,cup,0.5
+53539,black pepper,0.5,cup,0.4
+53539,garlic,3,piece,0.5
+53539,thyme,1,tsp,0.3
+53292,butter,140,g,0.7
+53292,honey,300,g,0.9
+53292,sugar,100,g,0.7
+53292,flour,375,g,1.0
+53292,ginger,3,tsp,0.9
+53292,cinnamon,1,tsp,0.6
+53292,clove,0.5,tsp,0.5
+53292,nutmeg,0.25,tsp,0.4
+53292,black pepper,0.25,tsp,0.3
+53292,egg,3,piece,0.7
+53292,jam,200,g,0.7
+53292,cream,225,ml,0.6
+53292,chocolate,140,g,0.7
+53019,butter,2,tbsp,0.5
+53019,onion,0.33,cup,0.6
+53019,sauerkraut,1.5,cup,0.9
+53019,potato,2,cup,0.9
+53019,egg,3,piece,0.7
+53019,sour cream,1,piece,0.6
+53019,flour,3,cup,1.0
+53019,baking powder,1,tbsp,0.5
+52837,spaghetti,300,g,1.0
+52837,onion,1,piece,0.5
+52837,garlic,2,piece,0.5
+52837,red chili,1,piece,0.5
+52837,tomato puree,1,tbsp,0.7
+52837,sardine,425,g,1.0
+52837,black olive,70,g,0.7
+52837,parmesan,,to_taste,0.4
+53039,chicken,1.5,kg,1.0
+53039,red chili,3,piece,0.8
+53039,garlic,2,piece,0.6
+53039,ginger,1,tsp,0.5
+53039,oregano,1,tsp,0.4
+53039,cilantro,1,tsp,0.4
+53039,paprika,1,tsp,0.6
+53039,vinegar,2,tbsp,0.5
+53039,onion,1,piece,0.6
+53039,carrot,2,piece,0.6
+53039,beet,1,piece,0.5
+53039,cabbage,4,piece,0.7
+53039,mayonnaise,2,tbsp,0.6
+53039,yogurt,2,tbsp,0.6
+53039,cumin,1,tsp,0.4
+53293,butter,250,g,0.8
+53293,pistachio,200,g,1.0
+53293,flour,80,g,0.8
+53293,baking powder,1,tsp,0.5
+53293,sugar,325,g,0.8
+53293,egg,4,piece,0.8
+53293,vanilla,1,tsp,0.4
+53293,mascarpone,250,g,0.7
+53293,cream,200,ml,0.7
+53293,pistachio paste,100,g,0.8
+53293,raspberry,400,g,0.7
+53293,lime,1,piece,0.4
+53224,chocolate,120,ml,0.8
+53224,pistachio,1,cup,1.0
+53224,condensed milk,3,tbsp,0.7
+53224,milk,5,tbsp,0.5
+53224,cookie,25,piece,0.8
+53224,baking powder,0.5,tsp,0.4
+53224,vinegar,0.5,tsp,0.3
+53224,vermicelli,150,g,1.0
+53224,butter,1,tbsp,0.5
+53224,cream,4,tbsp,0.6
+53160,onion,2,piece,0.7
+53160,garlic,4,piece,0.5
+53160,bell pepper,5,piece,0.8
+53160,oregano,1,tsp,0.4
+53160,thyme,,to_taste,0.3
+53160,bay leaf,4,piece,0.3
+53160,zucchini,2,piece,0.8
+53160,eggplant,1,piece,0.8
+53160,tomato,4,piece,0.8
+53160,egg,4,piece,1.0
+53160,parsley,,to_taste,0.2
+53014,sugar,1,tsp,0.3
+53014,yeast,15,g,0.7
+53014,flour,225,g,1.0
+53014,tomato puree,80,g,0.9
+53014,mozzarella,70,g,1.0
+53014,oregano,,to_taste,0.4
+53014,basil,,to_taste,0.5
+53014,black pepper,,to_taste,0.2
+53566,plantain,3,piece,1.0
+53566,cod,227,g,0.9
+53566,parsley,0.25,cup,0.4
+53295,flour,150,g,0.8
+53295,sugar,250,g,0.8
+53295,egg,8,piece,0.8
+53295,egg white,5,piece,0.6
+53295,walnut,250,g,1.0
+53295,potato starch,1,tbsp,0.4
+53295,cream,100,g,0.6
+53295,chocolate chips,100,g,0.9
+53298,yeast,10,g,0.7
+53298,sugar,90,g,0.7
+53298,flour,1,tbsp,1.0
+53298,milk,125,ml,0.7
+53298,egg yolk,7,piece,0.8
+53298,vanilla,1,tsp,0.4
+53298,cream,200,ml,0.6
+53298,butter,15,g,0.6
+53298,jam,125,ml,0.8
+53298,almond,60,g,0.5
+53298,lemon,0.5,piece,0.4
+53298,almond extract,,to_taste,0.3
+53299,bread,1,piece,0.6
+53299,milk,120,ml,0.5
+53299,onion,1,piece,0.6
+53299,beef,500,g,1.0
+53299,egg,1,piece,0.6
+53299,garlic,1,piece,0.4
+53299,marjoram,,to_taste,0.3
+53299,breadcrumb,75,g,0.6
+53162,saffron,,to_taste,0.7
+53162,oil,4,tbsp,0.4
+53162,garlic,6,piece,0.6
+53162,almond,35,g,0.8
+53162,bread,30,g,0.5
+53162,parsley,2,tbsp,0.4
+53162,chicken,8,piece,1.0
+53162,onion,1,piece,0.6
+53162,carrot,1,piece,0.5
+53162,celery,1,piece,0.5
+53162,sherry,250,ml,0.7
+53162,chicken stock,350,ml,0.7
+53162,cinnamon,1,piece,0.4
+53162,clove,,to_taste,0.3
+53162,bay leaf,2,piece,0.3
+53162,egg,2,piece,0.7
+53540,chicken,4,piece,1.0
+53540,oregano,1,tsp,0.4
+53540,cumin,1,tsp,0.4
+53540,black pepper,1,tsp,0.3
+53540,achiote paste,1.5,tsp,0.7
+53540,garlic,4,piece,0.5
+53540,onion,1,piece,0.7
+53540,tomato,1,piece,0.8
+53540,bell pepper,0.5,piece,0.6
+53540,chicken stock,2,cup,0.7
+53022,flour,1,cup,1.0
+53022,egg,2,piece,0.9
+53022,milk,1,cup,0.9
+53022,sugar,1,tsp,0.4
+53022,butter,3,tbsp,0.6
+53297,lemon juice,2,tbsp,0.6
+53297,honey,1,tbsp,0.5
+53297,thyme,2,piece,0.3
+53297,lettuce,100,g,0.8
+53297,tomato,250,g,0.7
+53297,scallion,3,piece,0.5
+53297,red chili,1,piece,0.4
+53297,pomegranate,1,piece,1.0
+53297,feta,50,g,0.7
+53301,lard,3,tbsp,0.5
+53301,onion,4,piece,0.7
+53301,cumin,1,tbsp,0.5
+53301,pork,800,g,1.0
+53301,garlic,4,piece,0.5
+53301,flour,2,tbsp,0.4
+53301,paprika,2,tbsp,0.8
+53301,beef stock,1.5,l,0.7
+53301,bay leaf,4,piece,0.3
+53301,sauerkraut,400,g,1.0
+53301,cream,200,ml,0.6
+53301,sour cream,4,tbsp,0.6
+52847,goose fat,4,tbsp,0.5
+52847,pork,350,g,1.0
+52847,onion,1,piece,0.6
+52847,garlic,10,piece,0.6
+52847,carrot,1,piece,0.5
+52847,fennel seed,1,tsp,0.4
+52847,vinegar,2,tbsp,0.4
+52847,vegetable stock,600,ml,0.6
+52847,tomato puree,1,tbsp,0.5
+52847,rosemary,2,piece,0.4
+52847,parsley,,to_taste,0.2
+52847,haricot bean,400,g,0.9
+52847,breadcrumb,2,tbsp,0.4
+52847,bread,,to_taste,0.2
+52847,broccoli,,to_taste,0.2

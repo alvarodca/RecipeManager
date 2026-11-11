@@ -1,0 +1,187 @@
+recipe_id,ingredient,quantity,unit,importance
+53183,butter,25,g,0.3
+53183,shallot,3,piece,0.5
+53183,paprika,1,tsp,0.6
+53183,garlic,2,piece,0.5
+53183,sherry,2,tbsp,0.6
+53183,breadcrumb,50,g,0.5
+53183,pork,300,g,1.0
+53183,egg yolk,1,piece,0.4
+53183,chorizo,300,g,0.9
+53183,squid,300,g,0.9
+53183,white wine,100,ml,0.6
+53183,tomato,300,g,0.7
+53183,clam,400,g,0.9
+53183,parsley,,to_taste,0.2
+53183,oil,,to_taste,0.3
+53184,onion,1,piece,0.5
+53184,bell pepper,2,piece,0.6
+53184,chorizo,50,g,0.7
+53184,garlic,2,piece,0.5
+53184,rice,250,g,1.0
+53184,tomato,400,g,0.7
+53184,shrimp,200,g,1.0
+53182,onion,1,piece,0.5
+53182,bell pepper,2,piece,0.6
+53182,garlic,2,piece,0.5
+53182,rice,250,g,1.0
+53182,vegetable stock,800,ml,0.6
+53182,saffron,,to_taste,0.7
+53182,seafood mix,400,g,1.0
+53182,lemon,0.5,piece,0.4
+53182,parsley,,to_taste,0.2
+53176,tomato,4,piece,1.0
+53176,garlic,1,piece,0.6
+53176,black pepper,,to_taste,0.2
+53176,bread,20,piece,1.0
+53176,ham,5,piece,0.9
+52872,onion,1,piece,0.7
+52872,butter,25,g,0.4
+52872,potato,400,g,1.0
+52872,garlic,6,piece,0.5
+52872,egg,8,piece,1.0
+52872,parsley,,to_taste,0.2
+52872,bread,1,piece,0.4
+52872,tomato,4,piece,0.4
+53175,lamb,2.5,kg,1.0
+53175,onion,2,piece,0.5
+53175,carrot,4,piece,0.5
+53175,garlic,5,piece,0.6
+53175,chicken stock,500,ml,0.6
+53175,butter bean,1200,g,0.9
+53175,bell pepper,450,g,0.7
+53175,black olive,300,g,0.6
+53175,parsley,4,tbsp,0.3
+53175,paprika,1,tbsp,0.6
+53175,rosemary,0.5,tsp,0.4
+53105,garlic,2,piece,0.5
+53105,lemon,1,piece,0.6
+53105,curry powder,2,tbsp,0.8
+53105,chili flakes,,to_taste,0.4
+53105,chicken,12,piece,1.0
+53105,rosemary,,to_taste,0.4
+53105,thyme,,to_taste,0.4
+53105,bay leaf,2,piece,0.3
+52771,penne,454,g,1.0
+52771,garlic,3,piece,0.7
+52771,tomato,1,piece,0.9
+52771,chili flakes,0.5,tsp,0.8
+52771,italian seasoning,0.5,tsp,0.4
+52771,basil,6,piece,0.4
+52771,parmesan,,to_taste,0.4
+53209,rice noodle,200,g,1.0
+53209,oil,1,tbsp,0.4
+53209,egg,2,piece,0.6
+53209,red chili,1,piece,0.7
+53209,ginger,1,piece,0.6
+53209,shrimp,450,g,1.0
+53209,soy sauce,1,tbsp,0.6
+53209,cilantro,,to_taste,0.3
+53209,mint,,to_taste,0.3
+53209,lime,1,piece,0.6
+53209,peanut,,to_taste,0.4
+52849,garlic,8,piece,0.5
+52849,sugar,3,tbsp,0.3
+52849,vinegar,2,tbsp,0.4
+52849,tomato,1200,g,0.8
+52849,basil,,to_taste,0.3
+52849,mascarpone,2,piece,0.7
+52849,milk,3,tbsp,0.3
+52849,parmesan,85,g,0.6
+52849,mozzarella,2,piece,0.7
+52849,spinach,1,kg,1.0
+52849,ricotta,3,piece,1.0
+52849,nutmeg,,to_taste,0.3
+52849,cannellini bean,400,g,0.6
+52886,flour,250,g,1.0
+52886,suet,125,g,0.8
+52886,currant,175,g,1.0
+52886,sugar,80,g,0.7
+52886,lemon,1,piece,0.4
+52886,orange,1,piece,0.4
+52886,milk,150,ml,0.6
+52886,custard,,to_taste,0.4
+53040,scallion,1,piece,0.8
+53040,red chili,1,piece,0.5
+53040,garlic,1,piece,0.5
+53040,shrimp,350,g,1.0
+53040,feta,75,g,0.6
+53040,butter,15,g,0.6
+53040,flour,250,g,1.0
+53040,egg,1,piece,0.5
+53040,vinegar,0.5,tsp,0.3
+52866,butternut squash,350,g,1.0
+52866,garlic,3,piece,0.5
+52866,linguine,350,g,1.0
+52866,sage,,to_taste,0.4
+53102,bell pepper,4,piece,0.7
+53102,chickpea,800,g,0.9
+53102,parsley,,to_taste,0.3
+53102,red chili,1,piece,0.5
+53102,garlic,2,piece,0.5
+53102,squid,600,g,1.0
+53102,chorizo,200,g,0.9
+53102,lemon,1,piece,0.5
+52980,potato,1.5,kg,1.0
+52980,bay leaf,2,piece,0.3
+52980,shallot,2,piece,0.5
+52980,butter,3,tbsp,0.5
+52980,kale,750,g,1.0
+52980,sausage,2,piece,0.9
+52980,milk,500,ml,0.6
+52980,nutmeg,,to_taste,0.3
+52980,black pepper,,to_taste,0.2
+53229,rice noodle,85,g,0.9
+53229,oil,1,tsp,0.3
+53229,beef,250,g,1.0
+53229,carrot,2,piece,0.6
+53229,napa cabbage,0.5,piece,0.6
+53229,scallion,4,piece,0.5
+53229,cilantro,,to_taste,0.3
+53229,red chili,1,piece,0.5
+53229,lime,1,piece,0.5
+53229,sugar,2,tsp,0.4
+53229,vinegar,1,tsp,0.4
+53229,garlic,1,piece,0.4
+53229,fish sauce,0.5,tbsp,0.6
+52881,puff pastry,300,g,1.0
+52881,egg white,,to_taste,0.3
+52881,egg yolk,,to_taste,0.3
+52881,beef,70,ml,1.0
+52881,lamb kidney,200,g,1.0
+52881,onion,2,piece,0.6
+52881,flour,30,g,0.4
+52881,beef stock,85,ml,0.6
+52881,black pepper,,to_taste,0.2
+52881,worcestershire sauce,,to_taste,0.4
+52935,oil,2,tbsp,0.3
+52935,beef,4,piece,1.0
+52935,beef stock,1.5,cup,0.7
+52935,butter,2,tbsp,0.4
+52935,garlic,2,piece,0.5
+52935,shallot,1,piece,0.5
+52935,mushroom,112,g,0.8
+52935,brandy,0.25,cup,0.7
+52935,cream,0.25,cup,0.7
+52935,mustard,1,tbsp,0.6
+52935,worcestershire sauce,1,tbsp,0.5
+52935,hot sauce,,to_taste,0.3
+52935,parsley,1,tbsp,0.3
+52935,chive,1,tbsp,0.3
+52935,black pepper,,to_taste,0.2
+53110,chicken,8,piece,1.0
+53110,soy sauce,2,tbsp,0.8
+53110,honey,1,tbsp,0.8
+53110,tomato puree,1,tsp,0.4
+53110,mustard,1,tbsp,0.6
+52793,date,225,g,1.0
+52793,vanilla,1,tsp,0.4
+52793,flour,175,g,0.9
+52793,baking soda,1,tsp,0.5
+52793,egg,2,piece,0.7
+52793,butter,85,g,0.7
+52793,sugar,315,g,0.9
+52793,molasses,2,tbsp,0.7
+52793,milk,100,ml,0.5
+52793,ice cream,1,piece,0.4
+52793,cream,225,ml,0.8

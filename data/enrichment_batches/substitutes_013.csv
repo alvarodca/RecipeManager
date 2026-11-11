@@ -1,0 +1,107 @@
+ingredient,substitute,score
+peanut butter,tahini,0.6
+peanut butter,almond paste,0.5
+pear,apple,0.85
+pear,peach,0.6
+pear,apricot,0.5
+pecan,walnut,0.9
+pecan,hazelnut,0.7
+pecan,almond,0.6
+pecan,cashew,0.5
+pecorino,parmesan,0.95
+pecorino,cheese,0.7
+pecorino,gruyere,0.6
+pecorino,feta,0.5
+pecorino,vasterbottensost,0.5
+penne,rigatoni,0.95
+penne,paccheri,0.85
+penne,macaroni,0.8
+penne,farfalle,0.8
+penne,fettuccine,0.7
+peppadew pepper,banana pepper,0.7
+peppadew pepper,bell pepper,0.6
+peppadew pepper,padron pepper,0.5
+peppadew pepper,jalapeno,0.5
+phyllo pastry,puff pastry,0.7
+phyllo pastry,kataifi,0.7
+phyllo pastry,shortcrust pastry,0.5
+phyllo pastry,egg roll wrapper,0.5
+phyllo pastry,wonton wrapper,0.4
+pickle,caper,0.6
+pickle,sauerkraut,0.6
+pickle,cucumber,0.5
+pickle,green olive,0.5
+pickle juice,brine,0.85
+pickle juice,vinegar,0.75
+pickle juice,lemon juice,0.5
+pig's trotter,oxtail,0.6
+pig's trotter,pork,0.6
+pig's trotter,ham,0.5
+pine nut,walnut,0.7
+pine nut,almond,0.7
+pine nut,cashew,0.7
+pine nut,pistachio,0.65
+pine nut,seed,0.6
+pineapple,mango,0.7
+pineapple,papaya,0.6
+pineapple,peach,0.5
+pineapple,orange,0.4
+pineapple,apple,0.4
+pineapple juice,orange juice,0.7
+pineapple juice,peach juice,0.6
+pineapple juice,grapefruit,0.5
+pinto bean,borlotti bean,0.9
+pinto bean,black bean,0.85
+pinto bean,kidney bean,0.85
+pinto bean,cannellini bean,0.8
+pinto bean,navy bean,0.8
+pistachio,almond,0.75
+pistachio,cashew,0.7
+pistachio,pine nut,0.65
+pistachio,walnut,0.65
+pistachio,hazelnut,0.65
+pistachio paste,almond paste,0.8
+pistachio paste,marzipan,0.7
+pistachio paste,tahini,0.5
+pistachio paste,peanut butter,0.5
+pita,naan,0.85
+pita,tortilla,0.8
+pita,bread,0.7
+pita,arepa,0.6
+pita,cassava bread,0.5
+plantain,banana,0.75
+plantain,breadfruit,0.6
+plantain,cassava,0.6
+plantain,sweet potato,0.6
+plantain,potato,0.5
+plum sauce,duck sauce,0.9
+plum sauce,hoisin sauce,0.75
+plum sauce,sweet chili sauce,0.6
+plum sauce,chili jam,0.5
+plum sauce,barbecue sauce,0.5
+pomegranate,cranberry,0.65
+pomegranate,redcurrant,0.65
+pomegranate,raspberry,0.5
+pomegranate,blackberry,0.5
+pomegranate,cherry,0.4
+pomegranate molasses,tamarind paste,0.7
+pomegranate molasses,date molasses,0.65
+pomegranate molasses,molasses,0.6
+pomegranate molasses,tamarind,0.6
+popcorn,pretzel,0.5
+popcorn,cereal,0.5
+poppy seed,sesame seed,0.8
+poppy seed,seed,0.6
+poppy seed,mustard seed,0.5
+poppy seed,caraway seed,0.4
+poppy seed,fennel seed,0.4
+pork,meat,0.8
+pork,chicken,0.7
+pork,turkey,0.7
+pork,veal,0.7
+pork,beef,0.65
+potato,sweet potato,0.8
+potato,yam,0.75
+potato,celeriac,0.7
+potato,parsnip,0.7
+potato,turnip,0.7

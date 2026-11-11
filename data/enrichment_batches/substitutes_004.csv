@@ -1,0 +1,92 @@
+ingredient,substitute,score
+chili powder,cayenne pepper,0.8
+chili powder,ancho chili,0.75
+chili powder,chili flakes,0.75
+chili powder,paprika,0.7
+chili powder,cajun seasoning,0.5
+chili sauce,hot sauce,0.8
+chili sauce,harissa,0.6
+chili sauce,sweet chili sauce,0.6
+chili sauce,gochujang,0.5
+chili sauce,salsa,0.5
+chimichurri,vinaigrette,0.5
+chimichurri,salsa,0.5
+chinese broccoli,bok choy,0.85
+chinese broccoli,broccoli,0.8
+chinese broccoli,kale,0.7
+chinese broccoli,water spinach,0.65
+chinese broccoli,cabbage,0.6
+chive,scallion,0.9
+chive,leek,0.7
+chive,shallot,0.6
+chive,onion,0.6
+chocolate,chocolate bar,0.95
+chocolate,chocolate chips,0.95
+chocolate,cocoa powder,0.75
+chocolate bar,chocolate,0.95
+chocolate bar,chocolate chips,0.9
+chocolate bar,cocoa powder,0.7
+chocolate chips,chocolate,0.95
+chocolate chips,chocolate bar,0.95
+chocolate chips,cocoa powder,0.6
+chorizo,sausage,0.85
+chorizo,bacon,0.6
+chorizo,blood sausage,0.5
+chorizo,ham,0.5
+chorizo,pork,0.4
+christmas pudding,mincemeat,0.4
+cider,beer,0.7
+cider,white wine,0.7
+cider,wine,0.6
+cilantro,parsley,0.7
+cilantro,coriander seed,0.4
+cilantro,mint,0.4
+cilantro,basil,0.4
+cinnamon,allspice,0.75
+cinnamon,mixed spice,0.75
+cinnamon,nutmeg,0.7
+cinnamon,clove,0.65
+cinnamon,cardamom,0.6
+clam,mussel,0.85
+clam,oyster,0.8
+clam,seafood mix,0.7
+clam,squid,0.5
+clam,shrimp,0.5
+clove,allspice,0.8
+clove,nutmeg,0.7
+clove,cinnamon,0.65
+clove,mixed spice,0.65
+clove,star anise,0.5
+cocoa powder,chocolate,0.75
+cocoa powder,chocolate bar,0.7
+cocoa powder,chocolate chips,0.7
+coconut,coconut cream,0.7
+coconut cream,cream,0.65
+coconut cream,coconut,0.6
+coconut cream,sour cream,0.4
+coconut cream,mascarpone,0.4
+coconut cream,yogurt,0.4
+cod,white fish,0.9
+cod,haddock,0.9
+cod,hake,0.85
+cod,sea bass,0.75
+cod,barramundi,0.75
+colby jack,monterey jack,0.9
+colby jack,cheddar,0.85
+colby jack,cheese,0.8
+colby jack,gouda,0.75
+colby jack,emmental,0.6
+conch,clam,0.7
+conch,squid,0.65
+conch,mussel,0.65
+conch,seafood mix,0.6
+conch,oyster,0.6
+condensed milk,dulce de leche,0.7
+condensed milk,cream,0.5
+condensed milk,milk,0.5
+cookie,digestive biscuit,0.85
+coriander seed,cumin,0.7
+coriander seed,caraway seed,0.65
+coriander seed,fennel seed,0.6
+coriander seed,cardamom,0.5
+coriander seed,cilantro,0.4

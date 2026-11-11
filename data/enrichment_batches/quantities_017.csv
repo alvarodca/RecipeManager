@@ -1,0 +1,165 @@
+recipe_id,ingredient,quantity,unit,importance
+53258,lamb,4,piece,1.0
+53258,cumin,1,tsp,0.7
+53258,sugar,1,tbsp,0.3
+53258,vinegar,3,tbsp,0.4
+53258,carrot,2,piece,0.5
+53258,scallion,2,piece,0.4
+53258,cabbage,400,g,0.7
+53258,peppadew pepper,5,piece,0.5
+53258,mayonnaise,3,tbsp,0.6
+53258,pita,4,piece,0.9
+53269,chickpea,400,g,1.0
+53269,tahini,1,tbsp,0.8
+53269,garlic,1,piece,0.5
+53269,yogurt,3,tbsp,0.5
+53269,lemon,0.5,piece,0.6
+53552,milk,1,cup,0.6
+53552,yeast,25,g,0.8
+53552,egg,2,piece,0.5
+53552,sugar,40,g,0.5
+53552,salt,1,tsp,0.3
+53552,cardamom,2,tsp,0.8
+53552,flour,500,g,1.0
+53552,butter,100,g,0.7
+53253,eggplant,3,piece,1.0
+53253,onion,1,piece,0.6
+53253,garlic,2,piece,0.5
+53253,cinnamon,1,tsp,0.4
+53253,tomato,8,piece,0.8
+53253,parsley,,to_taste,0.3
+53253,lamb,12,piece,1.0
+53253,paprika,,to_taste,0.3
+53253,lemon,1,piece,0.5
+53253,yogurt,150,g,0.7
+53253,cucumber,0.5,piece,0.6
+53253,mint,2,tbsp,0.5
+52781,whole wheat,300,g,0.5
+52781,lamb,2,kg,1.0
+52781,shallot,24,piece,0.6
+52781,carrot,4,piece,0.7
+52781,turnip,2,piece,0.6
+52781,celeriac,1,piece,0.5
+52781,potato,350,g,0.8
+52781,white wine,150,ml,0.5
+52781,sugar,1,tsp,0.2
+52781,thyme,4,piece,0.4
+52781,oregano,4,piece,0.4
+52781,chicken stock,450,ml,0.6
+53436,yogurt,2,cup,1.0
+53436,water,1,cup,0.4
+53436,garlic,1,piece,0.6
+53436,mint,1,tsp,0.7
+53436,cucumber,1,piece,1.0
+53339,egg,1,piece,0.5
+53339,butter,1,cup,0.7
+53339,sugar,1,cup,0.7
+53339,molasses,0.5,cup,0.7
+53339,vanilla,1,tsp,0.4
+53339,baking powder,2,tsp,0.5
+53339,cinnamon,1,tsp,0.4
+53339,flour,4,cup,0.9
+53339,jam,2,cup,1.0
+52890,butter,50,g,0.6
+52890,flour,250,g,0.9
+52890,vanilla,1,piece,0.3
+52890,suet,50,g,0.7
+52890,milk,150,ml,0.5
+52890,jam,100,g,1.0
+52890,custard,,to_taste,0.3
+53351,banana,3,piece,1.0
+53351,vanilla,1,tsp,0.4
+53351,cinnamon,0.5,tsp,0.5
+53351,nutmeg,0.25,tsp,0.4
+53351,sugar,3,tbsp,0.6
+53351,flour,1,cup,0.9
+52938,flour,4,cup,0.9
+52938,curry powder,1,tsp,0.6
+52938,butter,250,g,0.7
+52938,beef,900,g,1.0
+52938,allspice,1,tsp,0.5
+52938,black pepper,0.5,tsp,0.3
+52938,onion,1,cup,0.6
+52938,bell pepper,,to_taste,0.4
+52938,garlic,2,tsp,0.5
+52938,thyme,1,tbsp,0.4
+52938,ketchup,2,tbsp,0.4
+52938,egg,1,piece,0.4
+53353,flour,2,cup,1.0
+53363,milk,380,g,0.8
+53363,cornmeal,1,cup,1.0
+53363,vanilla,1.5,tsp,0.4
+53363,cinnamon,0.5,tsp,0.5
+53363,nutmeg,0.5,tsp,0.4
+53363,allspice,0.25,tsp,0.4
+53363,condensed milk,0.5,cup,0.7
+53345,chicken,908,g,1.0
+53345,curry powder,2.5,tbsp,0.9
+53345,seasoning,1,tsp,0.4
+53345,onion,1,piece,0.5
+53345,scallion,3,piece,0.5
+53345,bell pepper,0.5,piece,0.4
+53345,garlic,4,piece,0.5
+53345,scotch bonnet,1,piece,0.6
+53345,thyme,3,piece,0.4
+53345,potato,1,piece,0.6
+53345,black pepper,,to_taste,0.3
+53354,goat,1362,g,1.0
+53354,curry powder,2.5,tbsp,0.9
+53354,ginger,0.5,tsp,0.4
+53354,seasoning,0.5,tsp,0.4
+53354,allspice,0.25,tsp,0.4
+53354,onion,1,piece,0.5
+53354,garlic,6,piece,0.5
+53354,thyme,3,piece,0.4
+53354,scotch bonnet,1,piece,0.6
+53354,potato,1,piece,0.6
+53354,black pepper,,to_taste,0.3
+53362,shrimp,454,g,1.0
+53362,curry powder,2.5,tbsp,0.9
+53362,seasoning,1,tsp,0.4
+53362,onion,1,piece,0.5
+53362,bell pepper,2,piece,0.6
+53362,scotch bonnet,1,piece,0.6
+53362,garlic,3,piece,0.5
+53362,milk,380,g,0.7
+53362,ketchup,0.5,tbsp,0.3
+53362,thyme,4,piece,0.4
+53362,black pepper,,to_taste,0.3
+53355,flour,1.5,cup,1.0
+53355,cornmeal,0.5,cup,0.8
+53355,sugar,6,tbsp,0.7
+53355,baking powder,2,tsp,0.6
+53355,vanilla,1,tsp,0.4
+53355,milk,0.75,cup,0.6
+53356,flour,2,cup,1.0
+53356,baking powder,2,tsp,0.6
+53356,milk,0.75,cup,0.6
+53352,onion,1,piece,0.5
+53352,garlic,1,piece,0.4
+53352,scallion,2,piece,0.4
+53352,rice,2,cup,1.0
+53352,milk,0.75,cup,0.7
+53352,allspice,0.5,tsp,0.4
+53352,black pepper,0.25,tsp,0.3
+53352,kidney bean,450,g,1.0
+53352,thyme,2,piece,0.4
+53349,shrimp,454,g,1.0
+53349,scotch bonnet,2,piece,0.8
+53349,seasoning,1,tbsp,0.4
+53349,annatto,2,tsp,0.4
+53349,allspice,2,tsp,0.4
+53349,shrimp stock,0.75,cup,0.6
+53349,onion,0.25,cup,0.4
+53349,garlic,2,piece,0.4
+53349,vinegar,2,tbsp,0.5
+53349,thyme,3,piece,0.4
+53357,rice,2,cup,1.0
+53357,milk,380,g,0.7
+53357,kidney bean,450,g,1.0
+53357,salt,2,tsp,0.3
+53357,allspice,0.5,tsp,0.4
+53357,black pepper,0.25,tsp,0.3
+53357,scallion,3,piece,0.4
+53357,thyme,2,piece,0.4
+53357,scotch bonnet,1,piece,0.6

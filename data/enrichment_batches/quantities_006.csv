@@ -1,0 +1,143 @@
+recipe_id,ingredient,quantity,unit,importance
+53492,lettuce,0.5,piece,1
+53492,radish,7,piece,0.7
+53492,cucumber,1,piece,0.7
+53492,scallion,4,piece,0.6
+53492,vinegar,2,tbsp,0.4
+53492,dill,,to_taste,0.1
+53492,parsley,,to_taste,0.1
+53493,egg,2,piece,0.7
+53493,sugar,1,cup,0.7
+53493,honey,0.25,cup,1
+53493,vanilla,1,tsp,0.3
+53493,flour,4,cup,1
+53493,cinnamon,1,tsp,0.4
+53493,baking powder,1,tsp,0.5
+53493,chocolate chips,2,cup,0.7
+53060,phyllo pastry,1,piece,1
+53060,beef,150,g,1
+53060,onion,150,g,0.6
+53060,black pepper,,to_taste,0.2
+53077,butter,3,tbsp,0.4
+53077,onion,1,piece,0.6
+53077,cabbage,1,piece,1
+53077,carrot,1,piece,0.6
+53077,celery,1,piece,0.5
+53077,bay leaf,1,piece,0.3
+53077,vegetable stock,8,cup,0.8
+53077,potato,2,piece,0.7
+53077,tomato,2,piece,0.6
+53077,sour cream,,to_taste,0.1
+53077,dill,,to_taste,0.1
+53488,beef,454,g,1
+53488,onion,1,piece,0.5
+53488,carrot,2,piece,0.5
+53488,bell pepper,1,piece,0.5
+53488,tomato puree,1,tbsp,0.4
+53488,garlic,2,piece,0.4
+53488,black pepper,0.5,tbsp,0.3
+53488,paprika,1,tsp,0.4
+53488,cumin,0.25,tsp,0.3
+53488,cabbage,0.5,piece,1
+53488,vinegar,1,tsp,0.3
+53488,parsley,2,tbsp,0.3
+53256,yogurt,500,g,1
+53256,lemon juice,2,tsp,0.4
+53256,oil,1,tbsp,0.4
+53256,mint,1,tbsp,0.7
+53256,cucumber,1,piece,1
+53256,garlic,2,piece,0.6
+53544,cream,2,cup,1
+53544,milk,1,cup,0.7
+53544,sugar,0.5,cup,0.7
+53544,egg yolk,5,piece,0.7
+53544,vanilla,0.5,tsp,0.3
+53544,coffee,3,piece,1
+52819,cajun seasoning,2,tbsp,0.7
+52819,cayenne pepper,1,tsp,0.4
+52819,white fish,4,piece,1
+52819,tortilla,8,piece,1
+52819,avocado,1,piece,0.6
+52819,lettuce,2,piece,0.5
+52819,scallion,4,piece,0.5
+52819,salsa,300,ml,0.6
+52819,sour cream,1,piece,0.5
+52819,lemon,1,piece,0.4
+52819,garlic,1,piece,0.4
+53361,cod,227,g,1
+53361,bacon,4,piece,0.6
+53361,callaloo,525,g,1
+53361,onion,1,piece,0.5
+53361,scallion,2,piece,0.5
+53361,garlic,2,piece,0.4
+53361,scotch bonnet,1,piece,0.6
+53361,tomato,2,piece,0.5
+53361,thyme,2,piece,0.3
+53361,black pepper,0.25,tsp,0.2
+52939,kale,1,piece,1
+52939,bacon,2,piece,0.6
+52939,garlic,3,piece,0.4
+52939,onion,1,piece,0.5
+52939,paprika,0.5,tsp,0.4
+52939,thyme,1,piece,0.3
+52939,tomato,1,piece,0.5
+52939,bell pepper,1,piece,0.5
+52939,banana,4,piece,0.6
+53428,shrimp,454,g,1
+53428,garlic,2,piece,0.5
+53428,scallion,0.5,cup,0.9
+53428,cumin,1,tsp,0.4
+53428,vinegar,4,tbsp,0.6
+53418,water spinach,1,piece,1
+53418,pork,150,g,1
+53418,soybean,2,tbsp,0.8
+53418,garlic,4,piece,0.8
+53418,fish sauce,,to_taste,0.4
+53418,sugar,,to_taste,0.3
+53418,chili pepper,,to_taste,0.3
+53420,rice flour,0.5,cup,1
+53420,flour,0.5,cup,0.8
+53420,milk,0.5,cup,0.8
+53420,sugar,0.75,cup,0.7
+53420,egg,2,piece,0.7
+52923,shortcrust pastry,375,g,1
+52923,egg,2,piece,0.7
+52923,sugar,175,g,0.8
+52923,raisin,100,g,0.7
+52923,vanilla,1,tsp,0.3
+52923,butter,50,g,1
+52923,cream,4,tsp,0.4
+52923,walnut,50,g,0.6
+53141,beef,500,g,1
+53141,onion,1,piece,0.5
+53141,carrot,2,piece,0.5
+53141,potato,2,piece,0.6
+53141,pumpkin,1,piece,0.8
+53141,apricot,100,g,0.7
+53141,beef stock,2,l,0.8
+53141,black pepper,,to_taste,0.2
+53360,tamarind paste,448,g,1
+53360,sugar,1.5,cup,1
+53576,carrot,400,g,1
+53576,bean,200,g,1
+53576,garlic,4,piece,0.5
+53576,flour,1,tbsp,0.5
+53576,breadcrumb,1,cup,0.7
+53576,thyme,,to_taste,0.2
+53576,parsley,,to_taste,0.2
+53576,black pepper,,to_taste,0.2
+52897,flour,400,g,1
+52897,baking soda,2,tsp,0.4
+52897,sugar,550,ml,0.8
+52897,egg,5,piece,0.8
+52897,cinnamon,2,tsp,0.5
+52897,carrot,500,g,1
+52897,walnut,150,g,0.6
+52897,cream cheese,200,g,0.8
+52897,butter,100,g,0.6
+52976,cashew,250,g,1
+52976,sugar,100,g,0.8
+52976,egg yolk,2,piece,0.7
+52976,orange blossom water,2,tbsp,0.5
+52976,almond,100,g,0.7
+53564,cassava flour,4,cup,1

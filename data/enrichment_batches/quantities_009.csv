@@ -1,0 +1,161 @@
+recipe_id,ingredient,quantity,unit,importance
+53372,tomato,454,g,1.0
+53372,egg,5,piece,1.0
+53372,oil,1,tsp,0.3
+53372,chicken stock,2,tsp,0.4
+53372,sugar,2,tsp,0.4
+53372,black pepper,0.5,tsp,0.3
+53372,scallion,1,piece,0.5
+53372,rice,2,cup,0.7
+52910,puff pastry,320,g,1.0
+52910,sugar,5,tbsp,0.6
+52910,apple,3,piece,1.0
+52910,red wine jelly,4,tbsp,0.7
+52910,cream,100,ml,0.5
+52910,cardamom,3,piece,0.4
+53319,milk,80,g,0.4
+53319,butter,60,g,0.4
+53319,molasses,1,tbsp,0.3
+53319,egg,9,piece,0.7
+53319,flour,500,g,0.7
+53319,yeast,10,g,0.4
+53319,sesame seed,,to_taste,0.2
+53319,onion,4,piece,0.6
+53319,beef,8,piece,1.0
+53319,garlic,,to_taste,0.3
+53319,bacon,8,piece,0.8
+53319,ham,8,piece,0.8
+53319,mozzarella,8,piece,0.8
+53319,tomato,4,piece,0.6
+53319,lettuce,0.25,piece,0.5
+53319,mustard,,to_taste,0.3
+53319,chimichurri,,to_taste,0.4
+52856,flour,300,g,0.7
+52856,butter,75,g,0.6
+52856,cream cheese,100,g,0.5
+52856,sugar,350,g,0.7
+52856,maple syrup,200,ml,0.7
+52856,egg,4,piece,0.6
+52856,vanilla,1,tsp,0.4
+52856,pecan,400,g,1.0
+52856,chocolate chips,200,g,1.0
+53320,butter,150,g,0.7
+53320,sugar,70,g,0.6
+53320,egg,1,piece,0.5
+53320,honey,25,g,0.4
+53320,flour,175,g,0.8
+53320,cornstarch,80,g,0.6
+53320,cocoa powder,30,g,0.8
+53320,baking powder,1,tsp,0.4
+53320,dulce de leche,400,g,1.0
+53320,chocolate,500,g,1.0
+53320,orange,1,piece,0.3
+52853,banana,1,piece,0.6
+52853,cocoa powder,3,tbsp,1.0
+52853,avocado,1,piece,1.0
+52853,honey,2,tbsp,0.6
+52853,lemon juice,1,tsp,0.3
+52853,vanilla,1,tsp,0.3
+52853,salt,,to_taste,0.1
+52966,chocolate bar,6,piece,1.0
+52966,butter,150,g,0.7
+52966,cereal,120,g,1.0
+52966,chocolate,150,g,1.0
+53170,oil,,to_taste,0.4
+53170,ice cream,,to_taste,0.2
+53170,sugar,220,g,0.7
+53170,butter,110,g,0.7
+53170,cream,250,ml,0.7
+53170,chocolate,100,g,1.0
+53170,cinnamon,2,tsp,0.4
+53170,flour,200,g,1.0
+53170,cocoa powder,50,g,0.8
+53170,baking powder,1,tsp,0.4
+53170,vanilla,1,tsp,0.3
+53101,butter,100,g,0.7
+53101,sugar,200,g,0.7
+53101,egg,2,piece,0.6
+53101,flour,140,g,0.8
+53101,baking powder,1,tsp,0.4
+53101,cocoa powder,2,tbsp,0.8
+53101,milk,2,tbsp,0.4
+53101,chocolate,100,g,1.0
+53101,coconut,100,g,1.0
+53324,condensed milk,400,g,0.8
+53324,flour,250,g,1.0
+53324,cocoa powder,25,g,0.8
+53324,butter,125,g,0.7
+53324,egg,1,piece,0.5
+53324,milk,3,tbsp,0.4
+53324,sugar,30,g,0.5
+53324,cinnamon,1,tsp,0.3
+52776,chocolate,250,g,1.0
+52776,butter,175,g,0.8
+52776,milk,2,tbsp,0.4
+52776,egg,5,piece,0.8
+52776,sugar,175,g,0.8
+52776,flour,125,g,0.8
+52860,chocolate,300,g,1.0
+52860,butter,250,g,0.8
+52860,sugar,400,g,0.8
+52860,egg,4,piece,0.7
+52860,flour,140,g,0.7
+52860,cocoa powder,50,g,0.8
+52860,raspberry,200,g,1.0
+52905,cream,142,ml,0.7
+52905,sugar,25,g,0.6
+52905,chocolate,100,g,1.0
+52905,butter,25,g,0.5
+52905,egg yolk,4,piece,0.9
+52905,egg white,5,piece,1.0
+53289,freekeh,1,cup,1.0
+53289,lamb,336,g,1.0
+53289,onion,1,piece,0.6
+53289,black pepper,1,tsp,0.3
+53289,paprika,1,tsp,0.4
+53289,cinnamon,1,tsp,0.4
+53289,cilantro,1,piece,0.5
+53289,mint,1,piece,0.5
+53289,celery,1,piece,0.5
+53289,chickpea,392,g,0.7
+53289,zucchini,1,piece,0.5
+53289,carrot,1,piece,0.5
+53289,tomato puree,1,tbsp,0.6
+53289,tomato,3,piece,0.8
+53289,potato,1,piece,0.5
+53136,chorizo,4,piece,1.0
+53136,bread,4,piece,1.0
+53136,chimichurri,,to_taste,0.5
+53168,tomato,400,g,0.7
+53168,chorizo,110,g,1.0
+53168,cabbage,140,g,0.6
+53168,chili flakes,,to_taste,0.3
+53168,chickpea,400,g,1.0
+53168,chicken stock,1,piece,0.6
+53168,bread,,to_taste,0.3
+53157,potato,500,g,0.8
+53157,egg,4,piece,1.0
+53157,green bean,225,g,0.7
+53157,chorizo,225,g,1.0
+53157,garlic,1,piece,0.3
+53157,vinegar,2,tbsp,0.4
+53157,parsley,2,tbsp,0.3
+53185,tomato,3,piece,1.0
+53185,onion,0.5,piece,0.5
+53185,thyme,,to_taste,0.3
+53185,vinegar,1,tbsp,0.4
+53185,oil,2,tbsp,0.4
+53185,chorizo,100,g,1.0
+53159,potato,1,piece,0.8
+53159,chorizo,50,g,0.9
+53159,egg,3,piece,1.0
+53159,parsley,,to_taste,0.3
+53159,cheddar,25,g,0.8
+53542,corn,2,cup,1.0
+53542,flour,0.33,cup,0.7
+53542,sugar,0.25,cup,0.6
+53542,milk,0.33,cup,0.6
+53542,egg,2,piece,0.7
+53542,butter,2,tbsp,0.5
+53542,vanilla,1,tsp,0.3
+53542,cinnamon,0.25,tsp,0.3

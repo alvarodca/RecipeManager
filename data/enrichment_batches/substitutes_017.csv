@@ -1,0 +1,112 @@
+ingredient,substitute,score
+split pea,lentil,0.8
+split pea,toor dal,0.8
+split pea,pea,0.75
+split pea,chickpea,0.6
+split pea,bean,0.5
+squash,butternut squash,0.9
+squash,pumpkin,0.85
+squash,zucchini,0.7
+squash,sweet potato,0.6
+squid,seafood mix,0.7
+squid,shrimp,0.6
+squid,clam,0.5
+star anise,fennel seed,0.75
+star anise,five-spice powder,0.7
+star anise,allspice,0.5
+star anise,clove,0.5
+starch,cornstarch,0.9
+starch,potato starch,0.9
+starch,tapioca,0.8
+starch,flour,0.6
+starch,rice flour,0.6
+stilton,goat cheese,0.5
+stilton,feta,0.5
+stilton,cheddar,0.4
+stock,chicken stock,0.8
+stock,vegetable stock,0.8
+stock,beef stock,0.8
+stock,fish stock,0.7
+stock,gravy,0.5
+strawberry,raspberry,0.8
+strawberry,mixed berries,0.8
+strawberry,blackberry,0.7
+strawberry,blueberry,0.7
+strawberry,cherry,0.6
+stroop,syrup,0.9
+stroop,molasses,0.8
+stroop,maple syrup,0.8
+stroop,honey,0.7
+stroop,date molasses,0.7
+suet,lard,0.85
+suet,shortening,0.8
+suet,butter,0.7
+suet,goose fat,0.7
+suet,lamb fat,0.6
+sugar,honey,0.75
+sugar,simple syrup,0.7
+sugar,maple syrup,0.7
+sugar,molasses,0.5
+sugar snap pea,snow pea,0.9
+sugar snap pea,pea,0.8
+sugar snap pea,green bean,0.75
+sugar snap pea,yardlong bean,0.6
+sumac,lemon juice,0.7
+sumac,lemon zest,0.65
+sumac,tamarind,0.5
+sumac,vinegar,0.5
+summer savory,thyme,0.85
+summer savory,marjoram,0.8
+summer savory,oregano,0.75
+summer savory,rosemary,0.6
+summer savory,sage,0.6
+sun-dried tomato,tomato puree,0.7
+sun-dried tomato,tomato sauce,0.6
+sun-dried tomato,tomato,0.6
+sun-dried tomato,red pepper paste,0.5
+swede,turnip,0.9
+swede,celeriac,0.7
+swede,parsnip,0.7
+swede,carrot,0.6
+swede,potato,0.55
+sweet chili sauce,chili sauce,0.75
+sweet chili sauce,chili jam,0.7
+sweet chili sauce,duck sauce,0.6
+sweet chili sauce,plum sauce,0.6
+sweet chili sauce,hot sauce,0.5
+sweet potato,yam,0.85
+sweet potato,pumpkin,0.8
+sweet potato,butternut squash,0.8
+sweet potato,potato,0.7
+sweet potato,carrot,0.6
+swiss cheese,emmental,0.95
+swiss cheese,gruyere,0.9
+swiss cheese,gouda,0.7
+swiss cheese,cheddar,0.6
+swiss cheese,cheese,0.5
+syrup,stroop,0.85
+syrup,maple syrup,0.85
+syrup,simple syrup,0.8
+syrup,honey,0.8
+syrup,molasses,0.7
+taco shell,tortilla,0.85
+taco shell,arepa,0.5
+taco shell,pita,0.5
+tahini,sesame sauce,0.85
+tahini,peanut butter,0.6
+tahini,sesame seed,0.5
+tahini,hummus,0.5
+tamarind,tamarind paste,0.95
+tamarind,lime juice,0.7
+tamarind,lemon juice,0.7
+tamarind,pomegranate molasses,0.6
+tamarind,sumac,0.55
+tamarind paste,tamarind,0.95
+tamarind paste,lime juice,0.7
+tamarind paste,lemon juice,0.7
+tamarind paste,pomegranate molasses,0.6
+tamarind paste,sumac,0.55
+tapioca,cassava flour,0.85
+tapioca,starch,0.8
+tapioca,potato starch,0.8
+tapioca,cornstarch,0.8

@@ -1,0 +1,167 @@
+recipe_id,ingredient,quantity,unit,importance
+53075,eggplant,4,piece,1.0
+53075,egg,2,piece,1.0
+53057,beef,500,g,1.0
+53057,onion,2,piece,0.7
+53057,carrot,2,piece,0.5
+53057,garlic,2,piece,0.4
+53057,bay leaf,2,piece,0.3
+53057,red wine,200,ml,0.6
+53057,mustard,3,tbsp,0.4
+53057,black pepper,0.5,tsp,0.2
+53057,paprika,0.5,tsp,0.6
+53391,flour,200,g,0.8
+53391,oil,75,g,0.4
+53391,milk,100,g,0.5
+53391,yeast,10,g,0.5
+53391,sugar,50,g,0.6
+53391,rice,150,g,1.0
+53391,vanilla,1,tsp,0.3
+53391,cardamom,2,piece,0.2
+53391,star anise,2,piece,0.2
+53391,cinnamon,1,piece,0.3
+53391,baking powder,0.5,tsp,0.3
+53391,lemon juice,0.5,tsp,0.2
+52892,flour,250,g,0.8
+52892,butter,135,g,0.7
+52892,syrup,400,g,1.0
+52892,breadcrumb,150,g,0.8
+52892,lemon,2,piece,0.4
+52892,egg,1,piece,0.4
+53416,cabbage,0.5,piece,1.0
+53416,potato,2,piece,1.0
+53416,bacon,4,piece,0.9
+53416,garlic,2,piece,0.4
+53416,parsley,1,tbsp,0.2
+53416,black pepper,,to_taste,0.2
+52975,scallion,8,piece,0.5
+52975,spinach,200,g,0.5
+52975,phyllo pastry,4,piece,1.0
+52975,tuna,1,piece,1.0
+52975,egg,2,piece,1.0
+52975,hot sauce,,to_taste,0.2
+52975,tomato,4,piece,0.4
+52975,cucumber,0.25,piece,0.3
+52975,lemon juice,1,tbsp,0.3
+52975,jam,4,tbsp,0.3
+52852,potato,450,g,0.7
+52852,egg,4,piece,0.8
+52852,vinegar,1,tbsp,0.4
+52852,caper,2,tbsp,0.4
+52852,oil,50,g,0.3
+52852,onion,0.5,piece,0.5
+52852,spinach,100,g,0.5
+52852,tuna,400,g,1.0
+52972,lamb,500,g,1.0
+52972,garlic,2,piece,0.4
+52972,onion,1,piece,0.6
+52972,spinach,300,g,0.5
+52972,tomato puree,3,tbsp,0.6
+52972,cumin,1,tbsp,0.5
+52972,chicken stock,1,l,0.8
+52972,harissa,3,tsp,0.6
+52972,chickpea,400,g,0.7
+52972,lemon juice,0.5,piece,0.3
+52972,macaroni,150,g,0.7
+52972,black pepper,,to_taste,0.2
+52970,orange,1,piece,1.0
+52970,sugar,300,g,0.8
+52970,flour,280,g,0.9
+52970,baking powder,1,tbsp,0.5
+52970,egg,4,piece,0.8
+52970,vanilla,2,tsp,0.3
+53249,bread,2,piece,1.0
+53249,chicken liver,50,g,0.6
+53249,cucumber,0.25,piece,0.4
+53249,turkey,140,g,1.0
+53249,mayonnaise,1,tbsp,0.4
+53249,red chili,1,piece,0.4
+53249,mint,,to_taste,0.3
+53249,carrot,2,piece,0.5
+53249,red cabbage,75,g,0.4
+53249,ginger,0.25,tsp,0.3
+53249,vinegar,0.5,tbsp,0.4
+53249,sugar,0.5,tsp,0.2
+52845,onion,1,piece,0.5
+52845,garlic,1,piece,0.4
+52845,worcestershire sauce,2,tbsp,0.4
+52845,tomato puree,3,tsp,0.4
+52845,turkey,500,g,1.0
+52845,egg,1,piece,0.7
+52845,breadcrumb,85,g,0.7
+52845,barbecue sauce,2,tbsp,0.4
+52845,cannellini bean,800,g,0.6
+52845,parsley,2,tbsp,0.2
+53251,flour,500,g,0.9
+53251,yeast,10,g,0.5
+53251,cornstarch,,to_taste,0.2
+53251,tomato,2,piece,0.6
+53251,green chili,2,piece,0.5
+53251,scallion,4,piece,0.5
+53251,parsley,,to_taste,0.4
+53251,beef,250,g,1.0
+53251,chili flakes,2,tsp,0.4
+53251,cumin,,to_taste,0.3
+53251,allspice,1,tsp,0.3
+53251,lemon,0.5,piece,0.3
+53251,onion,1,piece,0.6
+53263,pine nut,,to_taste,0.4
+53263,onion,1,piece,0.6
+53263,cinnamon,2,piece,0.4
+53263,lamb,500,g,1.0
+53263,rice,250,g,1.0
+53263,lamb stock,1,piece,0.6
+53263,apricot,12,piece,0.5
+53263,mint,,to_taste,0.3
+53252,rice,300,g,1.0
+53252,vermicelli,70,g,0.9
+53252,butter,30,g,0.6
+53252,chicken stock,600,ml,0.7
+53270,lamb,4,piece,1.0
+53270,seasoning,2,tsp,0.4
+53270,oregano,1,tsp,0.4
+53270,mint,,to_taste,0.3
+53270,yogurt,300,g,0.7
+53270,pita,4,piece,0.8
+53270,lettuce,0.5,piece,0.4
+53270,onion,1,piece,0.5
+53270,lemon,1,piece,0.4
+53114,cornmeal,1.5,cup,1.0
+53321,dulce de leche,150,g,1.0
+53321,coconut,50,g,0.5
+53321,butter,100,g,0.8
+53321,sugar,100,g,0.7
+53321,egg,1,piece,0.6
+53321,egg yolk,1,piece,0.5
+53321,cornstarch,200,g,0.9
+53321,flour,100,g,0.8
+53321,baking powder,1,tsp,0.4
+53321,vanilla,1,tsp,0.5
+53250,vegetable,150,g,0.7
+53250,vinegar,3,tbsp,0.4
+53250,sugar,1,tsp,0.3
+53250,bread,1,piece,1.0
+53250,hummus,100,g,0.7
+53250,tempeh,175,g,1.0
+53250,cilantro,,to_taste,0.4
+53250,mint,,to_taste,0.3
+53250,hot sauce,,to_taste,0.2
+52794,flour,1.25,cup,0.9
+52794,sugar,0.5,cup,0.8
+52794,cocoa powder,0.33,cup,1.0
+52794,baking powder,1,tsp,0.4
+52794,egg,2,piece,0.7
+52794,milk,0.5,cup,0.6
+52794,vanilla,1,tsp,0.3
+52775,lentil,1,cup,0.8
+52775,carrot,1,piece,0.4
+52775,onion,1,piece,0.5
+52775,zucchini,1,piece,0.4
+52775,cilantro,,to_taste,0.2
+52775,spinach,150,g,0.5
+52775,lasagna sheet,10,piece,1.0
+52775,butter,35,g,0.5
+52775,flour,4,tbsp,0.5
+52775,milk,300,ml,0.6
+52775,mustard,1.5,tsp,0.3
+52775,vinegar,1,tsp,0.3

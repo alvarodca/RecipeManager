@@ -1,0 +1,174 @@
+recipe_id,ingredient,quantity,unit,importance
+53505,conch,,to_taste,1
+53505,bell pepper,1,piece,0.5
+53505,onion,2,piece,0.4
+53505,chili pepper,2,piece,0.4
+53505,lime,2,piece,0.4
+53505,garlic,2,tbsp,0.4
+53505,black pepper,1,tbsp,0.2
+53505,basil,1,tsp,0.3
+53505,chili flakes,1,tsp,0.3
+53505,egg,1,piece,0.5
+53505,flour,10,tbsp,0.7
+53512,conch,908,g,1
+53512,onion,1,piece,0.5
+53512,bell pepper,1,piece,0.5
+53512,scallion,2,piece,0.4
+53512,black pepper,0.25,tsp,0.2
+53512,seasoning,0.25,tsp,0.3
+53512,coconut,1,piece,0.7
+53512,flour,1,cup,0.6
+53512,chili pepper,,to_taste,0.3
+52832,bacon,100,g,0.7
+52832,shallot,12,piece,0.6
+52832,chicken,1390,g,1
+52832,garlic,3,piece,0.4
+52832,brandy,3,tbsp,0.5
+52832,red wine,600,ml,0.9
+52832,chicken stock,150,ml,0.6
+52832,tomato puree,2,tsp,0.4
+52832,thyme,3,piece,0.4
+52832,rosemary,2,piece,0.4
+52832,bay leaf,2,piece,0.3
+52832,parsley,,to_taste,0.1
+52832,mushroom,250,g,0.7
+52832,flour,2,tbsp,0.4
+52832,butter,1,tsp,0.3
+52977,lentil,1,cup,1
+52977,onion,1,piece,0.5
+52977,carrot,1,piece,0.5
+52977,tomato puree,1,tbsp,0.5
+52977,cumin,2,tsp,0.5
+52977,paprika,1,tsp,0.4
+52977,mint,0.5,tsp,0.5
+52977,thyme,0.5,tsp,0.3
+52977,black pepper,0.25,tsp,0.2
+52977,chili flakes,0.25,tsp,0.3
+52977,vegetable stock,4,cup,0.7
+52977,salt,,to_taste,0.3
+53431,vegetable stock,1,l,0.5
+53431,corn,6,piece,1
+53431,milk,400,ml,0.8
+53431,lime,2,piece,0.7
+53431,green chili,1,piece,0.7
+53431,black pepper,,to_taste,0.2
+53431,butter,25,g,0.7
+53431,coconut,100,g,0.7
+53431,shallot,100,g,0.4
+53431,cilantro,10,g,0.4
+53431,parsley,10,g,0.3
+53350,cabbage,0.5,piece,0.9
+53350,bell pepper,1,piece,0.5
+53350,onion,1,piece,0.5
+53350,garlic,2,piece,0.4
+53350,corned beef,336,g,1
+53350,tomato,2,piece,0.5
+53350,thyme,2,piece,0.4
+53350,ketchup,1,tbsp,0.4
+53350,black pepper,,to_taste,0.2
+53096,butter,3,tbsp,0.4
+53096,onion,1,piece,0.5
+53096,corned beef,3,cup,1
+53096,potato,3,piece,0.8
+53096,salt,,to_taste,0.3
+53096,black pepper,,to_taste,0.2
+53096,parsley,,to_taste,0.1
+53291,almond,2,cup,1
+53291,sugar,0.75,cup,0.7
+53291,cinnamon,0.25,tsp,0.4
+53291,egg,1,piece,0.5
+53291,orange blossom water,1,tbsp,0.7
+53291,flour,2,cup,0.9
+53291,butter,0.5,cup,0.6
+53291,pistachio,3,tbsp,0.4
+53490,bell pepper,4,piece,1
+53490,feta,100,g,0.9
+53490,cottage cheese,200,g,0.9
+53490,chive,1,tbsp,0.4
+53490,parsley,1,tbsp,0.3
+53490,lemon juice,1,tbsp,0.4
+52779,flour,250,g,0.8
+52779,butter,125,g,0.7
+52779,egg,1,piece,0.6
+52779,cheese,300,g,1
+52779,milk,100,ml,0.5
+52779,parmesan,100,g,0.6
+52779,tomato,350,g,0.6
+52779,vinegar,3,tbsp,0.4
+52779,honey,1,tbsp,0.4
+52779,basil,,to_taste,0.1
+53480,cilantro,,to_taste,1
+53480,jalapeno,2,piece,0.9
+53480,scallion,2,piece,0.5
+53480,garlic,1,piece,0.4
+53480,vinegar,1,tbsp,0.4
+53480,lime,1,piece,0.5
+53480,cumin,,to_taste,0.3
+53480,mayonnaise,4,tbsp,0.8
+53532,corn,4,piece,1
+53532,chicken stock,2,piece,0.6
+53532,garlic,2,piece,0.4
+53532,black pepper,0.5,tsp,0.2
+53532,cilantro,2,tbsp,0.3
+53532,potato,0.5,cup,0.6
+53532,scallion,0.5,cup,0.4
+53532,cream,1,cup,0.8
+53569,mango,3,piece,1
+53569,vanilla,1,tsp,0.3
+53569,condensed milk,0.5,cup,0.8
+53569,ice,,to_taste,0.3
+53530,chicken,8,piece,1
+53530,paprika,1,tsp,0.4
+53530,black pepper,1,tsp,0.2
+53530,garlic,3,piece,0.4
+53530,onion,0.5,cup,0.5
+53530,chicken stock,2,cup,0.6
+53530,mustard,2,tbsp,0.9
+53530,cream,1,cup,0.8
+53530,honey,1,tbsp,0.4
+53530,parsley,,to_taste,0.1
+52841,onion,2,piece,0.5
+52841,celery,2,piece,0.4
+52841,carrot,300,g,0.5
+52841,potato,500,g,0.5
+52841,bay leaf,4,piece,0.2
+52841,tomato puree,500,g,0.8
+52841,sugar,2,tbsp,0.3
+52841,vinegar,2,tbsp,0.3
+52841,tomato,1.5,kg,1
+52841,vegetable stock,3,piece,0.6
+52841,milk,400,ml,0.7
+53148,milk,400,ml,0.9
+53148,cream,150,ml,0.8
+53148,cinnamon,1,piece,0.6
+53148,orange zest,1,piece,0.5
+53148,lemon zest,1,piece,0.5
+53148,egg yolk,7,piece,1
+53148,sugar,100,g,0.8
+53148,cornstarch,45,g,0.7
+53072,eggplant,1,piece,1
+53072,breadcrumb,1,cup,0.8
+53072,sesame seed,50,g,0.5
+53072,egg,2,piece,0.6
+53072,black pepper,,to_taste,0.2
+53419,ginger,2,cup,0.8
+53419,fish,454,g,1
+53419,flour,2,tbsp,0.5
+53419,garlic,4,piece,0.4
+53419,soybean,800,g,0.8
+53419,sugar,0.5,tbsp,0.3
+53419,scallion,3,piece,0.4
+52999,kale,1,piece,0.8
+52999,sausage,8,piece,1
+52999,cabbage,1,piece,0.7
+52999,garlic,8,piece,0.4
+52999,onion,,to_taste,0.4
+52999,shiitake mushroom,,to_taste,0.4
+52999,chicken stock,1,cup,0.5
+52999,black pepper,,to_taste,0.2
+53058,cannellini bean,2,piece,1
+53058,tomato,2,cup,0.6
+53058,shallot,5,piece,0.5
+53058,garlic,2,piece,0.4
+53058,parsley,,to_taste,0.1
+53058,chorizo,0.5,kg,0.8

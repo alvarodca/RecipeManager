@@ -1,0 +1,207 @@
+recipe_id,ingredient,quantity,unit,importance
+53306,pork,1,kg,1.0
+53306,bay leaf,2,piece,0.2
+53306,white bean,1,tbsp,0.4
+53306,carrot,1,piece,0.5
+53306,onion,1,piece,0.5
+53306,garlic,3,piece,0.4
+53306,bell pepper,1,piece,0.4
+53306,red chili,2,piece,0.3
+53306,beet,2,piece,1.0
+53306,potato,3,piece,0.6
+53306,tomato puree,3,tbsp,0.5
+53306,cabbage,0.5,piece,0.7
+53306,parsley,,to_taste,0.2
+53306,dill,,to_taste,0.2
+53306,sour cream,300,g,0.6
+53521,onion,1,piece,0.5
+53521,butternut squash,2,cup,0.8
+53521,great northern bean,1,piece,1.0
+53521,lima bean,1,cup,0.8
+53521,chicken stock,3,cup,0.6
+53521,corn,2,cup,0.8
+53521,basil,2,tbsp,0.5
+53521,banana pepper,1,piece,0.4
+53044,pork,2,piece,1.0
+53044,white wine,200,ml,0.6
+53044,paprika,0.5,tsp,0.4
+53044,lemon,2,piece,0.4
+53044,lemon juice,0.5,piece,0.3
+53044,mayonnaise,,to_taste,0.2
+53044,potato,1,kg,0.7
+53046,flour,2,tbsp,0.4
+53046,sugar,250,g,0.8
+53046,puff pastry,375,g,1.0
+53046,lemon zest,2,piece,0.3
+53046,cinnamon,1,piece,0.3
+53046,egg,2,piece,0.8
+53046,egg yolk,4,piece,1.0
+53046,cornstarch,50,g,0.6
+53046,milk,500,ml,0.8
+53046,vanilla,1,piece,0.3
+53045,onion,2,piece,0.5
+53045,bell pepper,1,piece,0.5
+53045,cilantro,,to_taste,0.3
+53045,red chili,1,piece,0.3
+53045,garlic,3,piece,0.4
+53045,white wine,400,ml,0.6
+53045,saffron,,to_taste,0.3
+53045,bay leaf,1,piece,0.2
+53045,potato,300,g,0.6
+53045,tomato,400,g,0.7
+53045,cod,600,g,1.0
+53045,squid,300,g,0.8
+53045,shrimp,8,piece,0.8
+53045,clam,500,g,0.8
+53045,mussel,500,g,0.8
+53045,bread,1,piece,0.4
+53042,garlic,1,piece,0.4
+53042,beef,2,piece,1.0
+53042,vinegar,1,tbsp,0.4
+53042,parsley,,to_taste,0.2
+53042,bread,2,piece,1.0
+53042,arugula,,to_taste,0.3
+53042,basil,,to_taste,0.3
+53042,jalapeno,1,piece,0.6
+53042,scallion,2,piece,0.4
+53042,sugar,0.5,tsp,0.2
+53323,egg,5,piece,0.8
+53323,sugar,100,g,0.7
+53323,flour,75,g,0.7
+53323,cornstarch,30,g,0.4
+53323,egg white,1,piece,0.5
+53323,dulce de leche,200,g,1.0
+53323,cream,400,g,0.9
+53323,vanilla,1,tsp,0.3
+53323,peach,500,g,1.0
+53323,peach juice,50,ml,0.4
+52780,potato,800,g,1.0
+52780,onion,3,piece,0.5
+52780,chicken stock,100,ml,0.5
+52780,cream,1,piece,0.8
+52780,parmesan,,to_taste,0.4
+52780,chicken,4,piece,1.0
+52780,bacon,4,piece,0.6
+52780,spinach,,to_taste,0.2
+52780,pea,,to_taste,0.2
+53489,beef,454,g,1.0
+53489,onion,0.33,cup,0.5
+53489,garlic,1,piece,0.4
+53489,tomato sauce,0.25,cup,0.6
+53489,tomato puree,2,tbsp,0.5
+53489,black pepper,0.25,tsp,0.2
+53489,summer savory,1,tsp,0.3
+53489,potato,908,g,1.0
+53489,carrot,0.25,cup,0.4
+53489,milk,2,cup,0.6
+53489,mint,0.5,tsp,0.3
+53489,butter,6,tbsp,0.5
+53489,flour,0.5,cup,0.5
+53489,egg yolk,3,piece,0.6
+53489,feta,0.5,cup,0.5
+53489,nutmeg,0.25,tsp,0.2
+53081,potato,4,piece,1.0
+53081,carrot,3,piece,0.7
+53081,vinegar,0.5,tbsp,0.3
+53081,egg,4,piece,0.8
+53081,sausage,196,g,0.8
+53081,dill,112,g,0.4
+53081,pea,1,piece,0.7
+53081,onion,4,piece,0.6
+53081,mayonnaise,1,cup,0.9
+52932,butter,0.5,cup,0.7
+52932,sugar,2.5,cup,0.8
+52932,egg,2,piece,0.7
+52932,vanilla,1,tsp,0.3
+52932,flour,2,cup,0.8
+52932,baking powder,1,tsp,0.4
+52932,milk,1.25,cup,0.6
+52932,maple syrup,1.5,cup,1.0
+52932,cream,1.5,cup,0.8
+53280,onion,1,piece,0.5
+53280,vinegar,2,tbsp,0.4
+53280,mustard,1,tbsp,0.4
+53280,garlic,3,piece,0.4
+53280,black pepper,1,tsp,0.3
+53280,cayenne pepper,1,tsp,0.4
+53280,chicken,1,piece,1.0
+52804,gravy,1,piece,0.9
+52804,potato,5,piece,1.0
+52804,cheese curd,2,cup,1.0
+53499,pork,454,g,1.0
+53499,milk,1,cup,0.9
+53499,prahok,3,tbsp,1.0
+53499,garlic,4,piece,0.4
+53499,shallot,2,piece,0.4
+53499,chili pepper,2,piece,0.5
+53499,sugar,1,tbsp,0.3
+53499,fish sauce,2,tbsp,0.5
+53499,lime,1,piece,0.4
+53499,cilantro,,to_taste,0.1
+52922,shrimp,450,g,1.0
+52922,onion,1,piece,0.5
+52922,fennel,1,piece,0.9
+52922,carrot,2,piece,0.5
+52922,white wine,150,ml,0.6
+52922,brandy,1,tbsp,0.4
+52922,tomato,400,g,0.7
+52922,fish stock,1,l,0.8
+52922,paprika,,to_taste,0.2
+52922,cream,150,ml,0.7
+53244,rice noodle,200,g,1.0
+53244,shrimp,200,g,1.0
+53244,onion,1,piece,0.4
+53244,red chili,1,piece,0.4
+53244,cucumber,1,piece,0.5
+53244,cilantro,,to_taste,0.3
+53244,mint,,to_taste,0.3
+53244,peanut,2,tbsp,0.5
+53244,lime,3,piece,0.5
+53244,sugar,1,tbsp,0.3
+53244,fish sauce,2,tsp,0.5
+53244,garlic,1,piece,0.3
+53244,shallot,5,piece,0.7
+53244,flour,,to_taste,0.1
+53200,shrimp,200,g,1.0
+53200,green chili,1,piece,0.4
+53200,garlic,3,piece,0.4
+53200,cilantro,1,piece,0.3
+53200,sugar,1,tbsp,0.3
+53200,lime,1,piece,0.4
+53200,fish sauce,3,tbsp,0.5
+53200,oil,2,tbsp,0.4
+53200,ginger,1,piece,0.4
+53200,scallion,8,piece,0.4
+53200,bell pepper,1,piece,0.6
+53200,water chestnut,85,g,0.5
+53200,bean sprout,100,g,0.6
+53200,soy sauce,1,tbsp,0.5
+53200,rice noodle,,to_taste,0.4
+53174,bell pepper,1,piece,0.8
+53174,garlic,3,piece,0.4
+53174,red chili,1,piece,0.4
+53174,tomato,1,piece,0.8
+53174,hazelnut,10,piece,0.7
+53174,almond,10,piece,0.7
+53174,parsley,3,piece,0.2
+53174,bread,1,piece,0.5
+53174,vinegar,2,tbsp,0.5
+53174,shrimp,400,g,1.0
+53410,leek,500,g,1.0
+53410,lamb,400,g,0.9
+53410,onion,1,piece,0.5
+53410,rice,200,g,1.0
+53410,lamb stock,1,l,0.7
+53410,black pepper,,to_taste,0.2
+52921,egg,10,piece,1.0
+52921,zucchini,2,piece,0.7
+52921,scallion,3,piece,0.5
+52921,bell pepper,4,piece,0.8
+52921,garlic,1,piece,0.4
+52921,red chili,1,piece,0.4
+52921,cream cheese,300,g,0.8
+52921,milk,6,tbsp,0.5
+52921,chive,4,tbsp,0.5
+52921,basil,2,tbsp,0.4
+52921,arugula,,to_taste,0.2
+52921,parmesan,,to_taste,0.3

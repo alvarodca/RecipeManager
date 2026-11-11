@@ -1,0 +1,116 @@
+ingredient,substitute,score
+mixed peel,candied peel,0.95
+mixed peel,orange zest,0.6
+mixed peel,lemon zest,0.6
+mixed peel,dried fruit,0.5
+mixed peel,raisin,0.4
+mixed spice,gingerbread spice,0.9
+mixed spice,speculoos spice,0.85
+mixed spice,allspice,0.8
+mixed spice,cinnamon,0.6
+mixed spice,five-spice powder,0.5
+mixed vegetables,vegetable,0.9
+mixed vegetables,carrot,0.5
+mixed vegetables,pea,0.5
+mixed vegetables,corn,0.4
+mixed vegetables,broccoli,0.4
+molasses,date molasses,0.85
+molasses,stroop,0.75
+molasses,maple syrup,0.7
+molasses,syrup,0.65
+molasses,honey,0.6
+molokhia,spinach,0.75
+molokhia,callaloo,0.7
+molokhia,water spinach,0.65
+molokhia,kale,0.6
+molokhia,sorrel,0.5
+monkfish,white fish,0.85
+monkfish,cod,0.8
+monkfish,hake,0.8
+monkfish,haddock,0.75
+monkfish,sea bass,0.7
+monterey jack,colby jack,0.95
+monterey jack,cheddar,0.85
+monterey jack,gouda,0.8
+monterey jack,cheese,0.8
+monterey jack,emmental,0.75
+mozzarella,cheese,0.8
+mozzarella,cheese curd,0.7
+mozzarella,gouda,0.7
+mozzarella,farmer cheese,0.65
+mozzarella,paneer,0.6
+mung bean paste,almond paste,0.45
+mung bean paste,marzipan,0.4
+mung bean paste,pistachio paste,0.4
+mushroom,shiitake mushroom,0.9
+mushroom,oyster mushroom,0.9
+mushroom,wood ear mushroom,0.75
+mushroom,eggplant,0.5
+mushroom,tofu,0.4
+mussel,clam,0.9
+mussel,oyster,0.8
+mussel,seafood mix,0.75
+mussel,squid,0.6
+mussel,shrimp,0.6
+mustard,mustard powder,0.7
+mustard,horseradish,0.6
+mustard,mustard seed,0.5
+mustard,mayonnaise,0.4
+mustard powder,mustard,0.8
+mustard powder,mustard seed,0.7
+mustard powder,horseradish,0.5
+mustard seed,mustard powder,0.8
+mustard seed,mustard,0.7
+mustard seed,caraway seed,0.4
+mustard seed,cumin,0.4
+naan,pita,0.85
+naan,bread,0.8
+naan,tortilla,0.7
+naan,arepa,0.5
+naan,english muffin,0.4
+napa cabbage,cabbage,0.85
+napa cabbage,bok choy,0.85
+napa cabbage,chinese broccoli,0.7
+napa cabbage,lettuce,0.5
+navy bean,cannellini bean,0.95
+navy bean,great northern bean,0.95
+navy bean,haricot bean,0.95
+navy bean,white bean,0.95
+navy bean,butter bean,0.8
+noodle,egg noodle,0.9
+noodle,rice noodle,0.85
+noodle,vermicelli,0.85
+noodle,udon,0.85
+noodle,spaghetti,0.8
+nougat,marshmallow,0.6
+nougat,marzipan,0.5
+nougat,turkish delight,0.5
+nougat,peanut brittle,0.5
+nutmeg,allspice,0.8
+nutmeg,cinnamon,0.7
+nutmeg,clove,0.65
+nutmeg,gingerbread spice,0.65
+nutmeg,cardamom,0.55
+oat,oatmeal,0.95
+oat,buckwheat,0.6
+oat,rye,0.6
+oat,bulgur,0.55
+oat,quinoa,0.5
+oatmeal,oat,0.95
+oatmeal,cereal,0.7
+oatmeal,semolina,0.6
+oatmeal,bulgur,0.5
+oatmeal,couscous,0.5
+olive,black olive,0.9
+olive,green olive,0.9
+olive,caper,0.65
+olive,pickle,0.5
+onion,shallot,0.9
+onion,scallion,0.8
+onion,leek,0.8
+onion,chive,0.6
+onion,onion salt,0.4
+onion salt,celery salt,0.75
+onion salt,salt,0.7
+onion salt,seasoning,0.6
+onion salt,garlic powder,0.5

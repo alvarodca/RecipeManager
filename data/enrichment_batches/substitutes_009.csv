@@ -1,0 +1,104 @@
+ingredient,substitute,score
+ice cream,custard,0.7
+ice cream,yogurt,0.6
+ice cream,coconut cream,0.5
+ice cream,cream,0.5
+ice cream,mascarpone,0.4
+italian seasoning,oregano,0.8
+italian seasoning,marjoram,0.7
+italian seasoning,basil,0.7
+italian seasoning,thyme,0.7
+italian seasoning,bouquet garni,0.6
+jalapeno,green chili,0.85
+jalapeno,chili pepper,0.8
+jalapeno,padron pepper,0.75
+jalapeno,red chili,0.75
+jalapeno,banana pepper,0.6
+jam,apple butter,0.7
+jam,red wine jelly,0.6
+jam,honey,0.6
+jam,date molasses,0.5
+jerk seasoning,cajun seasoning,0.7
+jerk seasoning,allspice,0.5
+jerk seasoning,fajita seasoning,0.5
+jerusalem artichoke,parsnip,0.7
+jerusalem artichoke,celeriac,0.7
+jerusalem artichoke,water chestnut,0.6
+jerusalem artichoke,potato,0.6
+jerusalem artichoke,turnip,0.6
+kabsa spice,biryani masala,0.8
+kabsa spice,ras el hanout,0.7
+kabsa spice,garam masala,0.7
+kabsa spice,curry powder,0.5
+kaffir lime leaf,lemongrass,0.7
+kaffir lime leaf,lime,0.6
+kaffir lime leaf,bay leaf,0.5
+kale,callaloo,0.8
+kale,cabbage,0.7
+kale,spinach,0.7
+kale,water spinach,0.6
+kale,bok choy,0.6
+kataifi,phyllo pastry,0.8
+kataifi,vermicelli,0.5
+kataifi,puff pastry,0.4
+ketchup,tomato sauce,0.75
+ketchup,barbecue sauce,0.7
+ketchup,tomato puree,0.65
+ketchup,chili sauce,0.6
+ketchup,sweet chili sauce,0.5
+kidney bean,pinto bean,0.85
+kidney bean,black bean,0.8
+kidney bean,cannellini bean,0.8
+kidney bean,borlotti bean,0.8
+kidney bean,bean,0.75
+lamb,goat,0.85
+lamb,beef,0.8
+lamb,veal,0.75
+lamb,pork,0.7
+lamb,meat,0.6
+lamb fat,suet,0.8
+lamb fat,lard,0.8
+lamb fat,goose fat,0.75
+lamb fat,butter,0.7
+lamb fat,oil,0.6
+lamb kidney,chicken liver,0.6
+lamb kidney,meat,0.4
+lamb stock,stock,0.85
+lamb stock,beef stock,0.85
+lamb stock,chicken stock,0.75
+lamb stock,vegetable stock,0.7
+lamb stock,gravy,0.5
+lard,shortening,0.9
+lard,suet,0.8
+lard,goose fat,0.8
+lard,butter,0.75
+lard,lamb fat,0.7
+lasagna sheet,paccheri,0.6
+lasagna sheet,fettuccine,0.5
+lasagna sheet,wonton wrapper,0.5
+lasagna sheet,egg roll wrapper,0.5
+leek,scallion,0.85
+leek,shallot,0.8
+leek,onion,0.8
+leek,chive,0.7
+lemon,lime,0.85
+lemon,grapefruit,0.6
+lemon,orange,0.5
+lemon juice,lime juice,0.9
+lemon juice,vinegar,0.7
+lemon juice,white wine,0.6
+lemon juice,orange juice,0.5
+lemon zest,orange zest,0.8
+lemon zest,lemon juice,0.7
+lemon zest,lime,0.7
+lemon zest,lemongrass,0.6
+lemongrass,lemon zest,0.75
+lemongrass,lemon juice,0.65
+lemongrass,kaffir lime leaf,0.6
+lemongrass,lemon,0.6
+lemongrass,ginger,0.5
+lentil,split pea,0.85
+lentil,toor dal,0.85
+lentil,black-eyed pea,0.7
+lentil,chickpea,0.7
+lentil,pea,0.65

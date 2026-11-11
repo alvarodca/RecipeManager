@@ -1,0 +1,81 @@
+ingredient,substitute,score
+vinegar,lemon juice,0.8
+vinegar,lime juice,0.75
+vinegar,pickle juice,0.7
+vinegar,white wine,0.6
+vinegar,cider,0.55
+walnut,pecan,0.9
+walnut,hazelnut,0.75
+walnut,almond,0.7
+walnut,cashew,0.65
+walnut,pine nut,0.6
+water chestnut,bamboo shoot,0.75
+water chestnut,celery,0.6
+water chestnut,daikon,0.6
+water chestnut,jerusalem artichoke,0.5
+water chestnut,radish,0.5
+water spinach,spinach,0.85
+water spinach,bok choy,0.8
+water spinach,chinese broccoli,0.75
+water spinach,callaloo,0.75
+water spinach,molokhia,0.7
+white bean,cannellini bean,0.95
+white bean,great northern bean,0.95
+white bean,navy bean,0.95
+white bean,haricot bean,0.95
+white bean,butter bean,0.85
+white fish,cod,0.95
+white fish,haddock,0.95
+white fish,hake,0.95
+white fish,sea bass,0.9
+white fish,fish,0.9
+white wine,wine,0.9
+white wine,rice wine,0.75
+white wine,sherry,0.7
+white wine,red wine,0.65
+white wine,cider,0.6
+whole wheat,rye,0.7
+whole wheat,mixed grain,0.7
+whole wheat,bulgur,0.65
+whole wheat,buckwheat,0.65
+whole wheat,freekeh,0.65
+wine,red wine,0.9
+wine,white wine,0.9
+wine,sherry,0.75
+wine,rice wine,0.7
+wine,cider,0.55
+wonton wrapper,egg roll wrapper,0.85
+wonton wrapper,rice paper,0.6
+wonton wrapper,phyllo pastry,0.5
+wonton wrapper,lasagna sheet,0.4
+wonton wrapper,puff pastry,0.4
+wood ear mushroom,shiitake mushroom,0.7
+wood ear mushroom,mushroom,0.7
+wood ear mushroom,oyster mushroom,0.65
+worcestershire sauce,soy sauce,0.7
+worcestershire sauce,fish sauce,0.6
+worcestershire sauce,oyster sauce,0.55
+worcestershire sauce,tamarind paste,0.5
+worcestershire sauce,hoisin sauce,0.45
+yam,sweet potato,0.9
+yam,taro,0.8
+yam,cassava,0.75
+yam,potato,0.7
+yam,plantain,0.6
+yardlong bean,green bean,0.9
+yardlong bean,sugar snap pea,0.6
+yardlong bean,snow pea,0.6
+yardlong bean,asparagus,0.55
+yardlong bean,broad bean,0.5
+yeast,baking powder,0.6
+yeast,baking soda,0.5
+yogurt,sour cream,0.85
+yogurt,buttermilk,0.8
+yogurt,quark,0.8
+yogurt,fromage frais,0.8
+yogurt,cream,0.6
+zucchini,squash,0.9
+zucchini,eggplant,0.7
+zucchini,cucumber,0.65
+zucchini,pumpkin,0.6
+zucchini,butternut squash,0.55

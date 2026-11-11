@@ -1,0 +1,185 @@
+recipe_id,ingredient,quantity,unit,importance
+53095,butter,0.25,cup,0.4
+53095,beef,908,g,1.0
+53095,allspice,0.5,tsp,0.4
+53095,cinnamon,0.5,tsp,0.4
+53095,black pepper,0.5,tsp,0.3
+53095,chicken stock,5,cup,0.6
+53095,rice,2,cup,1.0
+53095,pine nut,0.5,cup,0.5
+53093,spaghetti,448,g,1.0
+53093,tomato sauce,224,g,0.8
+53093,tomato puree,168,g,0.7
+53093,cinnamon,1,tsp,0.5
+53093,black pepper,,to_taste,0.2
+52950,beef,227,g,1.0
+52950,oil,1,tsp,0.3
+52950,black pepper,,to_taste,0.2
+52950,egg white,1,piece,0.4
+52950,starch,3,tbsp,0.4
+52950,ginger,1,tsp,0.5
+52950,garlic,1,tsp,0.5
+52950,onion,0.75,cup,0.6
+52950,carrot,0.5,cup,0.5
+52950,bell pepper,0.75,cup,0.6
+52950,celery,1,cup,0.5
+52950,mushroom,1,cup,0.5
+52950,wine,1,tbsp,0.4
+52950,oyster sauce,1,tbsp,0.5
+52950,hot sauce,0.5,tsp,0.6
+52950,sugar,1,tsp,0.3
+52950,soy sauce,1,tbsp,0.6
+53447,beef,1.5,kg,1.0
+53447,carrot,1,piece,0.6
+53447,celeriac,1,piece,0.6
+53447,parsnip,2,piece,0.6
+53447,parsley,,to_taste,0.3
+53447,leek,0.5,piece,0.5
+53447,onion,1,piece,0.6
+53447,bay leaf,2,piece,0.4
+53447,black pepper,5,piece,0.3
+52869,tahini,50,g,0.8
+52869,lemon,1,piece,0.5
+52869,onion,1,piece,0.5
+52869,garlic,1,piece,0.4
+52869,bell pepper,1,piece,0.5
+52869,green bean,200,g,0.6
+52869,zucchini,1,piece,0.5
+52869,kale,100,g,0.6
+52869,lentil,250,g,1.0
+53287,onion,2,piece,0.5
+53287,celery,2,piece,0.4
+53287,cilantro,0.5,piece,0.3
+53287,parsley,0.5,piece,0.3
+53287,turmeric,0.5,tsp,0.4
+53287,cumin,0.5,tsp,0.4
+53287,paprika,0.5,tsp,0.4
+53287,ginger,0.25,tsp,0.4
+53287,cayenne pepper,0.25,tsp,0.3
+53287,black pepper,,to_taste,0.2
+53287,chicken,4,piece,1.0
+53287,raisin,0.25,cup,0.5
+53287,chicken stock,1,cup,0.5
+53287,sweet potato,1,piece,0.8
+53287,carrot,3,piece,0.8
+53287,prune,0.25,cup,0.5
+53119,milk,1,cup,0.7
+53119,yeast,3,tsp,0.7
+53119,sugar,3.33,cup,0.8
+53119,cardamom,1,tsp,0.6
+53119,vanilla,1,piece,0.5
+53119,flour,2.25,cup,1.0
+53119,butter,5,tbsp,0.7
+53119,egg yolk,3,piece,0.7
+53119,cornstarch,2,tbsp,0.6
+53119,coconut,1,cup,0.8
+53535,milk,4,cup,0.8
+53535,butter,,to_taste,0.4
+53535,sugar,2.5,cup,0.8
+53535,vanilla,2,tsp,0.5
+53535,cornstarch,2,cup,1.0
+53535,egg,2,piece,0.7
+53026,broad bean,3,cup,1.0
+53026,scallion,6,piece,0.6
+53026,garlic,4,piece,0.5
+53026,parsley,0.25,cup,0.5
+53026,cumin,2,tsp,0.5
+53026,baking powder,1,tsp,0.4
+53026,cayenne pepper,0.5,tsp,0.3
+53026,flour,,to_taste,0.3
+52806,lemon,2,piece,0.5
+52806,paprika,4,tsp,0.6
+52806,onion,2,piece,0.5
+52806,chicken,16,piece,1.0
+52806,yogurt,300,ml,0.8
+52806,ginger,,to_taste,0.5
+52806,garlic,4,piece,0.5
+52806,garam masala,0.75,tsp,0.6
+52806,cumin,0.75,tsp,0.6
+52806,chili powder,0.5,tsp,0.5
+52806,turmeric,0.25,tsp,0.5
+53246,carrot,4,piece,1.0
+53246,red cabbage,0.5,piece,0.9
+53246,onion,2,piece,0.8
+53246,mint,,to_taste,0.4
+53246,cilantro,,to_taste,0.4
+53246,peanut,,to_taste,0.5
+53246,lime,2,piece,0.6
+53246,oil,1,tbsp,0.4
+53246,red chili,1,piece,0.5
+53246,sugar,1,tbsp,0.4
+52909,puff pastry,300,g,0.9
+52909,flour,,to_taste,0.2
+52909,apple,6,piece,1.0
+52909,sugar,100,g,0.8
+52909,butter,85,g,0.7
+52909,cream,,to_taste,0.3
+53404,lamb,600,g,1.0
+53404,butter,20,g,0.5
+53404,rice,70,g,0.6
+53404,oregano,2,tsp,0.4
+53404,water,450,ml,0.3
+53404,garlic,2,piece,0.5
+53404,black pepper,,to_taste,0.2
+53404,flour,2,tbsp,0.5
+53404,yogurt,750,g,1.0
+53404,egg,6,piece,0.8
+53405,leek,500,g,1.0
+53405,bell pepper,3,piece,0.7
+53405,rice,200,g,0.8
+53405,garlic,1,piece,0.5
+53405,vegetable stock,1,l,0.6
+53405,paprika,1,tsp,0.4
+53405,oregano,1,tsp,0.4
+53405,parsley,1,tsp,0.4
+53405,basil,1,tsp,0.4
+53405,black pepper,,to_taste,0.2
+53448,yeast,2.5,tsp,0.8
+53448,water,1.5,cup,0.5
+53448,flour,3,cup,1.0
+53448,egg yolk,,to_taste,0.3
+53448,poppy seed,1,tsp,0.4
+52772,soy sauce,0.75,cup,0.8
+52772,sugar,0.25,cup,0.7
+52772,ginger,0.5,tsp,0.5
+52772,garlic,0.5,tsp,0.5
+52772,cornstarch,4,tbsp,0.5
+52772,chicken,2,piece,1.0
+52772,mixed vegetables,336,g,0.7
+52772,rice,3,cup,0.9
+53199,beef,400,g,1.0
+53199,red chili,1,piece,0.6
+53199,oyster sauce,2,tbsp,0.7
+53199,basil,,to_taste,0.6
+53206,chicken,2,piece,1.0
+53206,garlic,1,piece,0.5
+53206,ginger,1,piece,0.5
+53206,onion,1,piece,0.5
+53206,cilantro,4,tbsp,0.6
+53206,green chili,1,piece,0.6
+53206,sweet chili sauce,,to_taste,0.8
+53206,lime,,to_taste,0.4
+53206,scallion,,to_taste,0.4
+53206,red chili,,to_taste,0.4
+53208,curry paste,1.5,tbsp,0.8
+53208,vegetable stock,1,l,0.8
+53208,milk,400,ml,1.0
+53208,sugar,2,tsp,0.4
+53208,egg noodle,175,g,0.9
+53208,carrot,2,piece,0.7
+53208,napa cabbage,0.5,piece,0.7
+53208,bean sprout,150,g,0.7
+53208,tomato,6,piece,0.6
+53208,lime,1,piece,0.6
+53208,scallion,3,piece,0.5
+53208,cilantro,,to_taste,0.4
+53195,curry paste,1,tbsp,0.9
+53195,mixed vegetables,220,g,0.7
+53195,shrimp,150,g,1.0
+53195,milk,150,ml,0.8
+53195,vegetable stock,225,ml,0.7
+53195,udon,250,g,1.0
+53195,cilantro,10,g,0.4
+53195,basil,10,g,0.4
+53195,red chili,1,piece,0.5
+53195,scallion,1,piece,0.5

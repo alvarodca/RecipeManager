@@ -1,0 +1,111 @@
+ingredient,substitute,score
+brandy,rum,0.75
+brandy,sherry,0.7
+brandy,orange liqueur,0.6
+brandy,white wine,0.5
+brandy,red wine,0.5
+bread,pita,0.7
+bread,english muffin,0.65
+bread,naan,0.65
+bread,tortilla,0.6
+bread,cassava bread,0.6
+bread mix,flour,0.7
+breadcrumb,cornmeal,0.5
+breadcrumb,semolina,0.5
+breadcrumb,oatmeal,0.5
+breadcrumb,cereal,0.5
+breadfruit,plantain,0.7
+breadfruit,cassava,0.7
+breadfruit,taro,0.65
+breadfruit,yam,0.65
+breadfruit,sweet potato,0.6
+brie,cheese,0.8
+brie,goat cheese,0.6
+brie,cream cheese,0.5
+brie,mozzarella,0.5
+brie,farmer cheese,0.5
+brine,pickle juice,0.9
+brine,salt,0.5
+broad bean,lima bean,0.8
+broad bean,butter bean,0.65
+broad bean,soybean,0.65
+broad bean,pea,0.6
+broad bean,green bean,0.5
+broccoli,chinese broccoli,0.85
+broccoli,cabbage,0.6
+broccoli,bok choy,0.6
+broccoli,kale,0.55
+broccoli,asparagus,0.55
+bryndza,feta,0.85
+bryndza,goat cheese,0.75
+bryndza,cheese curd,0.7
+bryndza,farmer cheese,0.65
+bryndza,ricotta,0.6
+buckwheat,bulgur,0.7
+buckwheat,quinoa,0.7
+buckwheat,freekeh,0.65
+buckwheat,rice,0.6
+buckwheat,mixed grain,0.6
+buckwheat flour,rye flour,0.7
+buckwheat flour,flour,0.65
+buckwheat flour,chickpea flour,0.6
+buckwheat flour,rice flour,0.6
+buckwheat flour,almond flour,0.5
+bulgur,couscous,0.8
+bulgur,freekeh,0.75
+bulgur,quinoa,0.75
+bulgur,buckwheat,0.7
+bulgur,rice,0.6
+butter,shortening,0.8
+butter,lard,0.75
+butter,oil,0.7
+butter,goose fat,0.6
+butter bean,lima bean,0.9
+butter bean,cannellini bean,0.8
+butter bean,great northern bean,0.75
+butter bean,haricot bean,0.75
+butter bean,broad bean,0.7
+buttermilk,yogurt,0.7
+buttermilk,milk,0.7
+buttermilk,sour cream,0.65
+butternut squash,pumpkin,0.9
+butternut squash,squash,0.85
+butternut squash,sweet potato,0.75
+butternut squash,pumpkin puree,0.7
+cabbage,napa cabbage,0.85
+cabbage,red cabbage,0.8
+cabbage,bok choy,0.7
+cabbage,kale,0.65
+cabbage,lettuce,0.5
+cajun seasoning,fajita seasoning,0.75
+cajun seasoning,jerk seasoning,0.75
+cajun seasoning,sazon,0.6
+cajun seasoning,chili powder,0.6
+callaloo,spinach,0.85
+callaloo,kale,0.8
+callaloo,water spinach,0.75
+callaloo,molokhia,0.65
+callaloo,bok choy,0.65
+candied peel,mixed peel,0.95
+candied peel,orange zest,0.7
+candied peel,lemon zest,0.65
+candied peel,dried fruit,0.6
+candied peel,raisin,0.5
+cannellini bean,great northern bean,0.9
+cannellini bean,navy bean,0.85
+cannellini bean,haricot bean,0.85
+cannellini bean,white bean,0.85
+cannellini bean,butter bean,0.75
+caper,green olive,0.7
+caper,black olive,0.6
+caper,pickle,0.6
+caramel,dulce de leche,0.85
+caramel,maple syrup,0.6
+caramel,date molasses,0.6
+caramel,molasses,0.55
+caramel,syrup,0.55
+caraway seed,fennel seed,0.8
+caraway seed,cumin,0.75
+caraway seed,dill,0.65
+caraway seed,coriander seed,0.6
+caraway seed,star anise,0.55

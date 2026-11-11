@@ -1,0 +1,123 @@
+ingredient,substitute,score
+cardamom,allspice,0.6
+cardamom,cinnamon,0.6
+cardamom,nutmeg,0.6
+cardamom,clove,0.5
+cardamom,ginger,0.4
+carrot,parsnip,0.8
+carrot,sweet potato,0.6
+carrot,squash,0.5
+carrot,pumpkin,0.5
+carrot,turnip,0.5
+cashew,almond,0.8
+cashew,pine nut,0.7
+cashew,peanut,0.7
+cashew,walnut,0.6
+cashew,pecan,0.6
+cassava,yam,0.8
+cassava,taro,0.8
+cassava,sweet potato,0.7
+cassava,potato,0.7
+cassava,plantain,0.6
+cassava bread,bread,0.6
+cassava bread,arepa,0.5
+cassava bread,pita,0.5
+cassava bread,tortilla,0.5
+cassava bread,naan,0.5
+cassava flour,tapioca,0.8
+cassava flour,potato starch,0.6
+cassava flour,cornstarch,0.6
+cassava flour,rice flour,0.5
+cassava flour,flour,0.5
+cayenne pepper,chili powder,0.8
+cayenne pepper,chili flakes,0.7
+cayenne pepper,paprika,0.6
+cayenne pepper,hot sauce,0.5
+cayenne pepper,red chili,0.5
+celeriac,celery,0.8
+celeriac,parsnip,0.7
+celeriac,turnip,0.7
+celeriac,daikon,0.5
+celeriac,potato,0.5
+celery,celeriac,0.8
+celery,fennel,0.7
+celery,bok choy,0.5
+celery,leek,0.5
+celery,onion,0.4
+celery salt,onion salt,0.6
+celery salt,salt,0.6
+celery salt,garlic powder,0.4
+celery salt,seasoning,0.4
+cereal,oat,0.8
+cereal,oatmeal,0.8
+cereal,buckwheat,0.5
+cereal,quinoa,0.4
+cheddar,colby jack,0.9
+cheddar,monterey jack,0.8
+cheddar,gouda,0.8
+cheddar,gruyere,0.7
+cheddar,emmental,0.7
+cheese,cheddar,0.8
+cheese,mozzarella,0.8
+cheese,gouda,0.8
+cheese,monterey jack,0.7
+cheese,swiss cheese,0.7
+cheese curd,mozzarella,0.8
+cheese curd,farmer cheese,0.7
+cheese curd,cottage cheese,0.6
+cheese curd,paneer,0.6
+cheese curd,queso fresco,0.6
+cherry,cranberry,0.6
+cherry,redcurrant,0.6
+cherry,raspberry,0.6
+cherry,blueberry,0.6
+cherry,blackberry,0.6
+chestnut,water chestnut,0.5
+chestnut,hazelnut,0.5
+chestnut,pecan,0.5
+chestnut,walnut,0.5
+chestnut,almond,0.4
+chicken,turkey,0.9
+chicken,duck,0.6
+chicken,pork,0.6
+chicken,tofu,0.5
+chicken,veal,0.5
+chicken liver,lamb kidney,0.5
+chicken liver,duck,0.4
+chicken liver,pork,0.4
+chicken liver,beef,0.4
+chicken stock,stock,0.8
+chicken stock,vegetable stock,0.8
+chicken stock,beef stock,0.7
+chicken stock,fish stock,0.5
+chicken stock,water,0.4
+chickpea,cannellini bean,0.8
+chickpea,white bean,0.8
+chickpea,great northern bean,0.7
+chickpea,butter bean,0.7
+chickpea,lentil,0.6
+chickpea flour,flour,0.6
+chickpea flour,rice flour,0.5
+chickpea flour,almond flour,0.5
+chickpea flour,cornmeal,0.5
+chickpea flour,buckwheat flour,0.4
+chili bean paste,doubanjiang,0.95
+chili bean paste,gochujang,0.7
+chili bean paste,red pepper paste,0.6
+chili bean paste,harissa,0.5
+chili bean paste,curry paste,0.4
+chili flakes,cayenne pepper,0.8
+chili flakes,chili powder,0.8
+chili flakes,red chili,0.7
+chili flakes,chili pepper,0.6
+chili flakes,hot sauce,0.5
+chili jam,sweet chili sauce,0.8
+chili jam,chili sauce,0.7
+chili jam,red pepper paste,0.5
+chili jam,duck sauce,0.5
+chili jam,plum sauce,0.4
+chili pepper,jalapeno,0.8
+chili pepper,red chili,0.8
+chili pepper,green chili,0.8
+chili pepper,cayenne pepper,0.7
+chili pepper,habanero pepper,0.6

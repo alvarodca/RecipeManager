@@ -1,0 +1,202 @@
+recipe_id,ingredient,quantity,unit,importance
+52805,cashew,12,piece,0.4
+52805,poppy seed,0.5,tbsp,0.3
+52805,cumin,0.5,tbsp,0.4
+52805,onion,3,piece,0.6
+52805,ginger garlic paste,2,tsp,0.6
+52805,garlic,4,piece,0.4
+52805,mint,,to_taste,0.4
+52805,cilantro,,to_taste,0.4
+52805,saffron,0.5,tsp,0.6
+52805,butter,2,tbsp,0.5
+52805,rice,2,cup,1.0
+52805,yogurt,0.5,cup,0.6
+52805,bay leaf,0.5,piece,0.3
+52805,cinnamon,1,piece,0.4
+52805,clove,3,piece,0.4
+52805,cardamom,2,piece,0.4
+52805,lamb,454,g,1.0
+52805,chili powder,1,tsp,0.5
+52805,biryani masala,1,tbsp,0.7
+53083,lamb,50,g,0.9
+53083,prune,120,g,0.7
+53083,lemon juice,1,tbsp,0.4
+53083,butter,2,tbsp,0.5
+53083,onion,1,piece,0.6
+53083,garlic,2,piece,0.5
+53083,vegetable stock,600,ml,0.6
+53083,rice,2,cup,1.0
+53083,saffron,,to_taste,0.6
+53083,parsley,,to_taste,0.1
+52808,onion,2,piece,0.6
+52808,oil,4,tbsp,0.4
+52808,garlic,4,piece,0.5
+52808,ginger,,to_taste,0.5
+52808,curry paste,2,tbsp,0.8
+52808,paprika,2,tsp,0.5
+52808,cinnamon,1,piece,0.4
+52808,cardamom,6,piece,0.5
+52808,clove,4,piece,0.4
+52808,bay leaf,2,piece,0.3
+52808,tomato puree,1,tbsp,0.6
+52808,lamb,1,kg,1.0
+52808,yogurt,150,ml,0.7
+52808,cilantro,,to_taste,0.1
+52843,onion,1,piece,0.5
+52843,carrot,2,piece,0.5
+52843,lamb,500,g,1.0
+52843,garlic,2,piece,0.5
+52843,cumin,0.5,tsp,0.5
+52843,ginger,0.5,tsp,0.5
+52843,saffron,0.25,tsp,0.6
+52843,cinnamon,1,tsp,0.5
+52843,honey,1,tbsp,0.5
+52843,apricot,100,g,0.7
+52843,vegetable stock,1,piece,0.5
+52843,butternut squash,1,piece,0.7
+52843,couscous,,to_taste,0.8
+52843,parsley,,to_taste,0.1
+52782,ginger,4,piece,0.5
+52782,garlic,2,piece,0.5
+52782,tomato,800,g,0.9
+52782,lemon juice,2,tbsp,0.5
+52782,sugar,1,tsp,0.3
+52782,grape leaf,50,piece,0.8
+52782,fennel,1,piece,0.6
+52782,lamb,400,g,1.0
+52782,onion,1,piece,0.5
+52782,potato,1,piece,0.5
+52782,rice,2,tbsp,0.5
+52782,parsley,2,tbsp,0.4
+52782,cilantro,2,tbsp,0.4
+52782,clove,0.5,tsp,0.4
+52782,cinnamon,0.5,tsp,0.5
+53010,bulgur,25,g,0.5
+53010,lamb,500,g,1.0
+53010,cumin,1,tsp,0.5
+53010,cilantro,1,tsp,0.4
+53010,paprika,1,tsp,0.4
+53010,garlic,1,piece,0.4
+53010,bread,4,piece,0.9
+53010,cucumber,,to_taste,0.7
+53010,yogurt,200,g,0.8
+53010,mint,2,tbsp,0.6
+53104,butter,205,g,0.8
+53104,sugar,250,g,0.8
+53104,egg,3,piece,0.8
+53104,flour,250,g,0.9
+53104,milk,3,tbsp,0.4
+53104,cream,250,ml,0.7
+53104,jam,200,g,0.8
+53104,coconut,350,g,1.0
+53104,cocoa powder,50,g,0.9
+52884,butter,100,g,0.5
+52884,lamb,900,g,1.0
+52884,lamb kidney,3,piece,0.7
+52884,onion,2,piece,0.6
+52884,carrot,4,piece,0.6
+52884,flour,25,g,0.4
+52884,worcestershire sauce,2,tsp,0.4
+52884,chicken stock,500,ml,0.6
+52884,bay leaf,2,piece,0.3
+52884,potato,900,g,0.9
+53427,rice,3,cup,1.0
+53427,coconut,1,piece,0.7
+53427,sausage,2,cup,0.9
+53427,garlic,2,piece,0.5
+53427,lime,1,piece,0.5
+53427,fish sauce,2,tbsp,0.6
+53427,sugar,1,tbsp,0.4
+53427,onion,1,piece,0.5
+53427,shallot,1,piece,0.5
+53427,scallion,3,piece,0.5
+53427,cilantro,1,cup,0.6
+53427,mint,1,cup,0.6
+53427,peanut,0.25,cup,0.6
+53427,vegetable,,to_taste,0.4
+53427,lettuce,,to_taste,0.5
+53426,cabbage,1,piece,1.0
+53426,scallion,10,piece,0.7
+53424,coconut cream,450,ml,0.9
+53424,plantain,4,piece,1.0
+53424,sugar,4,tbsp,0.7
+52987,sour cream,0.25,cup,0.6
+52987,onion,2,tbsp,0.4
+52987,oregano,0.5,tbsp,0.4
+52987,bread,8,piece,1.0
+52987,bacon,8,piece,0.8
+52987,tomato,8,piece,0.7
+52987,mozzarella,4,piece,0.8
+52987,butter,2.5,tbsp,0.5
+52844,bacon,2,piece,0.5
+52844,onion,1,piece,0.5
+52844,celery,1,piece,0.4
+52844,carrot,1,piece,0.4
+52844,garlic,2,piece,0.4
+52844,beef,500,g,0.9
+52844,tomato puree,1,tbsp,0.5
+52844,tomato,800,g,0.8
+52844,honey,1,tbsp,0.3
+52844,lasagna sheet,500,g,1.0
+52844,cream,400,ml,0.7
+52844,mozzarella,125,g,0.8
+52844,parmesan,50,g,0.7
+52844,basil,,to_taste,0.2
+53570,custard,1.5,tbsp,0.9
+53570,cream,3,cup,0.8
+53570,milk,3,cup,0.8
+53570,sugar,0.33,cup,0.7
+53570,vanilla,1.5,tbsp,0.5
+53570,mint,,to_taste,0.1
+53570,mango,,to_taste,1.0
+52973,onion,1,piece,0.5
+52973,chickpea,250,g,1.0
+52973,vegetable stock,1.5,l,0.7
+52973,cumin,1,tsp,0.6
+52973,garlic,5,piece,0.5
+52973,harissa,1,tsp,0.7
+52973,black pepper,,to_taste,0.3
+52973,lime,0.5,piece,0.4
+53519,milk,946.35,ml,1.0
+53519,lemon,1,piece,0.5
+53519,cinnamon,2,piece,0.6
+53519,egg,4,piece,0.9
+53519,sugar,0.5,cup,0.8
+53437,lamb,1,piece,1.0
+53437,garlic,1,piece,0.7
+53437,parsley,1.5,cup,0.6
+53437,onion,1,cup,0.6
+53437,black pepper,1,tbsp,0.4
+53437,vinegar,1,cup,0.6
+53437,mint,0.25,cup,0.5
+53211,ginger,1,tbsp,0.6
+53211,garlic,2,piece,0.5
+53211,lemongrass,3,piece,0.8
+53211,cilantro,2,tbsp,0.4
+53211,red chili,2,piece,0.6
+53211,beef,250,g,1.0
+53211,soy sauce,2,tbsp,0.6
+53211,five-spice powder,1,tsp,0.6
+53211,sugar,1,tsp,0.3
+53211,beef stock,400,ml,0.7
+53211,rice noodle,100,g,0.8
+53211,lime,,to_taste,0.3
+53467,potato,350,g,1.0
+53467,green bean,200,g,0.9
+53467,egg,2,piece,0.7
+53467,bacon,125,g,0.9
+53467,onion,2,tbsp,0.5
+53467,vinegar,2,tbsp,0.6
+53467,mustard,1,tsp,0.5
+53467,parsley,2,tbsp,0.4
+53467,black pepper,,to_taste,0.3
+53146,corn,500,g,1.0
+53146,white bean,200,g,0.8
+53146,pumpkin,300,g,0.8
+53146,potato,200,g,0.7
+53146,beef,300,g,0.8
+53146,pork,200,g,0.7
+53146,chorizo,1,piece,0.7
+53146,onion,1,piece,0.5
+53146,paprika,1,tsp,0.5
+53146,black pepper,,to_taste,0.3

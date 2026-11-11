@@ -1,0 +1,168 @@
+recipe_id,ingredient,quantity,unit,importance
+53503,chicken,454,g,1.0
+53503,tamarind paste,2,tbsp,0.8
+53503,fish sauce,1,tbsp,0.5
+53503,sugar,1,tsp,0.3
+53503,pineapple,1,cup,0.7
+53503,tomato,1,cup,0.6
+53503,green bean,1,cup,0.5
+53503,lemongrass,1,piece,0.7
+53503,kaffir lime leaf,2,piece,0.6
+53503,chili pepper,1,piece,0.4
+53337,flour,6,cup,0.8
+53337,butter,1,cup,0.5
+53337,shortening,1,cup,0.5
+53337,egg,1,piece,0.4
+53337,vinegar,1,tbsp,0.2
+53337,saskatoon berry,5,cup,1.0
+53337,sugar,0.5,cup,0.7
+53337,cornstarch,3,tbsp,0.4
+53443,onion,1,piece,0.5
+53443,garlic,2,piece,0.5
+53443,lemon,2,piece,0.4
+53443,sugar,2,tbsp,0.4
+53443,soy sauce,1,cup,0.7
+53443,coriander seed,1,tsp,0.4
+53443,beef,2043,g,1.0
+53577,sauerkraut,200,g,1.0
+53577,haddock,100,g,1.0
+53577,egg,1,piece,0.5
+53577,bread,2,piece,0.5
+53577,honey,,to_taste,0.3
+53296,oil,1,tbsp,0.3
+53296,shallot,2,piece,0.4
+53296,sauerkraut,150,g,1.0
+53296,cabbage,150,g,0.6
+53296,egg,1,piece,0.5
+53296,flour,350,g,0.9
+53296,butter,45,g,0.4
+53296,sour cream,60,ml,0.5
+53247,sea bass,6,piece,1.0
+53247,oil,3,tbsp,0.4
+53247,ginger,,to_taste,0.8
+53247,garlic,3,piece,0.5
+53247,red chili,3,piece,0.8
+53247,scallion,,to_taste,0.8
+53247,soy sauce,1,tbsp,0.4
+52836,mussel,400,g,0.8
+52836,shrimp,8,piece,0.8
+52836,saffron,,to_taste,0.5
+52836,vermicelli,350,g,1.0
+52836,onion,1,piece,0.4
+52836,garlic,3,piece,0.4
+52836,paprika,2,tbsp,0.4
+52836,monkfish,1,piece,0.8
+52836,squid,4,piece,0.7
+52836,fish stock,650,ml,0.7
+52836,tomato,2,piece,0.4
+52836,lemon,1,piece,0.3
+52836,parsley,,to_taste,0.1
+53054,rice,400,g,1.0
+53054,milk,150,ml,0.8
+53054,cornstarch,5,tbsp,0.5
+53054,flour,3,tbsp,0.5
+53054,egg,3,piece,0.7
+53054,coconut cream,200,ml,0.8
+53054,sugar,140,g,0.7
+53378,cucumber,2,piece,1.0
+53378,oil,2,tsp,0.4
+53378,vinegar,2,tbsp,0.7
+53378,basil,6,piece,0.3
+53378,chili flakes,0.5,tsp,0.3
+53378,sesame seed,2,tsp,0.8
+53470,beef,1,kg,1.0
+53470,onion,1,piece,0.5
+53470,bay leaf,3,piece,0.3
+53470,black pepper,,to_taste,0.2
+53028,chicken,1,kg,1.0
+53028,cilantro,1,tbsp,0.4
+53028,cumin,1,tbsp,0.5
+53028,cardamom,1,tbsp,0.5
+53028,cayenne pepper,1,tsp,0.4
+53028,paprika,2,tsp,0.4
+53028,lemon juice,2,tbsp,0.5
+53028,yogurt,1,cup,0.6
+53028,garlic,1,piece,0.4
+53028,lettuce,,to_taste,0.3
+53028,tomato,,to_taste,0.3
+53028,pita,6,piece,0.8
+53217,beef,1,kg,1.0
+53217,beef stock,1,cup,0.5
+53217,lemon juice,3,tbsp,0.5
+53217,cumin,1,tbsp,0.5
+53217,paprika,2,tsp,0.4
+53217,ginger,1,tsp,0.4
+53217,turmeric,1,tsp,0.4
+53217,cayenne pepper,0.5,tsp,0.4
+53217,cinnamon,0.5,tsp,0.4
+53217,coriander seed,0.5,tsp,0.4
+53217,clove,0.25,tsp,0.3
+53409,sugar,300,g,0.7
+53409,egg,3,piece,0.7
+53409,butter,180,g,0.7
+53409,flour,700,g,1.0
+53409,walnut,100,g,0.9
+53409,honey,4,tbsp,0.9
+53409,baking powder,1,tsp,0.4
+53491,cucumber,1,piece,0.8
+53491,tomato,3,cup,1.0
+53491,onion,0.25,piece,0.5
+53491,bell pepper,1,piece,0.8
+53491,feta,0.33,cup,0.9
+53491,parsley,2,tbsp,0.4
+52953,rice noodle,0.5,piece,1.0
+52953,shrimp,224,g,1.0
+52953,egg,0.5,piece,0.4
+52953,black pepper,,to_taste,0.2
+52953,oil,2,tsp,0.3
+52953,cornstarch,2,tbsp,0.4
+52953,garlic,1,tsp,0.4
+52953,ginger,1,tsp,0.4
+52953,onion,0.5,cup,0.4
+52953,bean sprout,1,cup,0.6
+52953,scallion,0.5,cup,0.5
+52953,wine,1,tbsp,0.4
+52953,oyster sauce,1,tbsp,0.5
+52953,sugar,0.5,tbsp,0.3
+52953,vinegar,0.5,tbsp,0.3
+52953,soy sauce,1,tbsp,0.6
+53375,cornstarch,2,tsp,0.4
+53375,sherry,1,tbsp,0.4
+53375,salt,0.5,tsp,0.3
+53375,shrimp,454,g,1.0
+53375,oil,8,tsp,0.4
+53375,ginger,1,tbsp,0.5
+53375,garlic,3,piece,0.5
+53375,snow pea,227,g,0.9
+53375,soy sauce,2,tsp,0.5
+53375,chicken stock,0.25,cup,0.4
+53375,scallion,4,piece,0.5
+53374,eggplant,681,g,1.0
+53374,oil,2,tbsp,0.4
+53374,chicken stock,0.25,cup,0.4
+53374,sugar,2,tsp,0.4
+53374,soy sauce,0.5,tsp,0.4
+53374,chili bean paste,1.5,tbsp,0.8
+53374,sichuan pepper,2,tsp,0.8
+53374,ginger,2,tsp,0.5
+53374,garlic,5,piece,0.6
+53374,cornstarch,1,tsp,0.4
+53374,vinegar,2,tsp,0.5
+53374,scallion,4,piece,0.5
+53374,cilantro,,to_taste,0.1
+53371,yardlong bean,227,g,1.0
+53371,oil,2,tbsp,0.4
+53371,chili pepper,6,piece,0.7
+53371,sichuan pepper,1,tsp,0.7
+53371,sugar,0.5,tsp,0.3
+53371,soy sauce,,to_taste,0.4
+53369,tofu,448,g,1.0
+53369,soy sauce,3,tbsp,0.8
+53369,sesame sauce,2,tbsp,0.8
+53369,scallion,1,piece,0.5
+53369,sesame seed,2,tsp,0.6
+53484,heart of palm,400,g,1.0
+53484,tomato,250,g,0.9
+53484,scallion,2,piece,0.5
+53484,vinegar,1,tbsp,0.6
+53484,parsley,,to_taste,0.2

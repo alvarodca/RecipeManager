@@ -1,0 +1,173 @@
+recipe_id,ingredient,quantity,unit,importance
+53496,pork,650,g,1.0
+53496,milk,0.25,cup,0.4
+53496,soy sauce,3,tbsp,0.7
+53496,oyster sauce,2,tbsp,0.7
+53496,honey,2,tbsp,0.6
+53496,garlic,4,piece,0.5
+53496,black pepper,1,tsp,0.3
+53496,rice,2,cup,1.0
+53496,cucumber,1,piece,0.4
+53496,cilantro,,to_taste,0.1
+52807,eggplant,1,piece,1.0
+52807,onion,0.5,cup,0.7
+52807,tomato,1,cup,0.7
+52807,garlic,6,piece,0.6
+52807,green chili,1,piece,0.5
+52807,chili powder,0.25,tsp,0.4
+52807,cilantro,1,tbsp,0.3
+53456,yeast,2,piece,0.8
+53456,sugar,2,tsp,0.4
+53456,flour,6,cup,1.0
+53456,water,2.5,cup,0.5
+53460,coconut,2.5,cup,1.0
+53460,butter,0.5,cup,0.7
+53460,flour,4,cup,1.0
+53460,shortening,1,tbsp,0.5
+53460,baking powder,1,tbsp,0.6
+53460,sugar,0.75,cup,0.7
+53460,raisin,1,cup,0.7
+53460,egg,1,piece,0.6
+53460,milk,1.25,cup,0.6
+53460,almond extract,1,tsp,0.4
+53559,sorrel,1,cup,0.9
+53559,sugar,2,cup,0.7
+53559,ginger,1,tsp,0.4
+53559,cinnamon,0.25,cup,0.5
+53559,vanilla,1,piece,0.3
+53559,orange,1,piece,0.3
+53559,egg,1,piece,0.3
+53559,puff pastry,1,piece,0.8
+53559,brie,908,g,1.0
+53559,jam,,to_taste,0.2
+52959,fennel,2,piece,0.8
+52959,parsley,2,tbsp,0.3
+52959,lemon,1,piece,0.5
+52959,tomato,175,g,0.8
+52959,salmon,350,g,1.0
+52959,black olive,,to_taste,0.3
+53548,cassava,2,piece,1.0
+53548,oil,2,tbsp,0.5
+53548,chili powder,1,tsp,0.4
+53548,salt,,to_taste,0.3
+53548,black pepper,,to_taste,0.3
+53548,avocado,1,piece,0.7
+53548,sour cream,0.25,cup,0.6
+53548,lime,1,piece,0.4
+53548,cilantro,0.25,cup,0.4
+52767,flour,175,g,0.9
+52767,butter,200,g,0.8
+52767,water,3,tbsp,0.3
+52767,jam,1,tbsp,0.8
+52767,sugar,125,g,0.8
+52767,almond,175,g,1.0
+52767,egg,1,piece,0.7
+52767,almond extract,0.5,tsp,0.5
+53279,sugar,500,g,0.7
+53279,lemon juice,,to_taste,0.3
+53279,walnut,300,g,0.8
+53279,pecan,200,g,0.7
+53279,almond,100,g,0.7
+53279,cinnamon,2,tbsp,0.5
+53279,cardamom,1,tbsp,0.4
+53279,ricotta,500,g,0.8
+53279,lemon,1,piece,0.3
+53279,orange,1,piece,0.3
+53279,vanilla,1,tbsp,0.4
+53279,butter,250,g,0.8
+53279,phyllo pastry,500,g,1.0
+53279,pistachio,100,g,0.6
+53440,cod,1,piece,1.0
+53440,potato,3,piece,0.8
+53440,tomato,1,piece,0.5
+53440,bell pepper,0.5,piece,0.5
+53440,onion,1,piece,0.6
+53440,garlic,1,piece,0.4
+53440,hot sauce,0.5,tsp,0.3
+53440,nutmeg,,to_taste,0.2
+53440,black pepper,,to_taste,0.2
+53440,egg,1,piece,0.6
+53441,banana,4,piece,1.0
+53441,cinnamon,2,tbsp,0.6
+53441,vanilla,3,tbsp,0.5
+53441,sugar,1,cup,0.7
+52855,banana,1,piece,1.0
+52855,egg,2,piece,0.9
+52855,baking powder,,to_taste,0.4
+52855,vanilla,,to_taste,0.3
+52855,pecan,25,g,0.5
+52855,raspberry,125,g,0.6
+53239,rice noodle,140,g,0.9
+53239,peanut butter,3,tbsp,0.8
+53239,milk,4,tbsp,0.6
+53239,sweet chili sauce,3,tbsp,0.7
+53239,scallion,3,piece,0.5
+53239,cucumber,1,piece,0.5
+53239,bean sprout,300,g,0.7
+53239,shrimp,200,g,1.0
+53451,white fish,450,g,1.0
+53451,daikon,450,g,0.9
+53451,garlic,4,piece,0.5
+53451,onion,1,piece,0.6
+53451,turmeric,1,tsp,0.5
+53451,coriander seed,2,tsp,0.5
+53451,chili powder,2,tsp,0.5
+53451,green chili,2,piece,0.5
+53451,cilantro,,to_taste,0.2
+53451,lime,1,piece,0.4
+53457,pig's trotter,2,piece,0.8
+53457,oxtail,908,g,0.9
+53457,lime juice,,to_taste,0.3
+53457,garlic,3,piece,0.5
+53457,scotch bonnet,2,piece,0.7
+53457,onion,1,piece,0.6
+53457,cinnamon,1,piece,0.4
+53457,clove,2,piece,0.4
+53457,sugar,,to_taste,0.2
+53457,basil,,to_taste,0.2
+53457,thyme,,to_taste,0.2
+53457,beef,908,g,1.0
+53242,sugar,85,g,0.6
+53242,bread mix,500,g,0.9
+53242,oil,1,tbsp,0.4
+53242,bacon,12,piece,1.0
+53242,ginger,,to_taste,0.4
+53242,garlic,2,piece,0.4
+53242,soy sauce,2,tbsp,0.6
+53242,honey,3,tbsp,0.6
+53242,tomato puree,3,tbsp,0.5
+53242,egg,1,piece,0.4
+53103,barramundi,800,g,1.0
+53103,cumin,0.5,tsp,0.6
+53103,cilantro,0.5,tsp,0.5
+53103,paprika,,to_taste,0.4
+53103,chili powder,,to_taste,0.4
+53103,garlic,2,piece,0.4
+53103,lemon,1,piece,0.5
+52894,butter,175,g,0.8
+52894,sugar,175,g,0.8
+52894,flour,140,g,0.9
+52894,almond,50,g,0.7
+52894,baking powder,0.5,tsp,0.4
+52894,egg,3,piece,0.8
+52894,vanilla,0.5,tsp,0.3
+52894,almond extract,0.25,tsp,0.4
+52894,food coloring,0.5,tsp,0.6
+52894,apricot,200,g,0.7
+52894,marzipan,1,kg,1.0
+52995,potato,2,piece,0.6
+52995,onion,1,piece,0.5
+52995,garlic,2,piece,0.4
+52995,lime,1,piece,0.3
+52995,bread,2,piece,0.8
+52995,pork,454,g,1.0
+52995,barbecue sauce,,to_taste,0.8
+52995,hot sauce,,to_taste,0.3
+52995,ketchup,,to_taste,0.4
+52995,sugar,,to_taste,0.2
+52995,black pepper,,to_taste,0.2
+52848,sausage,8,piece,1.0
+52848,tomato sauce,1,piece,0.8
+52848,butter bean,1200,g,1.0
+52848,molasses,1,tbsp,0.4
+52848,mustard,1,tsp,0.4

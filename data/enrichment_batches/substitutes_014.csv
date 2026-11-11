@@ -1,0 +1,89 @@
+ingredient,substitute,score
+potato starch,cornstarch,0.95
+potato starch,starch,0.95
+potato starch,tapioca,0.8
+potato starch,rice flour,0.65
+potato starch,flour,0.6
+prahok,shrimp paste,0.75
+prahok,fish sauce,0.75
+prahok,anchovy,0.65
+prune,dried fruit,0.85
+prune,date,0.8
+prune,raisin,0.75
+prune,fig,0.7
+puff pastry,phyllo pastry,0.75
+puff pastry,shortcrust pastry,0.7
+pumpkin,butternut squash,0.9
+pumpkin,squash,0.9
+pumpkin,sweet potato,0.75
+pumpkin puree,sweet potato,0.65
+pumpkin puree,apple butter,0.4
+quark,fromage frais,0.9
+quark,cottage cheese,0.8
+quark,ricotta,0.75
+quark,yogurt,0.7
+quark,sour cream,0.7
+queso fresco,farmer cheese,0.8
+queso fresco,feta,0.8
+queso fresco,ricotta,0.7
+queso fresco,paneer,0.7
+queso fresco,goat cheese,0.65
+quinoa,bulgur,0.8
+quinoa,couscous,0.8
+quinoa,buckwheat,0.75
+quinoa,rice,0.75
+quinoa,freekeh,0.7
+radish,daikon,0.9
+radish,turnip,0.75
+raisin,currant,0.9
+raisin,dried fruit,0.85
+raisin,date,0.75
+raisin,prune,0.75
+raisin,cranberry,0.7
+ras el hanout,garam masala,0.7
+ras el hanout,curry powder,0.65
+ras el hanout,mixed spice,0.6
+raspberry,blackberry,0.85
+raspberry,strawberry,0.8
+raspberry,mixed berries,0.8
+raspberry,blueberry,0.7
+raspberry,cranberry,0.6
+red cabbage,cabbage,0.9
+red cabbage,napa cabbage,0.7
+red cabbage,kale,0.5
+red chili,chili pepper,0.95
+red chili,green chili,0.85
+red chili,bird's eye chili,0.8
+red chili,jalapeno,0.8
+red chili,cayenne pepper,0.8
+red pepper paste,gochujang,0.85
+red pepper paste,harissa,0.8
+red pepper paste,doubanjiang,0.65
+red pepper paste,tomato puree,0.6
+red snapper,white fish,0.85
+red snapper,sea bass,0.85
+red snapper,barramundi,0.8
+red snapper,cod,0.8
+red snapper,haddock,0.8
+red wine,wine,0.95
+red wine,sherry,0.7
+red wine,beef stock,0.6
+red wine jelly,jam,0.7
+redcurrant,currant,0.9
+redcurrant,cranberry,0.8
+redcurrant,raspberry,0.7
+redcurrant,pomegranate,0.6
+refried beans,pinto bean,0.85
+refried beans,black bean,0.8
+refried beans,bean,0.75
+rhubarb,cranberry,0.65
+rhubarb,apple,0.65
+rhubarb,raspberry,0.6
+rice,bulgur,0.75
+rice,quinoa,0.75
+rice,couscous,0.7
+rice flour,glutinous rice flour,0.8
+rice flour,cornstarch,0.7
+rice flour,potato starch,0.7
+rice flour,tapioca,0.7
+rice flour,flour,0.65

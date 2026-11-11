@@ -1,0 +1,196 @@
+recipe_id,ingredient,quantity,unit,importance
+53212,sweet chili sauce,2,tbsp,0.6
+53212,orange,1,piece,0.4
+53212,garlic,1,piece,0.4
+53212,curry paste,1,tbsp,0.7
+53212,chicken,8,piece,1.0
+53198,onion,1,piece,0.5
+53198,garlic,2,piece,0.5
+53198,red chili,1,piece,0.5
+53198,shrimp,250,g,0.9
+53198,rice,140,g,1.0
+53198,pea,75,g,0.7
+53198,soy sauce,1,tbsp,0.5
+53198,fish sauce,1,tbsp,0.6
+53198,cilantro,,to_taste,0.3
+53198,egg,4,piece,0.7
+53198,hot sauce,,to_taste,0.2
+53214,oil,2,tbsp,0.3
+53214,onion,1,piece,0.5
+53214,chicken,500,g,0.9
+53214,garlic,4,piece,0.5
+53214,curry paste,280,g,1.0
+53214,milk,400,ml,0.8
+53214,chicken stock,2,l,0.8
+53214,kaffir lime leaf,5,piece,0.6
+53214,fish sauce,2,tbsp,0.6
+53214,scallion,,to_taste,0.4
+53214,green bean,280,g,0.6
+53214,bamboo shoot,150,g,0.5
+53214,lime,2,piece,0.5
+53214,basil,,to_taste,0.4
+52814,potato,225,g,0.6
+52814,green bean,100,g,0.6
+52814,oil,1,tbsp,0.3
+52814,garlic,1,piece,0.4
+52814,curry paste,4,tsp,0.9
+52814,milk,400,ml,0.8
+52814,fish sauce,2,tsp,0.5
+52814,sugar,1,tsp,0.3
+52814,chicken,450,g,1.0
+52814,lime,2,piece,0.5
+52814,basil,,to_taste,0.4
+52814,rice,,to_taste,0.5
+53197,scallion,,to_taste,0.4
+53197,cilantro,,to_taste,0.3
+53197,pork,400,g,1.0
+53197,curry paste,4,tbsp,0.8
+53197,peanut butter,4,tbsp,0.9
+53197,sugar,1,tbsp,0.4
+53197,soy sauce,1,tbsp,0.4
+53197,milk,400,ml,0.7
+53197,corn,175,g,0.5
+53197,lime,1,piece,0.4
+53197,rice,,to_taste,0.5
+53205,onion,1,piece,0.5
+53205,ginger,1,tsp,0.5
+53205,curry paste,2,tsp,0.8
+53205,tomato,400,g,0.7
+53205,coconut cream,50,g,0.7
+53205,shrimp,400,g,1.0
+53205,cilantro,,to_taste,0.3
+53210,pumpkin,1.5,kg,1.0
+53210,oil,4,tsp,0.3
+53210,onion,1,piece,0.5
+53210,ginger,1,tbsp,0.6
+53210,lemongrass,1,piece,0.6
+53210,curry paste,4,tbsp,0.8
+53210,milk,400,ml,0.8
+53210,vegetable stock,800,ml,0.7
+53210,lime juice,,to_taste,0.4
+53210,sugar,,to_taste,0.3
+53210,red chili,,to_taste,0.3
+53203,rice noodle,,to_taste,0.8
+53203,bean sprout,200,g,0.6
+53203,lime,2,piece,0.5
+53203,fish sauce,2.5,tbsp,0.5
+53203,sugar,1,tsp,0.3
+53203,onion,1,piece,0.5
+53203,lettuce,2,piece,0.6
+53203,pork,500,g,0.8
+53203,ginger,,to_taste,0.4
+53203,cayenne pepper,,to_taste,0.3
+53203,oil,1,tsp,0.3
+53203,sesame seed,2,tbsp,0.4
+53203,beef,4,piece,1.0
+53203,red chili,1,piece,0.4
+53213,rice noodle,100,g,0.7
+53213,chicken stock,500,ml,0.8
+53213,curry paste,1,tbsp,0.7
+53213,kaffir lime leaf,4,piece,0.5
+53213,fish sauce,1,tbsp,0.5
+53213,white fish,200,g,1.0
+53213,shrimp,100,g,0.7
+53213,bok choy,2,piece,0.7
+53213,cilantro,,to_taste,0.3
+53202,trout,2,piece,1.0
+53202,ginger,,to_taste,0.5
+53202,garlic,1,piece,0.5
+53202,red chili,1,piece,0.5
+53202,lime,1,piece,0.5
+53202,bok choy,3,piece,0.6
+53202,soy sauce,2,tbsp,0.5
+52912,butter,50,g,0.6
+52912,parmesan,25,g,0.8
+52912,milk,300,ml,0.7
+52912,bay leaf,2,piece,0.3
+52912,flour,5,tbsp,0.7
+52912,mustard,0.5,tsp,0.4
+52912,cayenne pepper,,to_taste,0.3
+52912,gruyere,140,g,0.9
+52912,egg,3,piece,1.0
+52912,goat cheese,8,piece,0.8
+52912,cream,150,ml,0.6
+52912,spinach,,to_taste,0.3
+52929,flour,2,cup,1.0
+52929,sugar,0.33,cup,0.8
+52929,baking powder,3,tsp,0.7
+52929,egg,1,piece,0.7
+52929,milk,0.75,cup,0.7
+53444,bread,200,g,1.0
+53444,milk,200,ml,0.7
+53444,ham,100,g,0.8
+53444,egg,3,piece,0.8
+53444,shallot,2,piece,0.5
+53444,butter,,to_taste,0.4
+53444,parsley,2,tbsp,0.4
+53444,flour,2,tbsp,0.6
+53444,black pepper,,to_taste,0.3
+53444,nutmeg,,to_taste,0.3
+52822,sausage,8,piece,1.0
+52822,flour,100,g,0.8
+52822,egg,2,piece,0.8
+52822,horseradish,1,tbsp,0.4
+52822,milk,225,ml,0.7
+52822,tomato,200,g,0.4
+53240,broccoli,1,piece,0.7
+53240,garlic,4,piece,0.5
+53240,red chili,1,piece,0.5
+53240,scallion,,to_taste,0.4
+53240,soybean,140,g,0.6
+53240,bok choy,2,piece,0.7
+53240,tofu,300,g,1.0
+53240,hoisin sauce,1.5,tbsp,0.6
+53240,soy sauce,1,tbsp,0.5
+53240,cashew,25,g,0.8
+53207,chicken stock,800,ml,0.8
+53207,milk,800,g,0.9
+53207,galangal,2,tbsp,0.8
+53207,lemongrass,2,piece,0.7
+53207,kaffir lime leaf,8,piece,0.6
+53207,chicken,500,g,1.0
+53207,oyster mushroom,300,g,0.7
+53207,bird's eye chili,6,piece,0.5
+53207,sugar,1,tbsp,0.3
+53207,fish sauce,5,tbsp,0.6
+53207,lime,3,piece,0.6
+53207,cilantro,,to_taste,0.3
+53207,rice,,to_taste,0.4
+53194,onion,200,g,0.5
+53194,tomato,150,g,0.6
+53194,red chili,20,g,0.6
+53194,galangal,15,g,0.7
+53194,lemongrass,2,piece,0.7
+53194,shrimp,250,g,1.0
+53194,chicken stock,1,piece,0.6
+53194,oyster mushroom,120,g,0.6
+53194,kaffir lime leaf,8,piece,0.6
+53194,fish sauce,25,ml,0.6
+53194,lime juice,25,ml,0.7
+53194,milk,70,ml,0.5
+53194,chili jam,1,tbsp,0.6
+53194,cilantro,,to_taste,0.3
+53032,pork,4,piece,1.0
+53032,flour,100,g,0.6
+53032,egg,2,piece,0.6
+53032,breadcrumb,100,g,0.8
+53032,ketchup,2,tbsp,0.6
+53032,worcestershire sauce,2,tbsp,0.6
+53032,oyster sauce,1,tbsp,0.5
+53032,sugar,2,tbsp,0.5
+53415,orange,1,piece,0.4
+53415,lemon,1,piece,0.4
+53415,milk,4,cup,0.8
+53415,sugar,0.5,cup,0.7
+53415,cinnamon,1,piece,0.5
+53415,sherry,0.33,cup,0.5
+53415,bread,1,piece,1.0
+53415,egg,4,piece,0.9
+53415,honey,,to_taste,0.4
+53318,cheddar,150,g,0.8
+53318,ham,200,g,0.9
+53318,egg,3,piece,0.8
+53318,milk,240,g,0.7
+53318,flour,120,g,1.0
+53318,baking powder,2,tsp,0.6
+53318,oregano,,to_taste,0.3

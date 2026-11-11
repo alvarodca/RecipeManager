@@ -1,0 +1,168 @@
+recipe_id,ingredient,quantity,unit,importance
+53086,bread,1,piece,1.0
+53086,garlic,0.5,piece,0.6
+53086,pork,,to_taste,0.8
+53135,beef,4,piece,1.0
+53135,egg,2,piece,0.7
+53135,breadcrumb,200,g,0.8
+53135,parsley,2,tbsp,0.3
+53135,garlic,2,piece,0.4
+53135,black pepper,,to_taste,0.2
+52991,butter,225,g,0.8
+52991,flour,350,g,0.8
+52991,sugar,100,g,0.6
+52991,mincemeat,280,g,1.0
+52991,egg,1,piece,0.5
+52876,beef,500,g,1.0
+52876,onion,1,piece,0.5
+52876,tomato puree,1,tbsp,0.4
+52876,flour,1.5,tbsp,0.4
+52876,mushroom,75,g,0.5
+52876,beef stock,250,ml,0.5
+52876,worcestershire sauce,,to_taste,0.3
+52876,shortcrust pastry,400,g,0.9
+52876,egg yolk,1,piece,0.3
+53304,butter,150,g,0.8
+53304,flour,175,g,1.0
+53304,sugar,125,g,0.8
+53304,egg,3,piece,0.8
+53304,baking powder,1,tsp,0.5
+53304,cocoa powder,2,tsp,0.5
+53304,milk,3,tbsp,0.4
+53560,flour,2043,g,1.0
+53560,milk,6,cup,0.7
+53560,sugar,3,tbsp,0.5
+53560,yeast,1.5,tbsp,0.8
+53560,butter,10,tbsp,0.9
+53560,egg,2,piece,0.6
+53109,shortcrust pastry,450,g,0.9
+53109,oil,1,tbsp,0.3
+53109,onion,1,piece,0.5
+53109,chili powder,2,tsp,0.8
+53109,cumin,2,tsp,0.6
+53109,beef,250,g,1.0
+53109,tomato puree,85,g,0.6
+53109,beef stock,150,ml,0.5
+53109,cinnamon,,to_taste,0.3
+53109,kidney bean,200,g,0.7
+53109,potato,1,piece,0.6
+53109,sour cream,3,tbsp,0.4
+53109,chive,2,tbsp,0.3
+53336,navy bean,2,cup,1.0
+53336,bacon,227,g,0.7
+53336,onion,1,piece,0.5
+53336,molasses,0.5,cup,1.0
+53336,sugar,0.25,cup,0.6
+53336,vinegar,2,tbsp,0.5
+53336,mustard,,to_taste,0.4
+53336,black pepper,,to_taste,0.2
+52927,beef,1,piece,1.0
+52927,black pepper,3,tbsp,0.5
+52927,cilantro,1,tbsp,0.6
+52927,sugar,1,tbsp,0.5
+52927,bay leaf,1,tsp,0.4
+52927,clove,1,tsp,0.4
+52927,paprika,1,tbsp,0.6
+52927,garlic,1,tbsp,0.6
+52927,onion,1,tbsp,0.5
+52927,dill,1,tbsp,0.5
+52927,mustard,1,tsp,0.5
+52927,celery salt,1,tbsp,0.5
+52927,chili flakes,1,tsp,0.4
+53047,carrot,6,piece,1.0
+53047,onion,1,piece,0.6
+53047,garlic,4,piece,0.5
+53047,cumin,1,tsp,0.6
+53047,cilantro,0.5,tsp,0.5
+53047,garam masala,0.25,tsp,0.5
+53047,lemon juice,1,tsp,0.4
+53006,beef,500,g,1.0
+53006,eggplant,1,piece,1.0
+53006,yogurt,150,g,0.7
+53006,egg,1,piece,0.5
+53006,parmesan,3,tbsp,0.5
+53006,tomato,400,g,0.7
+53006,tomato puree,4,tbsp,0.6
+53006,potato,350,g,0.8
+53029,molokhia,800,g,1.0
+53029,onion,1,piece,0.6
+53029,beef,300,g,0.9
+53029,garlic,1,piece,0.5
+53403,pumpkin,1,kg,1.0
+53403,orange,1,kg,0.8
+53403,sugar,750,g,0.9
+53403,cardamom,60,g,0.5
+52864,mushroom,530,g,1.0
+52864,chestnut,240,g,1.0
+52864,shallot,3,piece,0.5
+52864,garlic,3,piece,0.5
+52864,rosemary,3,piece,0.4
+52864,soy sauce,2,tbsp,0.4
+52864,white wine,125,ml,0.5
+52864,lasagna sheet,350,g,0.9
+52864,breadcrumb,4,tbsp,0.4
+52864,sage,,to_taste,0.3
+52864,oil,,to_taste,0.2
+53059,mushroom,150,g,1.0
+53059,buckwheat,50,g,1.0
+53059,onion,40,g,0.5
+53059,garlic,2,piece,0.4
+53059,bay leaf,1,piece,0.3
+53059,vegetable stock,1,tbsp,0.6
+53059,sour cream,50,ml,0.5
+53059,vinegar,,to_taste,0.3
+53059,parsley,,to_taste,0.2
+53038,potato,1,kg,1.0
+53038,milk,200,ml,0.6
+53038,butter,50,g,0.7
+53038,mustard,2,tbsp,0.9
+53038,scallion,,to_taste,0.8
+53223,mincemeat,500,g,1.0
+53223,garlic,1.5,tbsp,0.5
+53223,ginger,1.5,tbsp,0.5
+53223,egg,1,piece,0.6
+53223,tomato,1,piece,0.6
+53223,scallion,4,piece,0.6
+53223,phyllo pastry,12,piece,1.0
+53223,butter,1.5,cup,0.7
+53223,paprika,1,tsp,0.4
+53223,cumin,1,tsp,0.4
+53223,allspice,1,tsp,0.4
+53223,turmeric,1,tsp,0.4
+53223,black pepper,1,tsp,0.3
+53223,sugar,1,tsp,0.3
+52924,custard,125,g,0.8
+52924,sugar,300,g,0.8
+52924,cocoa powder,5,tbsp,0.7
+52924,egg,1,piece,0.6
+52924,digestive biscuit,200,g,0.9
+52924,coconut,100,g,0.8
+52924,almond,50,g,0.6
+52924,butter,100,g,0.8
+52924,cream,4,tbsp,0.6
+52924,custard powder,3,tbsp,0.8
+52924,chocolate,150,g,1.0
+53377,dried shrimp,2,tbsp,1.0
+53377,water,0.75,cup,0.3
+53377,napa cabbage,1,piece,1.0
+53377,oil,2,tbsp,0.3
+53377,scallion,4,piece,0.5
+53377,ginger,1,tbsp,0.5
+53377,soy sauce,1,tbsp,0.5
+53377,cornstarch,2,tsp,0.4
+53377,salt,1,tsp,0.3
+53377,black pepper,0.5,tsp,0.2
+53051,milk,2,cup,0.9
+53051,ginger,1,piece,0.5
+53051,bay leaf,1,piece,0.3
+53051,rice,2,cup,1.0
+53051,egg,4,piece,0.7
+53051,cucumber,1,piece,0.6
+53051,peanut,1,cup,0.7
+53051,anchovy,112,g,0.9
+53051,onion,1,piece,0.5
+53051,garlic,3,piece,0.5
+53051,shallot,3,piece,0.5
+53051,chili powder,2,tsp,0.7
+53051,sugar,3,tbsp,0.5
+53051,tamarind paste,0.33,cup,0.6

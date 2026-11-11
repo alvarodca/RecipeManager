@@ -1,0 +1,104 @@
+ingredient,substitute,score
+banana leaf,grape leaf,0.5
+banana leaf,pandan leaf,0.5
+banana pepper,peppadew pepper,0.75
+banana pepper,padron pepper,0.7
+banana pepper,bell pepper,0.65
+banana pepper,jalapeno,0.65
+banana pepper,green chili,0.6
+barbecue sauce,chili sauce,0.5
+barbecue sauce,hoisin sauce,0.45
+barbecue sauce,ketchup,0.45
+barbecue sauce,plum sauce,0.4
+barramundi,sea bass,0.9
+barramundi,red snapper,0.85
+barramundi,cod,0.8
+barramundi,white fish,0.8
+barramundi,haddock,0.75
+basil,oregano,0.7
+basil,marjoram,0.65
+basil,mint,0.6
+basil,tarragon,0.6
+basil,italian seasoning,0.55
+bay leaf,kaffir lime leaf,0.6
+bay leaf,thyme,0.6
+bay leaf,oregano,0.5
+bay leaf,bouquet garni,0.5
+bean,kidney bean,0.85
+bean,black bean,0.85
+bean,pinto bean,0.85
+bean,cannellini bean,0.85
+bean,navy bean,0.8
+bean sprout,bamboo shoot,0.55
+bean sprout,cabbage,0.5
+bean sprout,snow pea,0.4
+beef,meat,0.9
+beef,veal,0.85
+beef,lamb,0.75
+beef,pork,0.7
+beef,oxtail,0.65
+beef stock,stock,0.9
+beef stock,lamb stock,0.8
+beef stock,chicken stock,0.8
+beef stock,vegetable stock,0.75
+beer,cider,0.6
+beer,white wine,0.55
+beer,red wine,0.5
+beet,turnip,0.55
+beet,carrot,0.5
+beet,parsnip,0.5
+beet,celeriac,0.45
+bell pepper,banana pepper,0.75
+bell pepper,padron pepper,0.65
+bell pepper,peppadew pepper,0.6
+bell pepper,chili pepper,0.55
+bird's eye chili,red chili,0.85
+bird's eye chili,green chili,0.8
+bird's eye chili,chili pepper,0.8
+bird's eye chili,habanero pepper,0.75
+bird's eye chili,scotch bonnet,0.75
+biryani masala,garam masala,0.8
+biryani masala,curry powder,0.7
+biryani masala,kabsa spice,0.7
+biryani masala,ras el hanout,0.5
+black bean,bean,0.85
+black bean,kidney bean,0.8
+black bean,pinto bean,0.75
+black bean,black-eyed pea,0.7
+black bean,cannellini bean,0.65
+black olive,olive,0.9
+black olive,green olive,0.8
+black olive,caper,0.5
+black pudding,blood sausage,0.95
+black pudding,sausage,0.6
+black-eyed pea,bean,0.85
+black-eyed pea,black bean,0.75
+black-eyed pea,pinto bean,0.75
+black-eyed pea,kidney bean,0.7
+black-eyed pea,chickpea,0.65
+blackberry,raspberry,0.85
+blackberry,mixed berries,0.85
+blackberry,blueberry,0.8
+blackberry,strawberry,0.7
+blackberry,redcurrant,0.6
+blood sausage,black pudding,0.95
+blood sausage,sausage,0.6
+blueberry,mixed berries,0.85
+blueberry,blackberry,0.8
+blueberry,saskatoon berry,0.8
+blueberry,raspberry,0.75
+blueberry,currant,0.7
+bok choy,chinese broccoli,0.85
+bok choy,napa cabbage,0.8
+bok choy,cabbage,0.7
+bok choy,water spinach,0.7
+bok choy,spinach,0.65
+borlotti bean,pinto bean,0.9
+borlotti bean,kidney bean,0.85
+borlotti bean,bean,0.85
+borlotti bean,cannellini bean,0.8
+borlotti bean,haricot bean,0.75
+bouquet garni,italian seasoning,0.7
+bouquet garni,thyme,0.65
+bouquet garni,bay leaf,0.6
+bouquet garni,marjoram,0.55

@@ -1,0 +1,236 @@
+recipe_id,ingredient,quantity,unit,importance
+52928,yeast,2,piece,0.7
+52928,sugar,0.5,cup,0.6
+52928,milk,0.5,cup,0.5
+52928,butter,6,tbsp,0.5
+52928,egg,2,piece,0.5
+52928,flour,2.5,cup,1
+52928,lemon,,to_taste,0.1
+52928,cinnamon,,to_taste,0.2
+53366,soy sauce,1,tsp,0.4
+53366,sherry,1,tsp,0.3
+53366,cornstarch,0.5,tsp,0.4
+53366,black pepper,0.13,tsp,0.2
+53366,beef,454,g,1
+53366,oyster sauce,2,tbsp,0.6
+53366,chicken stock,0.25,cup,0.4
+53366,broccoli,454,g,0.9
+53366,oil,2,tbsp,0.3
+53366,garlic,2,piece,0.4
+52874,beef,1,kg,1
+52874,flour,2,tbsp,0.3
+52874,oil,2,tbsp,0.3
+52874,red wine,200,ml,0.6
+52874,beef stock,400,ml,0.5
+52874,onion,1,piece,0.5
+52874,carrot,2,piece,0.4
+52874,thyme,3,piece,0.3
+52874,mustard,2,tbsp,0.8
+52874,egg yolk,2,piece,0.3
+52874,puff pastry,400,g,0.9
+52874,green bean,300,g,0.4
+52874,butter,25,g,0.3
+52874,black pepper,,to_taste,0.2
+52878,beef,900,g,1
+52878,shallot,3,piece,0.4
+52878,garlic,2,piece,0.4
+52878,bacon,125,g,0.6
+52878,thyme,1,tbsp,0.3
+52878,bay leaf,2,piece,0.3
+52878,beer,330,ml,0.6
+52878,beef stock,400,ml,0.5
+52878,cornstarch,2,tbsp,0.3
+52878,oyster,8,piece,0.9
+52878,flour,400,g,0.7
+52878,butter,250,g,0.6
+52878,egg,,to_taste,0.2
+53071,beef,1.5,kg,1
+53071,beef stock,1,piece,0.4
+53071,tomato puree,224,g,0.7
+53071,soy sauce,6,tbsp,0.6
+53071,vinegar,1,tbsp,0.5
+53071,black pepper,2,tbsp,0.3
+53071,bay leaf,4,piece,0.3
+53071,lemon,0.5,piece,0.4
+53071,tomato sauce,2,tbsp,0.5
+53071,butter,3,tbsp,0.4
+53071,onion,1,piece,0.5
+53071,garlic,4,piece,0.4
+52997,rice,,to_taste,0.8
+52997,onion,1,piece,0.4
+52997,lime,1,piece,0.4
+52997,garlic,3,piece,0.4
+52997,cucumber,1,piece,0.7
+52997,carrot,84,g,0.7
+52997,beef,454,g,1
+52997,soy sauce,56,g,0.5
+52904,goose fat,3,tsp,0.3
+52904,beef,600,g,1
+52904,bacon,100,g,0.7
+52904,shallot,350,g,0.6
+52904,mushroom,250,g,0.7
+52904,garlic,2,piece,0.4
+52904,bouquet garni,1,piece,0.4
+52904,tomato puree,1,tbsp,0.4
+52904,red wine,750,ml,0.9
+52904,celeriac,600,g,0.5
+52904,thyme,,to_taste,0.3
+52904,rosemary,,to_taste,0.3
+52904,bay leaf,2,piece,0.3
+52904,cardamom,4,piece,0.2
+52812,beef,2043,g,1
+52812,onion,3,piece,0.5
+52812,garlic,5,piece,0.4
+52812,thyme,1,piece,0.3
+52812,rosemary,1,piece,0.3
+52812,bay leaf,4,piece,0.3
+52812,beef stock,2,cup,0.6
+52812,carrot,3,piece,0.6
+52812,mustard,1,tbsp,0.4
+52812,potato,4,piece,0.6
+53070,beef,2,kg,1
+53070,beef stock,1,piece,0.4
+53070,soy sauce,1,tbsp,0.4
+53070,bell pepper,2,piece,0.7
+53070,potato,1,piece,0.6
+53070,carrot,1,piece,0.6
+53070,tomato puree,224,g,0.8
+53070,peanut butter,3,tbsp,0.7
+53070,chili powder,5,piece,0.4
+53070,onion,1,piece,0.5
+53070,garlic,5,piece,0.4
+52873,butter,25,g,0.3
+52873,beef,750,g,1
+52873,flour,2,tbsp,0.4
+52873,garlic,2,piece,0.4
+52873,onion,175,g,0.5
+52873,celery,150,g,0.5
+52873,carrot,150,g,0.5
+52873,leek,2,piece,0.5
+52873,swede,200,g,0.5
+52873,red wine,150,ml,0.5
+52873,beef stock,500,g,0.6
+52873,bay leaf,2,piece,0.3
+52873,thyme,3,tbsp,0.4
+52873,parsley,3,tbsp,0.3
+52873,baking powder,1,tsp,0.3
+52873,suet,60,g,0.8
+53317,lard,60,g,0.6
+53317,flour,600,g,0.9
+53317,tomato,3,piece,0.5
+53317,garlic,1,piece,0.4
+53317,onion,1,piece,0.6
+53317,scallion,,to_taste,0.4
+53317,beef,750,g,1
+53317,oregano,1,tbsp,0.4
+53317,paprika,1,tsp,0.4
+53317,chili flakes,1,tsp,0.4
+53317,parsley,1,tsp,0.3
+53317,black pepper,,to_taste,0.2
+53317,egg,3,piece,0.5
+53317,chimichurri,,to_taste,0.3
+52952,beef,227,g,1
+52952,black pepper,,to_taste,0.2
+52952,oil,2,tsp,0.3
+52952,egg,0.5,piece,0.4
+52952,starch,3,tbsp,0.4
+52952,noodle,113.5,g,1
+52952,onion,0.5,cup,0.5
+52952,garlic,1,tsp,0.4
+52952,ginger,1,tsp,0.4
+52952,bean sprout,1,cup,0.6
+52952,mushroom,1,cup,0.6
+52952,oyster sauce,1,tbsp,0.6
+52952,sugar,1,tsp,0.3
+52952,soy sauce,1,tsp,0.5
+53421,beef,1,kg,1
+53421,garlic,5,piece,0.4
+53421,sugar,1.5,tbsp,0.4
+53421,salt,1,tsp,0.3
+53421,white wine,2,tbsp,0.4
+53421,oyster sauce,2,tbsp,0.6
+53421,soy sauce,2,tbsp,0.6
+53421,oil,1.5,tbsp,0.3
+53421,lettuce,500,g,0.7
+53421,tomato,400,g,0.7
+53421,onion,200,g,0.6
+53421,egg,4,piece,0.6
+53421,black pepper,1,tbsp,0.5
+53421,lime juice,1,tbsp,0.5
+53359,rice,1,kg,1
+53359,beef stock,5,cup,0.8
+53359,onion,2,piece,0.5
+53359,garlic,5,piece,0.4
+53359,green chili,2,piece,0.5
+53359,tomato,1,piece,0.4
+53359,turmeric,1.5,tsp,0.5
+53359,cardamom,0.5,tsp,0.4
+53359,clove,0.5,tsp,0.4
+53359,bay leaf,0.5,tsp,0.3
+53068,garlic,3,piece,0.4
+53068,onion,1,piece,0.5
+53068,beef,908,g,1
+53068,tomato puree,224,g,0.8
+53068,lemon,1,piece,0.4
+53068,potato,1,piece,0.6
+53068,soy sauce,0.25,cup,0.6
+53068,black pepper,0.5,tsp,0.2
+53068,bay leaf,2,piece,0.3
+53238,beef stock,1,l,0.9
+53238,onion,1,piece,0.5
+53238,ginger,1,piece,0.6
+53238,cinnamon,1,piece,0.5
+53238,star anise,2,piece,0.5
+53238,coriander seed,1,tsp,0.4
+53238,clove,0.5,tsp,0.4
+53238,beef,225,g,1
+53238,sugar,1,tsp,0.3
+53238,fish sauce,1,tbsp,0.7
+53238,soy sauce,1.5,tbsp,0.5
+53238,rice noodle,200,g,1
+53238,scallion,2,piece,0.4
+53238,bird's eye chili,1,piece,0.4
+53238,basil,,to_taste,0.3
+53238,cilantro,,to_taste,0.3
+53238,lime,1,piece,0.4
+53469,beef,1362,g,1
+53469,flour,0.5,cup,0.4
+53469,butter,3,tbsp,0.4
+53469,onion,1,cup,0.5
+53469,garlic,1,piece,0.4
+53469,beef stock,4,cup,0.6
+53469,pumpkin puree,3,cup,0.9
+53469,worcestershire sauce,1,tbsp,0.5
+53469,salt,1,tbsp,0.3
+53469,black pepper,1,tsp,0.2
+53469,potato,1362,g,0.7
+53469,carrot,454,g,0.6
+53469,thyme,4,piece,0.3
+53053,beef,454,g,1
+53053,cinnamon,1,piece,0.5
+53053,clove,3,piece,0.4
+53053,star anise,3,piece,0.4
+53053,cardamom,3,piece,0.4
+53053,coconut cream,1,cup,0.9
+53053,tamarind paste,2,tbsp,0.6
+53053,lime,6,piece,0.5
+53053,sugar,1,tbsp,0.4
+53053,shallot,5,piece,0.5
+52834,onion,1,piece,0.5
+52834,garlic,1,piece,0.4
+52834,butter,1,tbsp,0.3
+52834,mushroom,250,g,0.7
+52834,beef,500,g,1
+52834,flour,1,tbsp,0.3
+52834,cream,150,g,0.8
+52834,mustard,1,tbsp,0.5
+52834,beef stock,100,ml,0.5
+52834,parsley,,to_taste,0.1
+52824,beef,8,piece,1
+52824,broccoli,12,piece,0.6
+52824,potato,1,piece,0.7
+52824,carrot,1,piece,0.6
+52824,flour,140,g,0.7
+52824,egg,4,piece,0.7
+52824,milk,200,ml,0.6
+52824,oil,,to_taste,0.2

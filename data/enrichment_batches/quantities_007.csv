@@ -1,0 +1,195 @@
+recipe_id,ingredient,quantity,unit,importance
+53508,cassava,908,g,1.0
+53508,sugar,454,g,0.7
+53508,milk,1,piece,0.7
+53508,nutmeg,0.25,tsp,0.3
+53508,allspice,0.5,tsp,0.3
+53508,cinnamon,0.5,tsp,0.3
+53330,cassava bread,6,piece,1.0
+53330,tomato sauce,450,g,0.8
+53330,chorizo,225,g,0.8
+53330,turkey ham,225,g,0.7
+53330,corn,75,g,0.5
+53330,green olive,40,g,0.5
+53330,paprika,55,g,0.6
+53330,mozzarella,50,g,0.8
+53510,lobster,6,piece,1.0
+53510,chicken stock,0.5,cup,0.5
+53510,bell pepper,1,cup,0.6
+53510,onion,0.5,cup,0.5
+53510,garlic,2,piece,0.5
+53510,scotch bonnet,0.5,piece,0.6
+53510,black pepper,,to_taste,0.3
+53510,thyme,,to_taste,0.3
+53510,cornstarch,2,tsp,0.4
+53055,beef,500,g,1.0
+53055,pork,250,g,0.8
+53055,onion,1,piece,0.5
+53055,garlic,4,piece,0.5
+53055,parsley,3,tbsp,0.4
+53055,paprika,1,tbsp,0.5
+53055,baking powder,0.75,tsp,0.4
+53055,breadcrumb,2,tbsp,0.4
+53055,vegetable stock,1,piece,0.4
+53055,black pepper,1,tsp,0.4
+53310,flour,500,g,1.0
+53310,sugar,70,g,0.5
+53310,yeast,10,g,0.7
+53310,egg,2,piece,0.8
+53310,oil,70,ml,0.5
+53310,poppy seed,1,tbsp,0.4
+53290,egg,1,piece,0.6
+53290,parsley,1,piece,0.4
+53290,garlic,2,piece,0.4
+53290,bell pepper,0.75,tsp,0.4
+53290,gouda,168,g,0.9
+53290,emmental,168,g,0.9
+53290,phyllo pastry,12,piece,1.0
+53290,butter,1.5,cup,0.7
+53442,flour,1,cup,0.6
+53442,milk,0.5,cup,0.5
+53442,butter,,to_taste,0.4
+53442,egg,1,piece,0.6
+53442,mozzarella,1,kg,1.0
+53442,sugar,1,tsp,0.3
+52898,flour,500,g,1.0
+52898,yeast,7,g,0.7
+52898,milk,300,ml,0.6
+52898,butter,40,g,0.6
+52898,egg,1,piece,0.6
+52898,sugar,75,g,0.7
+52898,cinnamon,2,tsp,0.6
+52898,dried fruit,150,g,0.8
+53016,chicken,1,piece,1.0
+53016,pickle juice,0.25,cup,0.6
+53016,egg,1,piece,0.5
+53016,milk,0.25,cup,0.5
+53016,flour,0.5,cup,0.6
+53016,sugar,1,tbsp,0.3
+53016,paprika,0.5,tsp,0.4
+53016,black pepper,0.25,tsp,0.3
+53016,garlic powder,0.25,tsp,0.4
+53016,celery salt,0.25,tsp,0.3
+53016,cayenne pepper,0.5,tsp,0.4
+53016,bread,1,piece,0.8
+53161,chicken,1,piece,1.0
+53161,onion,1,piece,0.5
+53161,bell pepper,1,piece,0.5
+53161,garlic,3,piece,0.4
+53161,chorizo,225,g,0.9
+53161,tomato puree,1,tbsp,0.5
+53161,thyme,1,tbsp,0.4
+53161,white wine,150,ml,0.5
+53161,chicken stock,800,ml,0.6
+53161,rice,400,g,1.0
+53161,parsley,2,tbsp,0.3
+52846,butter,50,g,0.5
+52846,onion,1,piece,0.5
+52846,mushroom,100,g,0.8
+52846,flour,40,g,0.4
+52846,chicken stock,1,piece,0.5
+52846,nutmeg,,to_taste,0.2
+52846,mustard powder,,to_taste,0.2
+52846,chicken,250,g,1.0
+52846,corn,,to_taste,0.4
+52846,potato,2,piece,0.8
+52796,butter,2,tbsp,0.4
+52796,chicken,5,piece,1.0
+52796,squash,1,piece,0.5
+52796,broccoli,1,piece,0.6
+52796,mushroom,224,g,0.6
+52796,black pepper,1,piece,0.5
+52796,onion,1,piece,0.4
+52796,garlic,3,piece,0.4
+52796,chili flakes,0.5,tsp,0.3
+52796,white wine,0.5,cup,0.5
+52796,milk,0.5,cup,0.5
+52796,cream,0.5,cup,0.7
+52796,parmesan,1,cup,0.7
+52796,farfalle,448,g,0.9
+52796,parsley,,to_taste,0.2
+53459,flour,454,g,0.9
+53459,shortening,3,tbsp,0.5
+53459,chicken,6,piece,1.0
+53459,parsley,,to_taste,0.2
+53459,thyme,,to_taste,0.2
+53459,jerk seasoning,,to_taste,0.5
+53459,sugar,,to_taste,0.2
+53459,black pepper,,to_taste,0.2
+53459,onion,2,piece,0.5
+53459,garlic,4,piece,0.4
+53459,scotch bonnet,1,piece,0.5
+53459,potato,227,g,0.8
+52934,chicken,1.5,kg,1.0
+52934,butter,25,g,0.4
+52934,onion,2,piece,0.5
+52934,bell pepper,3,piece,0.7
+52934,chorizo,130,g,0.7
+52934,sun-dried tomato,8,piece,0.5
+52934,garlic,6,piece,0.4
+52934,rice,300,g,0.8
+52934,tomato puree,,to_taste,0.4
+52934,paprika,0.5,tsp,0.4
+52934,bay leaf,4,piece,0.3
+52934,thyme,,to_taste,0.3
+52934,chicken stock,350,ml,0.6
+52934,white wine,180,g,0.5
+52934,lemon,2,piece,0.4
+52934,black olive,100,g,0.5
+52934,black pepper,,to_taste,0.2
+52956,chicken,224,g,1.0
+52956,black pepper,,to_taste,0.3
+52956,ginger cordial,1,tsp,0.3
+52956,ginger,1,tsp,0.4
+52956,scallion,1,tbsp,0.4
+52956,rice,0.5,cup,1.0
+52956,cilantro,56,g,0.4
+52850,onion,1,piece,0.5
+52850,chicken,200,g,1.0
+52850,ginger,,to_taste,0.3
+52850,harissa,2,tbsp,0.6
+52850,apricot,10,piece,0.5
+52850,chickpea,220,g,0.6
+52850,couscous,200,g,1.0
+52850,chicken stock,200,ml,0.6
+52850,cilantro,,to_taste,0.3
+52765,enchilada sauce,392,g,0.9
+52765,monterey jack,3,cup,0.8
+52765,tortilla,6,piece,0.9
+52765,chicken,2,piece,1.0
+52818,macaroni,500,g,1.0
+52818,chicken stock,2,cup,0.6
+52818,cream,0.5,cup,0.7
+52818,fajita seasoning,1,piece,0.7
+52818,chicken,3,piece,1.0
+52818,onion,1,piece,0.4
+52818,bell pepper,2,piece,0.6
+52818,garlic,2,piece,0.4
+52818,cheddar,1,cup,0.8
+52818,parsley,,to_taste,0.2
+53367,chicken,454,g,0.9
+53367,oil,3.33,tbsp,0.4
+53367,egg,3,piece,0.7
+53367,onion,0.67,cup,0.5
+53367,garlic,2,piece,0.4
+53367,ginger,2,tsp,0.4
+53367,carrot,1,piece,0.5
+53367,pea,0.67,cup,0.5
+53367,rice,4,cup,1.0
+53367,scallion,2,piece,0.4
+53367,five-spice powder,0.5,tsp,0.4
+53367,soy sauce,2.5,tbsp,0.6
+52875,chicken stock,450,ml,0.6
+52875,chicken,3,piece,1.0
+52875,butter,75,g,0.5
+52875,leek,2,piece,0.8
+52875,garlic,2,piece,0.4
+52875,flour,50,g,0.5
+52875,milk,200,ml,0.5
+52875,white wine,3,tbsp,0.5
+52875,cream,150,ml,0.6
+52875,ham,150,g,0.8
+52875,salt,,to_taste,0.3
+52875,black pepper,,to_taste,0.3
+52875,egg,1,piece,0.5
+52875,water,1,tbsp,0.2

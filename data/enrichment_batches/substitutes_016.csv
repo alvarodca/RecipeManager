@@ -1,0 +1,99 @@
+ingredient,substitute,score
+seafood stock,fish stock,0.95
+seafood stock,shrimp stock,0.95
+seafood stock,stock,0.8
+seafood stock,chicken stock,0.7
+seafood stock,vegetable stock,0.7
+seasoning,sazon,0.7
+seasoning,italian seasoning,0.65
+seasoning,cajun seasoning,0.65
+seasoning,salt,0.6
+semolina,cornmeal,0.8
+semolina,flour,0.75
+semolina,couscous,0.6
+semolina,bulgur,0.5
+sesame sauce,tahini,0.85
+sesame sauce,peanut butter,0.6
+sesame seed,poppy seed,0.7
+sesame seed,pine nut,0.5
+shallot,onion,0.9
+shallot,scallion,0.85
+shallot,leek,0.75
+shallot,chive,0.7
+shallot,garlic,0.5
+sherry,white wine,0.85
+sherry,rice wine,0.8
+sherry,red wine,0.7
+sherry,brandy,0.65
+sherry,cider,0.6
+shiitake mushroom,mushroom,0.85
+shiitake mushroom,oyster mushroom,0.85
+shiitake mushroom,wood ear mushroom,0.75
+shortcrust pastry,puff pastry,0.8
+shortcrust pastry,phyllo pastry,0.6
+shortening,lard,0.9
+shortening,butter,0.85
+shortening,suet,0.75
+shortening,oil,0.7
+shortening,goose fat,0.6
+shrimp,crab,0.75
+shrimp,lobster,0.75
+shrimp,squid,0.7
+shrimp,clam,0.65
+shrimp,dried shrimp,0.6
+shrimp paste,fish sauce,0.8
+shrimp paste,prahok,0.75
+shrimp paste,anchovy,0.7
+shrimp paste,fermented black bean,0.5
+shrimp stock,seafood stock,0.95
+shrimp stock,fish stock,0.9
+shrimp stock,stock,0.75
+shrimp stock,vegetable stock,0.7
+shrimp stock,chicken stock,0.65
+sichuan pepper,black pepper,0.7
+sichuan pepper,chili flakes,0.55
+sichuan pepper,cayenne pepper,0.5
+simple syrup,syrup,0.95
+simple syrup,sugar,0.85
+simple syrup,honey,0.8
+simple syrup,maple syrup,0.75
+simple syrup,molasses,0.5
+snow pea,sugar snap pea,0.95
+snow pea,green bean,0.8
+snow pea,pea,0.75
+snow pea,yardlong bean,0.65
+snow pea,asparagus,0.6
+soda water,beer,0.65
+soda water,water,0.6
+sorrel,spinach,0.7
+sorrel,arugula,0.65
+sorrel,water spinach,0.5
+sour cream,yogurt,0.85
+sour cream,quark,0.75
+sour cream,fromage frais,0.75
+sour cream,buttermilk,0.7
+sour cream,cream,0.65
+soy sauce,fish sauce,0.75
+soy sauce,worcestershire sauce,0.7
+soy sauce,oyster sauce,0.65
+soy sauce,salt,0.55
+soybean,bean,0.75
+soybean,white bean,0.7
+soybean,chickpea,0.7
+soybean,broad bean,0.65
+soybean,navy bean,0.65
+spaghetti,linguine,0.95
+spaghetti,fettuccine,0.9
+spaghetti,noodle,0.85
+spaghetti,penne,0.75
+spaghetti,farfalle,0.75
+speculoos spice,gingerbread spice,0.9
+speculoos spice,mixed spice,0.85
+speculoos spice,cinnamon,0.65
+speculoos spice,allspice,0.65
+speculoos spice,five-spice powder,0.5
+spinach,water spinach,0.8
+spinach,kale,0.8
+spinach,bok choy,0.75
+spinach,callaloo,0.75
+spinach,arugula,0.75

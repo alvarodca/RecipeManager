@@ -1,0 +1,166 @@
+recipe_id,ingredient,quantity,unit,importance
+53502,rice flour,1,cup,0.9
+53502,cornstarch,0.25,cup,0.4
+53502,milk,1.25,cup,0.7
+53502,turmeric,0.5,tsp,0.6
+53502,pork,227,g,1.0
+53502,bean sprout,1,cup,0.6
+53502,onion,0.5,piece,0.4
+53502,fish sauce,,to_taste,0.4
+53286,semolina,0.5,cup,0.9
+53286,sesame seed,3,tbsp,0.4
+53286,sugar,1,tbsp,0.3
+53286,yeast,1,tsp,0.7
+53286,egg,1,piece,0.4
+53286,milk,1,cup,0.5
+53286,flour,3,cup,1.0
+52868,onion,1,piece,0.5
+52868,garlic,2,piece,0.4
+52868,ginger,1,piece,0.4
+52868,cilantro,1,piece,0.3
+52868,cumin,1,tsp,0.4
+52868,paprika,1,tsp,0.4
+52868,garam masala,2,tsp,0.5
+52868,tomato,400,g,0.7
+52868,kidney bean,400,g,1.0
+52868,rice,,to_taste,0.5
+53216,kataifi,400,g,1.0
+53216,butter,6,tbsp,0.6
+53216,food coloring,,to_taste,0.1
+53216,mozzarella,1,cup,0.8
+53216,cream cheese,0.25,cup,0.6
+53216,milk,1.5,cup,0.5
+53216,sugar,4,tbsp,0.7
+53216,cornstarch,2,tbsp,0.4
+53216,rose water,1,tsp,0.4
+53216,lemon juice,0.5,tsp,0.3
+53257,lamb,1,kg,1.0
+53257,onion,3,piece,0.5
+53257,garlic,1,piece,0.4
+53257,garam masala,6,tbsp,0.5
+53257,cilantro,,to_taste,0.3
+53257,chili sauce,1,tbsp,0.4
+53257,pita,8,piece,0.7
+53257,tomato,4,piece,0.4
+53257,red cabbage,0.5,piece,0.3
+53257,yogurt,,to_taste,0.3
+53027,lentil,1.5,cup,0.9
+53027,rice,1.5,cup,1.0
+53027,cilantro,0.5,tsp,0.3
+53027,macaroni,2,cup,0.9
+53027,chickpea,,to_taste,0.6
+53027,onion,1,piece,0.6
+53434,flour,6,cup,1.0
+53434,egg,6,piece,0.8
+53434,baking powder,2.5,tbsp,0.5
+53434,butter,1,cup,0.7
+53434,milk,1,cup,0.6
+53434,sugar,1,cup,0.6
+53434,mahleb,1,tbsp,0.5
+53015,yeast,7,g,0.7
+53015,sugar,0.5,cup,0.8
+53015,egg,2,piece,0.6
+53015,shortening,0.33,cup,0.6
+53015,flour,5,piece,1.0
+53015,oil,,to_taste,0.3
+53015,milk,0.5,cup,0.5
+53015,vanilla,1.5,cup,0.4
+53015,water,6,tbsp,0.2
+53015,butter,0.33,cup,0.6
+53408,flour,450,g,1.0
+53408,yogurt,500,g,0.8
+53408,baking powder,1,tsp,0.6
+52978,potato,2,piece,1.0
+52978,butter,2,tbsp,0.6
+52978,cheese,150,g,0.7
+52978,onion,1,piece,0.4
+52978,bell pepper,1,piece,0.4
+52978,chili flakes,,to_taste,0.2
+52945,rice wine,2,tbsp,0.4
+52945,soy sauce,2,tbsp,0.6
+52945,oil,2,tbsp,0.4
+52945,cornstarch,2,tbsp,0.4
+52945,chicken,500,g,1.0
+52945,chili powder,1,tbsp,0.6
+52945,vinegar,1,tsp,0.4
+52945,sugar,1,tbsp,0.4
+52945,scallion,4,piece,0.5
+52945,garlic,6,piece,0.5
+52945,water chestnut,220,g,0.5
+52945,peanut,100,g,0.7
+52946,shrimp,400,g,1.0
+52946,soy sauce,2,tbsp,0.6
+52946,tomato puree,1,tsp,0.4
+52946,cornstarch,1,tsp,0.4
+52946,sugar,4,tsp,0.4
+52946,oil,1,tsp,0.3
+52946,peanut,85,g,0.7
+52946,chili pepper,3,piece,0.7
+52946,garlic,6,piece,0.5
+52946,water chestnut,450,g,0.6
+52946,ginger,,to_taste,0.4
+53414,flour,650,g,1.0
+53414,yogurt,275,ml,0.6
+53414,egg,3,piece,0.6
+53414,sugar,200,g,0.7
+53414,butter,120,g,0.9
+53414,baking powder,1,tsp,0.5
+53414,vanilla,1,piece,0.3
+53128,egg yolk,2,piece,0.7
+53128,cornstarch,2,tbsp,0.4
+53128,sugar,0.25,cup,0.7
+53128,cream,1.92,cup,0.8
+53128,milk,0.75,cup,0.6
+53128,vanilla,1,piece,0.4
+53128,butter,0.67,cup,0.7
+53128,flour,1.25,cup,0.9
+53128,baking powder,1.5,tsp,0.4
+53128,egg white,7,piece,1.0
+53128,almond,,to_taste,0.5
+53412,beef,500,g,1.0
+53412,cabbage,1,piece,1.0
+53412,paprika,2,tsp,0.4
+53412,tomato puree,3,tsp,0.5
+53412,bell pepper,2,piece,0.5
+53412,onion,1,piece,0.5
+53412,chili flakes,0.25,tsp,0.3
+53412,black pepper,,to_taste,0.2
+53412,water,1,l,0.3
+53407,squash,2,piece,1.0
+53407,egg,2,piece,0.6
+53407,flour,300,g,0.9
+53407,baking powder,0.25,tsp,0.4
+52821,red chili,1,piece,0.5
+52821,curry paste,2.5,tbsp,0.8
+52821,vegetable stock,1,piece,0.5
+52821,milk,400,ml,0.8
+52821,fish sauce,2,tsp,0.5
+52821,rice noodle,100,g,1.0
+52821,lime,2,piece,0.4
+52821,shrimp,150,g,1.0
+52821,cilantro,0.5,piece,0.3
+53277,onion,2,piece,0.5
+53277,garlic,4,piece,0.4
+53277,cumin,2,tsp,0.4
+53277,coriander seed,2,tsp,0.4
+53277,tomato,400,g,0.6
+53277,sugar,0.5,tsp,0.2
+53277,mint,10,g,0.4
+53277,lamb,500,g,1.0
+53277,apricot,8,piece,0.8
+53277,breadcrumb,50,g,0.5
+53277,pita,,to_taste,0.4
+53009,garlic,2,piece,0.4
+53009,salt,2,tsp,0.3
+53009,lemon,1,piece,0.8
+53009,dill,1,tbsp,0.4
+53009,lamb,750,g,1.0
+53009,pita,,to_taste,0.4
+52877,lamb,500,g,1.0
+52877,flour,1,tbsp,0.3
+52877,onion,1,piece,0.4
+52877,carrot,2,piece,0.4
+52877,vegetable stock,350,ml,0.5
+52877,potato,500,g,0.9
+52877,shortcrust pastry,450,g,0.9
+52877,egg,,to_taste,0.2

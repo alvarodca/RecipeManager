@@ -1,0 +1,152 @@
+recipe_id,ingredient,quantity,unit,importance
+52996,chicken,2,piece,1.0
+52996,carrot,336,g,0.7
+52996,potato,5,piece,0.7
+52996,onion,1,piece,0.8
+52996,beef stock,1,piece,0.5
+52996,mozzarella,1.5,cup,0.7
+52996,sour cream,2,tbsp,0.4
+52996,butter,,to_taste,0.3
+52996,sugar,,to_taste,0.2
+52996,black pepper,,to_taste,0.2
+52903,butter,50,g,0.4
+52903,onion,1,kg,1.0
+52903,sugar,1,tsp,0.2
+52903,garlic,4,piece,0.3
+52903,flour,2,tbsp,0.3
+52903,white wine,250,ml,0.6
+52903,beef stock,1,l,0.8
+52903,bread,4,piece,0.7
+52903,gruyere,140,g,0.8
+53178,squid,300,g,1.0
+53178,flour,200,g,0.7
+53178,caper,2,tbsp,0.4
+53178,garlic,1,piece,0.4
+53178,mayonnaise,5,tbsp,0.6
+53178,lemon,,to_taste,0.2
+53572,cinnamon,1,tbsp,0.4
+53572,banana,7,piece,1.0
+53572,egg,2,piece,0.6
+53572,breadcrumb,1.5,cup,0.7
+53509,crab,454,g,1.0
+53509,onion,2,piece,0.5
+53509,scotch bonnet,1,piece,0.6
+53509,black pepper,0.5,tsp,0.3
+53553,onion,1,piece,0.5
+53553,garlic,1,piece,0.3
+53553,pork,500,g,1.0
+53553,flour,1,tbsp,0.4
+53553,oat,1,tbsp,0.4
+53553,milk,0.5,cup,0.4
+53553,egg,1,piece,0.5
+53553,black pepper,1,tsp,0.2
+53553,butter,2,tbsp,0.4
+53465,frog leg,300,g,1.0
+53465,milk,3,cup,0.4
+53465,garlic,0.5,tbsp,0.8
+53465,butter,2,tbsp,0.8
+53465,parsley,1,tbsp,0.4
+53465,black pepper,,to_taste,0.2
+52957,cream cheese,35,g,0.9
+52957,sugar,1.25,cup,0.6
+52957,vanilla,1,tsp,0.3
+52957,flour,,to_taste,0.2
+52957,puff pastry,2,piece,1.0
+52957,strawberry,,to_taste,0.7
+52957,raspberry,,to_taste,0.7
+52957,blackberry,,to_taste,0.7
+53025,broad bean,2,cup,1.0
+53025,parsley,0.33,cup,0.4
+53025,lemon,3,piece,0.6
+53025,garlic,4,piece,0.5
+53025,cumin,,to_taste,0.3
+52896,sausage,4,piece,0.9
+52896,bacon,4,piece,0.9
+52896,mushroom,4,piece,0.6
+52896,tomato,3,piece,0.6
+52896,black pudding,2,piece,0.7
+52896,egg,2,piece,1.0
+52896,bread,1,piece,0.7
+52896,baked beans,100,g,0.8
+53131,sugar,1.5,cup,0.7
+53131,vanilla,1,tsp,0.3
+53131,butter,0.67,cup,0.7
+53131,egg yolk,4,piece,0.5
+53131,flour,2,cup,0.8
+53131,baking powder,1,tsp,0.3
+53131,almond,1.5,cup,1.0
+53131,egg,2,piece,0.5
+53131,brandy,2,tbsp,0.3
+53131,almond extract,,to_taste,0.3
+53541,black bean,0.67,cup,1.0
+53541,rice,1.25,cup,1.0
+53541,onion,2,tbsp,0.5
+53541,black pepper,2,tbsp,0.3
+53541,cilantro,2,tbsp,0.5
+53541,sauce,0.5,tsp,0.7
+53541,cumin,0.5,tsp,0.4
+53144,shrimp,12,piece,1.0
+53144,garlic,3,piece,0.9
+53144,cayenne pepper,3,piece,0.6
+53144,parsley,1,tbsp,0.3
+52764,shrimp,500,g,1.0
+52764,onion,1,piece,0.5
+52764,parsley,,to_taste,0.2
+52764,white wine,250,ml,0.6
+52764,tomato,400,g,0.8
+52764,garlic,0.5,tsp,0.4
+52764,feta,200,g,0.9
+53180,garlic,3,piece,0.8
+53180,shrimp,400,g,1.0
+53180,sherry,2,tbsp,0.7
+53180,parsley,,to_taste,0.3
+52951,chicken,1.5,piece,1.0
+52951,flour,0.75,cup,0.6
+52951,egg,1,piece,0.5
+52951,starch,2,tbsp,0.5
+52951,baking powder,1,tbsp,0.3
+52951,onion salt,0.5,tsp,0.3
+52951,garlic powder,0.25,tsp,0.3
+52951,chicken stock,0.5,cup,0.5
+52951,duck sauce,0.25,cup,0.6
+52951,soy sauce,3,tbsp,0.7
+52951,honey,2,tbsp,0.6
+52951,vinegar,1,tbsp,0.6
+52951,oil,2,tbsp,0.4
+52951,gochujang,0.5,tbsp,0.6
+52951,garlic,1,piece,0.4
+52951,scallion,2,piece,0.4
+52951,ginger,1,tsp,0.5
+53381,flour,300,g,0.8
+53381,sugar,150,g,0.7
+53381,speculoos spice,10,g,0.9
+53381,butter,125,g,0.7
+53381,milk,10,tbsp,0.4
+53381,almond paste,300,g,1.0
+53381,egg,1,piece,0.4
+53381,almond,,to_taste,0.2
+53012,butter bean,400,g,1.0
+53012,onion,1,piece,0.6
+53012,garlic,2,piece,0.5
+53012,tomato puree,2,tbsp,0.6
+53012,tomato,800,g,0.8
+53012,sugar,1,tbsp,0.3
+53012,oregano,1,tbsp,0.4
+53012,cinnamon,,to_taste,0.3
+53012,parsley,2,tbsp,0.4
+53578,flour,100,ml,0.8
+53578,beer,200,ml,0.7
+53578,milk,50,ml,0.6
+53578,egg,1,piece,0.7
+53578,sugar,3,tbsp,0.6
+53578,gingerbread spice,1,tsp,1.0
+53578,butter,1,tbsp,0.5
+53021,cabbage,1,piece,1.0
+53021,butter,2,tbsp,0.4
+53021,onion,1,piece,0.5
+53021,beef,454,g,0.9
+53021,pork,227,g,0.8
+53021,rice,1.5,cup,0.8
+53021,garlic,1,tsp,0.4
+53021,black pepper,0.25,tsp,0.2
+53021,tomato puree,3,piece,0.7

@@ -1,0 +1,176 @@
+recipe_id,ingredient,quantity,unit,importance
+52858,butter,85,g,0.4
+52858,sour cream,140,g,0.7
+52858,sugar,250,g,0.7
+52858,cream cheese,900,g,1.0
+52858,flour,3,tbsp,0.4
+52858,lemon juice,1.5,tsp,0.4
+52858,egg,3,piece,0.8
+53347,rum,0.5,cup,0.9
+53347,raisin,1,cup,0.9
+53347,vanilla,1,tsp,0.3
+53347,condensed milk,392,g,0.8
+53347,sugar,2,tbsp,0.4
+53347,cinnamon,0.25,tsp,0.2
+53347,allspice,0.13,tsp,0.2
+53347,cream,2,cup,1.0
+53497,chicken,454,g,0.9
+53497,garlic,4,piece,0.4
+53497,fish sauce,1,tbsp,0.5
+53497,sugar,1,tsp,0.2
+53497,rice noodle,224,g,1.0
+53497,bean sprout,2,cup,0.4
+53497,mint,1,cup,0.4
+53497,lime,1,piece,0.3
+53497,red chili,1,piece,0.3
+53245,rice noodle,125,g,1.0
+53245,sugar snap pea,200,g,0.6
+53245,oil,5,tsp,0.3
+53245,scallion,4,piece,0.4
+53245,cilantro,,to_taste,0.3
+53245,salmon,150,g,0.9
+53245,pretzel,,to_taste,0.1
+53245,soy sauce,3,tbsp,0.5
+53245,honey,1,tbsp,0.4
+53245,lemon juice,1,tbsp,0.4
+53245,garlic,1,piece,0.3
+53245,ginger,,to_taste,0.3
+53117,cream,150,ml,0.8
+53117,horseradish,2,tbsp,0.8
+53117,lemon juice,1,tsp,0.3
+53117,black pepper,,to_taste,0.2
+53117,shallot,2,piece,0.4
+53117,asparagus,16,piece,1.0
+53117,bread,4,piece,1.0
+53117,butter,1,tbsp,0.3
+53117,vasterbottensost,100,g,0.6
+53117,dill,,to_taste,0.2
+53129,egg,3,piece,0.8
+53129,sugar,0.75,cup,0.8
+53129,butter,0.67,cup,0.8
+53129,cardamom,1,tsp,0.6
+53129,nutmeg,,to_taste,0.2
+53129,flour,1.25,cup,1.0
+53121,potato,1362,g,1.0
+53121,sugar,0.75,cup,0.4
+53121,butter,14,tbsp,0.7
+53121,cream,0.25,cup,0.5
+53121,flour,2,cup,0.8
+53500,rice,2,cup,1.0
+53500,milk,1,cup,0.8
+53500,sugar,0.5,cup,0.6
+53500,banana leaf,8,piece,0.7
+53500,mung bean paste,1,cup,0.8
+53422,glutinous rice flour,700,g,1.0
+53422,pandan leaf,7,piece,0.4
+53422,beet,0.25,piece,0.3
+53422,pumpkin,100,g,0.4
+53422,taro,100,g,0.4
+53422,longan,100,g,0.4
+53422,coconut,200,g,0.6
+53422,ginger,5,piece,0.4
+53422,coconut cream,3,cup,0.9
+53501,bread,4,piece,1.0
+53501,chicken,454,g,0.9
+53501,soy sauce,0.25,cup,0.4
+53501,honey,2,tbsp,0.4
+53501,carrot,0.5,cup,0.5
+53501,daikon,0.5,cup,0.5
+53501,vinegar,0.25,cup,0.4
+53501,sugar,1,tbsp,0.3
+53501,mayonnaise,0.25,cup,0.5
+53501,hot sauce,1,tbsp,0.4
+53501,cilantro,0.5,cup,0.4
+53501,cucumber,0.25,cup,0.5
+52851,red chili,1,piece,0.4
+52851,ginger,0.5,piece,0.4
+52851,garlic,1,piece,0.4
+52851,cilantro,,to_taste,0.3
+52851,oil,1,tbsp,0.3
+52851,chicken,4,piece,1.0
+52851,peanut butter,5,tbsp,0.9
+52851,chicken stock,150,ml,0.5
+52851,yogurt,200,g,0.6
+53331,egg,1,piece,0.7
+53331,milk,80,ml,0.6
+53331,sugar,1,tbsp,0.4
+53331,baking powder,1,tsp,0.5
+53331,vanilla,,to_taste,0.2
+53331,oat,150,g,1.0
+53331,butter,150,g,0.6
+53331,simple syrup,1,tbsp,0.4
+53331,strawberry,3,piece,0.3
+53551,apple,800,g,1.0
+53551,vanilla,1,tsp,0.3
+53551,lemon juice,1,tbsp,0.4
+53551,sugar,4,tbsp,0.6
+53551,butter,50,g,0.5
+53551,breadcrumb,100,g,0.8
+53551,cream,0.75,cup,0.8
+53554,potato,500,g,1.0
+53554,bacon,4,piece,0.8
+53554,mayonnaise,4,tbsp,0.6
+53554,chive,,to_taste,0.3
+53554,bread,8,piece,1.0
+53554,onion,2,piece,0.5
+53554,flour,0.5,cup,0.3
+53554,salt,,to_taste,0.2
+52810,veal,4,piece,1.0
+52810,flour,0.5,cup,0.4
+52810,butter,3,tbsp,0.4
+52810,onion,1,piece,0.5
+52810,carrot,1,piece,0.5
+52810,celery,1,piece,0.5
+52810,fennel,1,piece,0.5
+52810,garlic,3,piece,0.4
+52810,orange zest,2,piece,0.4
+52810,marjoram,1.5,tsp,0.4
+52810,bay leaf,1,piece,0.3
+52810,white wine,1,cup,0.7
+52810,chicken stock,0.5,cup,0.6
+52810,tomato,1,cup,0.6
+52810,parsley,2,tbsp,0.4
+52810,lemon zest,1,tsp,0.4
+52943,oxtail,450,g,1.0
+52943,onion,1,piece,0.5
+52943,scallion,1,piece,0.4
+52943,garlic,2,piece,0.4
+52943,ginger,1,tsp,0.4
+52943,scotch bonnet,1,piece,0.5
+52943,soy sauce,2,tbsp,0.5
+52943,thyme,1,piece,0.4
+52943,broad bean,200,g,0.9
+52943,cornstarch,1,tbsp,0.3
+53487,oyster mushroom,454,g,1.0
+53487,butter,4,tbsp,0.5
+53487,flour,2,tbsp,0.4
+53487,milk,1,cup,0.7
+53487,garlic,3,piece,0.4
+53487,vinegar,0.33,cup,0.4
+53487,chili flakes,,to_taste,0.1
+53417,bread,2,piece,1.0
+53417,garlic,2,piece,0.6
+53417,tomato,3,piece,1.0
+53417,oil,,to_taste,0.5
+53417,salt,,to_taste,0.3
+52774,rice noodle,180,g,1.0
+52774,soy sauce,8,tsp,0.8
+52774,oyster sauce,2,tbsp,0.7
+52774,vinegar,2,tsp,0.4
+52774,sugar,2,tsp,0.4
+52774,oil,2,tbsp,0.4
+52774,garlic,2,piece,0.4
+52774,chicken,1,cup,0.8
+52774,egg,1,piece,0.7
+52774,chinese broccoli,4,cup,0.8
+53191,rice noodle,125,g,1.0
+53191,lime,3,piece,0.5
+53191,cayenne pepper,0.5,tsp,0.4
+53191,sugar,2,tsp,0.5
+53191,fish sauce,2,tbsp,0.7
+53191,shrimp,200,g,0.9
+53191,scallion,4,piece,0.5
+53191,bean sprout,140,g,0.6
+53191,peanut,25,g,0.6
+53191,cilantro,,to_taste,0.3
+53191,sweet chili sauce,,to_taste,0.1

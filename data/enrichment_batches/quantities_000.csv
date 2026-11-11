@@ -1,0 +1,151 @@
+recipe_id,ingredient,quantity,unit,importance
+53483,black-eyed pea,800,g,1.0
+53483,garlic,1,piece,0.4
+53483,green chili,1,piece,0.4
+53483,onion,1,piece,0.4
+53483,flour,2,tbsp,0.4
+53483,chili powder,1,tsp,0.3
+53483,baking powder,1,tsp,0.3
+53483,ginger,1,tbsp,0.4
+53483,red chili,1,piece,0.4
+53483,shrimp,150,g,1.0
+53483,tomato,2,piece,0.4
+53483,cilantro,1,tbsp,0.3
+53483,lime,1,piece,0.3
+53262,bell pepper,2,piece,0.7
+53262,lamb,800,g,1.0
+53262,red pepper paste,3,tbsp,0.7
+53262,chili flakes,1,tbsp,0.5
+53262,oil,3,tbsp,0.3
+53373,pork,454,g,0.8
+53373,garlic,1,piece,0.3
+53373,ginger,1,tbsp,0.3
+53373,carrot,1,piece,0.5
+53373,scallion,3,piece,0.4
+53373,cabbage,3,cup,0.7
+53373,soy sauce,1,tbsp,0.4
+53373,vinegar,1,tbsp,0.3
+53373,egg roll wrapper,12,piece,1.0
+53373,duck sauce,,to_taste,0.1
+53373,plum sauce,,to_taste,0.1
+53525,avocado,2,piece,1.0
+53525,habanero pepper,1,piece,0.7
+53525,egg,1,piece,0.4
+53525,lime,2,piece,0.5
+53525,vinegar,2,tbsp,0.4
+53525,onion,1,piece,0.5
+53525,scallion,2,piece,0.4
+53525,cilantro,4,tbsp,0.5
+53169,bread,150,g,0.7
+53169,almond,200,g,1.0
+53169,oil,50,ml,0.4
+53169,garlic,1,piece,1.0
+53169,vinegar,1.5,tbsp,0.4
+53284,bell pepper,2,piece,0.8
+53284,tomato,4,piece,0.7
+53284,garlic,4,piece,0.4
+53284,jalapeno,1,piece,0.4
+53284,semolina,908,g,1.0
+53282,carrot,908,g,1.0
+53282,black pepper,0.5,tsp,0.2
+53282,cinnamon,0.5,tsp,0.4
+53282,cumin,0.5,tsp,0.4
+53282,garlic,3,piece,0.4
+53282,thyme,0.5,tsp,0.3
+53282,bay leaf,1,piece,0.3
+53282,lemon juice,1,tsp,0.3
+53288,bell pepper,3,piece,1.0
+53288,onion,1,tbsp,0.4
+53288,garlic,1,piece,0.4
+53288,black pepper,,to_taste,0.2
+53288,tomato,1,piece,0.5
+53281,beef,454,g,1.0
+53281,garlic,4,piece,0.4
+53281,onion,0.5,cup,0.5
+53281,black pepper,,to_taste,0.2
+53281,tomato,3,piece,0.6
+53281,parsley,1,tsp,0.3
+53529,cornmeal,1.25,cup,0.9
+53529,queso fresco,3,cup,1.0
+53529,mozzarella,1,cup,0.7
+53529,butter,2,tbsp,0.4
+53529,baking powder,1,tsp,0.3
+53529,egg,2,piece,0.5
+53529,milk,4,tbsp,0.4
+53495,fish,454,g,1.0
+53495,milk,1,piece,0.8
+53495,curry paste,2,tbsp,0.8
+53495,fish sauce,1,tbsp,0.5
+53495,sugar,1,tsp,0.3
+53495,chicken stock,1,cup,0.5
+53495,egg,1,piece,0.5
+53495,kaffir lime leaf,2,piece,0.5
+53495,banana leaf,,to_taste,0.4
+53495,cilantro,,to_taste,0.1
+53495,lime,,to_taste,0.1
+53430,eggplant,4,piece,0.8
+53430,callaloo,224,g,1.0
+53430,pumpkin,454,g,0.8
+53430,garlic,3,piece,0.3
+53430,onion,1,piece,0.4
+53430,butter,56,g,0.4
+53430,black pepper,0.25,tsp,0.2
+53111,oat,85,g,1.0
+53111,coconut,85,g,0.8
+53111,flour,100,g,0.8
+53111,sugar,100,g,0.7
+53111,butter,100,g,0.7
+53111,syrup,1,tbsp,0.8
+53111,baking soda,1,tsp,0.4
+53049,milk,200,ml,0.6
+53049,egg,2,piece,0.6
+53049,flour,1600,g,1.0
+53049,baking powder,3,tsp,0.4
+53049,butter,25,g,0.4
+53049,sugar,45,g,0.6
+53049,peanut butter,3,tbsp,0.8
+52893,flour,120,g,0.7
+52893,sugar,90,g,0.6
+52893,butter,60,g,0.7
+52893,apple,300,g,1.0
+52893,blackberry,120,g,1.0
+52893,cinnamon,0.25,tsp,0.3
+52893,ice cream,,to_taste,0.1
+53380,egg,4,piece,0.7
+53380,sugar,200,g,0.7
+53380,flour,200,g,0.8
+53380,butter,200,g,0.7
+53380,vanilla,1,tsp,0.3
+53380,cinnamon,1,tsp,0.4
+53380,apple,3,piece,1.0
+52768,digestive biscuit,175,g,0.7
+52768,butter,150,g,0.7
+52768,apple,200,g,1.0
+52768,sugar,75,g,0.6
+52768,egg,2,piece,0.6
+52768,almond,125,g,1.0
+52768,almond extract,1,tsp,0.4
+53575,apple,4,piece,1.0
+53575,egg,2,piece,0.5
+53575,sugar,125,ml,0.6
+53575,flour,1.5,cup,0.8
+53575,baking soda,1,tsp,0.3
+53575,milk,250,ml,0.5
+53568,sugar,0.25,cup,0.7
+53568,flour,1.5,cup,0.8
+53568,butter,112,g,0.7
+53568,shortening,1,tbsp,0.4
+53568,water,0.25,cup,0.2
+53568,apple,454,g,1.0
+53568,cinnamon,1,tsp,0.4
+53568,nutmeg,0.5,tsp,0.3
+53568,lemon juice,0.75,tsp,0.3
+53568,egg,1,piece,0.4
+53389,apple,250,g,1.0
+53389,potato,250,g,1.0
+53389,cinnamon,1,piece,0.4
+53389,maple syrup,1,tsp,0.4
+53389,bacon,4,piece,0.7
+53389,cheese,200,g,0.6
+53389,egg,1,piece,0.4
+53389,sesame seed,50,g,0.3
