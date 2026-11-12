@@ -1,2 +1,6 @@
 # Environment file
 *.env
+
+# Pycache
+/__pycache__
+*.pyc

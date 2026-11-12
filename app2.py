@@ -5,14 +5,18 @@ Run with: streamlit run app2.py
 import pandas as pd
 import streamlit as st
 
-from database.recommend import (STRICTNESS, best_next_ingredients, count_cookable, get_driver,
-                                list_ingredients, load_recipes, rank_recipes, recipe_details, shopping_list)
+from database.recommend import (STRICTNESS, best_next_ingredients, build_graph_context,
+                                count_cookable, get_driver, list_ingredients, load_recipes,
+                                rank_recipes, recipe_details, shopping_list)
 
 
 @st.cache_resource
 def connect():
     return get_driver()
 
+@st.cache_resource
+def cached_graph_context(min_importance):
+    return build_graph_context(cached_recipes(min_importance))
 
 @st.cache_data
 def cached_recipes(min_importance):
@@ -39,6 +43,7 @@ with st.sidebar:
     max_missing = st.slider("Show recipes missing up to", 0, 3, 2)
 
     all_recipes = cached_recipes(STRICTNESS[strictness])
+    sub_context = cached_graph_context(STRICTNESS[strictness])
     types = sorted({r["macro_category"] for r in all_recipes if r["macro_category"]})
     chosen_types = st.multiselect("Recipe types", types, placeholder="All types")
 
@@ -57,8 +62,8 @@ if not pantry:
     st.stop()
 
 # ---------- What to buy ----------
-best = best_next_ingredients(recipes, pantry, use_subs, top_n=5)
-steps = shopping_list(recipes, pantry, use_subs, k=3)
+best = best_next_ingredients(recipes, pantry, use_subs, top_n=5, sub_context=sub_context)
+steps = shopping_list(recipes, pantry, use_subs, k=3, sub_context=sub_context)
 
 col1, col2 = st.columns(2)
 col1.metric("Recipes you can cook now", count_cookable(recipes, pantry, use_subs))
@@ -91,7 +96,7 @@ else:
     st.write("Nothing to suggest.")
 
 # ---------- What to cook ----------
-ranked = rank_recipes(recipes, pantry, use_subs, max_missing)
+ranked = rank_recipes(recipes, pantry, use_subs, max_missing, sub_context=sub_context)
 st.subheader(f"{len(ranked)} recipes you can cook or almost cook")
 if not ranked:
     st.write("No recipes match. Try adding ingredients, allowing substitutes or a less strict setting.")
@@ -109,7 +114,10 @@ row = st.selectbox("Recipe", ranked, format_func=lambda r: r["recipe"])
 info, ingredients = recipe_details(driver, row["recipe_id"])
 
 status = {name: "✅ have" for name in row["have"]}
-status |= {swap.split(" instead of ")[1]: f"🔁 use {swap.split(' instead of ')[0]}" for swap in row["swaps"]}
+status |= {
+    swap.split(" instead of ")[1].rsplit(" (", 1)[0]: f"🔁 use {swap.split(' instead of ')[0]}"
+    for swap in row["swaps"]
+}
 status |= {name: "❌ missing" for name in row["missing"]}
 
 details = pd.DataFrame(ingredients)
