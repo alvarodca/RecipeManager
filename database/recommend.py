@@ -21,6 +21,8 @@ import os
 import sys
 from collections import Counter, defaultdict
 
+import numpy as np
+import scipy.sparse as sp
 import networkx as nx
 from dotenv import load_dotenv
 from neo4j import GraphDatabase
@@ -160,12 +162,15 @@ def build_graph_context(recipes, seed=42):
             for node in members:
                 node_to_comm[node] = comm_id
 
-    return {
-        "graph": G,
-        "node_to_comm":node_to_comm,
-        "communities": communities,
-        "ppr": {}
+    context = {
+    "graph": G,
+    "node_to_comm": node_to_comm,
+    "communities": communities,
+    "ppr": {}
     }
+    precompute_ppr(context)
+    return context
+
 
 # Following code computes Personalized Page Rank at a specific recipe node
 def recipe_ppr(context, recipe_id, alpha = 0.85):
@@ -190,6 +195,44 @@ def recipe_ppr(context, recipe_id, alpha = 0.85):
     scores = nx.pagerank(G, alpha=alpha, personalization={r_node: 1.0}, weight="weight")
     cache[recipe_id] = scores
     return scores 
+
+def precompute_ppr(context, alpha=0.85, tol=1e-6, max_iter=100):
+    """
+    Computes the personalized PageRank of every recipe at once and stores it in context["ppr"],
+    so recipe_ppr always finds it in its cache and the first query is as fast as the rest.
+    Same power iteration as nx.pagerank (same matrix, start vector, dangling rule, tolerance and
+    stopping rule per recipe), but all recipes together: a dense block times a sparse matrix.
+    Only ingredient nodes are kept, they are the only ones rank_substitutes looks up.
+    """
+    G = context["graph"]
+    nodes = list(G)
+    N = len(nodes)
+    A = nx.to_scipy_sparse_array(G, nodelist=nodes, weight="weight", dtype=float)
+    S = A.sum(axis=1)
+    dangling = S == 0
+    P = sp.csr_array(sp.diags_array(np.divide(1.0, S, out=np.zeros(N), where=~dangling)) @ A)
+    PT = P.T.tocsr()
+    seeds = [k for k, n in enumerate(nodes) if n[0] == "R"]
+    pers = np.zeros((len(seeds), N))
+    pers[np.arange(len(seeds)), seeds] = 1.0
+    X = np.full((len(seeds), N), 1.0 / N)
+    active = np.ones(len(seeds), dtype=bool)     # each recipe stops when nx.pagerank would stop it
+    for _ in range(max_iter):
+        idx = np.nonzero(active)[0]
+        Xi = X[idx]
+        new = alpha * ((PT @ Xi.T).T + Xi[:, dangling].sum(axis=1, keepdims=True) * pers[idx]) \
+            + (1 - alpha) * pers[idx]
+        err = np.abs(new - Xi).sum(axis=1)
+        X[idx] = new
+        active[idx[err < N * tol]] = False
+        if not active.any():
+            break
+    else:
+        raise nx.PowerIterationFailedConvergence(max_iter)
+    ingredients = [k for k, n in enumerate(nodes) if n[0] == "I"]
+    for row, k in enumerate(seeds):
+        context["ppr"][nodes[k][1]] = {nodes[j]: float(X[row, j]) for j in ingredients}
+    return context
 
 def rank_substitutes(context, recipe_id, candidate_subs):
     """
@@ -350,7 +393,7 @@ def best_next_ingredients(recipes, pantry, use_subs=True, top_n=5, taste=None, s
 
     for recipe in recipes:
         missing = check_recipe(recipe, pantry, use_subs)[2]
-        if not missing or len(missing) > 2:
+        if not missing:
             continue
         value = recipe_value(recipe, taste)
         subs = {i['name']: i['subs'] for i in recipe['ingredients']}

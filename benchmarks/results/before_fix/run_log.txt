@@ -1,0 +1,81 @@
+747 recipes, 6304 recipe-ingredient edges (5516 required, importance >= 0.4), pantry sizes [1, 3, 5, 10, 20]
+
+=== Part 1: Q1-Q3 on the real data (747 recipes, 6304 edges, 30 pantries, substitutes on) ===
+  pantry 1/30 done  pantry 2/30 done  pantry 3/30 done  pantry 4/30 done  pantry 5/30 done  pantry 6/30 done  pantry 7/30 done  pantry 8/30 done  pantry 9/30 done  pantry 10/30 done  pantry 11/30 done  pantry 12/30 done  pantry 13/30 done  pantry 14/30 done  pantry 15/30 done  pantry 16/30 done  pantry 17/30 done  pantry 18/30 done  pantry 19/30 done  pantry 20/30 done  pantry 21/30 done  pantry 22/30 done  pantry 23/30 done  ! current q2 differs for ['bread', 'celery', 'chicken stock', 'cumin', 'garlic', 'milk', 'pork', 'red chili', 'sugar', 'thyme']: (got, expected) {'raspberry': (None, (1, 0, 0.7))}
+  pantry 24/30 done  pantry 25/30 done  pantry 26/30 done  pantry 27/30 done  ! current q2 differs for ['apricot', 'bread', 'butter', 'cabbage', 'cardamom', 'cheese', 'chicken stock', 'cilantro', 'cinnamon', 'coconut cream', 'curry paste', 'fish sauce', 'jam', 'mushroom', 'raisin', 'ricotta', 'soy sauce', 'sugar', 'tomato puree', 'vinegar']: (got, expected) {'raspberry': ((0, 1, 0.1), (1, 1, 0.8))}
+  pantry 28/30 done  pantry 29/30 done  pantry 30/30 done               median_ms    p25_ms    p75_ms  all_correct
+query method                                             
+q1    brute        2.918     2.659     3.240         True
+      current      3.883     3.664     4.408         True
+      local        0.172     0.125     0.283         True
+      matrix       0.076     0.068     0.094         True
+q2    brute      805.967   763.811   854.084         True
+      current      5.253     4.285     6.810        False
+      local        3.073     2.769     3.502         True
+      matrix       1.759     1.491     2.176         True
+q3    brute     2389.487  2318.588  2431.232         True
+      current     29.017    26.563    33.956         True
+      local        9.938     8.790    11.860         True
+      matrix       6.364     4.998     7.798         True
+setup brute        5.070     5.070     5.070         True
+      current      0.002     0.002     0.002         True
+      local        3.806     3.806     3.806         True
+      matrix       6.394     6.394     6.394         True
+
+Median ms by pantry size (Q2):
+method         brute  current  local  matrix
+pantry_size                                 
+1            793.954    4.200  2.712   1.427
+3            794.918    4.551  2.858   1.530
+5            863.557    4.613  2.957   1.618
+10           784.327    5.843  3.249   1.958
+20           826.192    8.190  4.072   2.610
+
+=== Part 2: context-aware substitutes, PageRank + Louvain (15 pantries) ===
+  build_graph_context: 0.23 s (1290 nodes, 7615 edges)
+  current, first page: median 9.92 s (max 15.72 s), PageRank runs median 495 (max 636)
+  batched precompute: 1.45 s for 747 recipes, max |difference| vs networkx 0.0e+00, identical page: True
+  the context changes the top substitute in 1095/3678 cases (29.8%)
+             variant  startup_s  first_page_s  first_page_max_s  later_pages_s  pagerank_runs_first_page  identical
+current (cold cache)      0.225         9.924            15.723          0.054                       495       True
+  batched precompute      1.678         0.086             0.155          0.055                         0       True
+    no graph context      0.000         0.042               NaN          0.042                         0      False
+
+=== Part 3: scaling, synthetic datasets [1000, 3000, 10000, 30000, 100000], 6 pantries each ===
+     1000 recipes,     8441 edges done
+     3000 recipes,    24984 edges done
+    10000 recipes,    83440 edges done
+    30000 recipes,   250695 edges done (stopping ['brute'])
+   100000 recipes,   834961 edges done (stopping ['brute'])
+method              brute  current   local  matrix
+query n_recipes                                   
+q1    1000           3.00     5.72    0.36    0.13
+      3000           5.75    16.08    0.77    0.18
+      10000         16.49    51.41    2.70    0.51
+      30000         75.72   215.41   12.04    1.48
+      100000          NaN   326.80   21.22    4.27
+q2    1000         914.46     6.17    4.66    1.94
+      3000        1444.21    17.89   11.60    4.39
+      10000       4183.74    56.08   38.46   13.90
+      30000      16392.93   174.73  123.31   50.44
+      100000          NaN   359.04  271.53   90.35
+q3    1000        2329.86    47.39   10.85    6.73
+      3000        4190.74   109.59   36.03   16.03
+      10000      14030.88   508.03  156.53   66.92
+      30000      32195.31   650.98  253.59   92.19
+      100000          NaN  2096.27  815.59  306.53
+
+Fitted exponent b in time ~ edges^b (1 = linear):
+query      q1    q2    q3
+method                   
+brute    0.94  0.86  0.80
+current  0.93  0.90  0.82
+local    0.95  0.91  0.92
+matrix   0.80  0.88  0.82
+Correct (same answer as the reference) per method and query:
+query      q1     q2     q3
+method                     
+brute    True   True   True
+current  True  False  False
+local    True   True   True
+matrix   True   True   True
