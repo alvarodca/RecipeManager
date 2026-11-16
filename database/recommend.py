@@ -323,6 +323,8 @@ def rank_recipes(recipes, pantry, use_subs=True, max_missing=2, sub_context=None
                 'recipe_id': recipe['recipe_id'],
                 'recipe': recipe['recipe'],
                 'type': recipe['macro_category'],
+                'area': recipe['area'],
+                'can_skip': len(recipe['ingredients']) - len(have) - len(swaps) - len(missing),  # optional, not in pantry
                 'match': match,
                 'plain_match': (len(have) + len(swaps)) / len(recipe['ingredients']),   # every ingredient counts 1
                 'taste': taste.get(recipe['recipe_id'], 0),

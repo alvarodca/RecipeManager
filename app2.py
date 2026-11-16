@@ -1,10 +1,18 @@
-"""Task A demo: what can I cook, and what should I buy next?
+"""What can I cook, what should I buy next, and what do I eat this week?
+
+Four pages in the top bar, one per question:
+  Tonight    -> recipe cards, then one recipe in detail (importance graph from Neo4j)
+  Next shop  -> best ingredient to buy and the 3-item shopping list
+  This week  -> 5-day meal plan
+  My kitchen -> cuisine profile of the pantry and the effect of the importance weights
 
 Run with: streamlit run app2.py
 """
 import math
+from collections import Counter
 
 import pandas as pd
+import requests
 import streamlit as st
 from neo4j_viz.neo4j import from_neo4j
 
@@ -31,10 +39,49 @@ def cached_ingredients():
     return list_ingredients(connect())
 
 
+@st.cache_data
+def photo(recipe_id):
+    """Picture of a recipe from TheMealDB (our recipe_id is their meal id). None if it cannot be loaded"""
+    try:
+        meals = requests.get("https://www.themealdb.com/api/json/v1/1/lookup.php",
+                             params={"i": recipe_id}, timeout=10).json()["meals"]
+        return meals[0]["strMealThumb"] + "/medium"
+    except Exception:
+        return None
+
+
 def add_to_pantry(ingredient):
     st.session_state.pantry = st.session_state.pantry + [ingredient]
 
 
+def show_dish(recipe):
+    st.session_state.dish = recipe
+
+
+def reason(row):
+    """One plain line for a card: what to buy, what to swap and how many ingredients can be left out"""
+    parts = [f"🛒 buy {name}" for name in row["missing"]] or ["✅ ready to cook"]
+    parts += [f"🔁 {swap.rsplit(' (', 1)[0]}" for swap in row["swaps"]]
+    if row["can_skip"]:
+        parts.append(f"⚪ {row['can_skip']} you can skip")
+    return " · ".join(parts)
+
+
+def card(row, label=None, button=False):
+    """A recipe as a card: picture, name, weighted match and the reason line"""
+    with st.container(border=True):
+        if photo(row["recipe_id"]):
+            st.image(photo(row["recipe_id"]), width="stretch")
+        if label:
+            st.caption(label)
+        st.markdown(f"**{row['recipe']}**")
+        st.progress(row["match"], text=f"match {row['match']:.0%}")
+        st.caption(reason(row))
+        if button:
+            st.button("See this recipe", key=f"see {row['recipe_id']}", on_click=show_dish, args=[row["recipe"]])
+
+
+st.set_page_config(page_title="RecipeManager", page_icon="🍳")
 driver = connect()
 
 # ---------- Settings ----------
@@ -69,66 +116,13 @@ if not pantry:
     st.info("Pick some ingredients to start.")
     st.stop()
 
-# ---------- What to buy ----------
+# ---------- Everything is calculated once, the pages only show it ----------
+cookable = count_cookable(recipes, pantry, use_subs)
+ranked = rank_recipes(recipes, pantry, use_subs, max_missing, sub_context=sub_context, taste=taste)
 best = best_next_ingredients(recipes, pantry, use_subs, top_n=5, taste=taste, sub_context=sub_context)
 steps = shopping_list(recipes, pantry, use_subs, k=3, taste=taste, sub_context=sub_context)
-
-col1, col2 = st.columns(2)
-col1.metric("Recipes you can cook now", count_cookable(recipes, pantry, use_subs))
-if steps:
-    col2.metric("After buying 3 more ingredients", steps[-1]["cookable_total"],
-                f"+{steps[-1]['cookable_total'] - count_cookable(recipes, pantry, use_subs)}")
-
-st.subheader("Best ingredient to buy")
-if best:
-    top = best[0]
-    if top["completes"] > 0:
-        st.write(f"Buy **{top['ingredient']}** to complete **{top['completes']}** recipes. "
-                 f"It is the only thing missing from each of them:")
-        st.write(", ".join(top["unlocked"]))
-    else:
-        st.write(f"Buy **{top['ingredient']}**. It does not complete a recipe on its own, "
-                 f"but it leaves **{top['nearly']}** recipes one ingredient away.")
-    st.button(f"Add {top['ingredient']} to my pantry", on_click=add_to_pantry, args=[top["ingredient"]])
-
-    with st.expander("Other good options"):
-        st.dataframe(pd.DataFrame(best)[["ingredient", "value", "completes", "nearly"]], hide_index=True,
-                     column_config={"value": st.column_config.Column(
-                                        "value", help="What the ranking uses: the recipes it unlocks, weighted by "
-                                                      "size, how close they are to your likes and variety"),
-                                    "completes": "recipes completed",
-                                    "nearly": st.column_config.Column("recipes 1 step away",
-                                                                      help="Recipes left missing only one ingredient")})
-else:
-    st.write("No ingredient brings a new recipe within reach.")
-
-st.subheader("Shopping list (top 3)")
-if steps:
-    st.dataframe(pd.DataFrame(steps)[["step", "ingredient", "completes", "cookable_total"]], hide_index=True,
-                 column_config={"completes": "new recipes", "cookable_total": "recipes you can cook"})
-    st.caption("Greedy: each step buys the best ingredient given what you already have.")
-else:
-    st.write("Nothing to suggest.")
-
-# ---------- Meal plan ----------
-st.subheader("5-day meal plan")
 plan = meal_plan(recipes, pantry, use_subs, max_missing, sub_context, taste)
-if plan:
-    plan_table = pd.DataFrame(plan)
-    to_buy = sorted({ingredient for missing in plan_table["missing"] for ingredient in missing})
-    plan_table["to buy"] = plan_table["missing"].str.join(", ")
-    plan_table["swaps"] = plan_table["swaps"].str.join(", ")
-    st.dataframe(plan_table[["day", "recipe", "type", "match", "to buy", "swaps"]], hide_index=True,
-                 column_config={"match": st.column_config.ProgressColumn("match", min_value=0, max_value=1)})
-    st.write(f"**Shopping for the week:** {', '.join(to_buy) or 'nothing'}")
-    st.caption("Main dishes only. Each day takes the best match that is not too similar to the days before. "
-               "What you buy for one day counts as available for the next ones.")
-else:
-    st.write("No main dishes match. Try adding ingredients or showing recipes that miss more.")
 
-# ---------- What to cook ----------
-ranked = rank_recipes(recipes, pantry, use_subs, max_missing, sub_context=sub_context, taste=taste)
-st.subheader(f"{len(ranked)} recipes you can cook or almost cook")
 if not ranked:
     st.write("No recipes match. Try adding ingredients, allowing substitutes or a less strict setting.")
     st.stop()
@@ -142,88 +136,187 @@ table["moved"] = [plain_position[recipe_id] - position for position, recipe_id i
 table["missing"] = table["missing"].str.join(", ")
 table["swaps"] = table["swaps"].str.join(", ")
 columns = ["recipe", "type", "match", "moved"] + (["taste"] if taste else []) + ["missing", "swaps"]
-st.dataframe(table[columns], hide_index=True,
-             column_config={"match": st.column_config.ProgressColumn(
-                                "match", min_value=0, max_value=1,
-                                help="Share of the recipe you have, weighted by ingredient importance"),
-                            "moved": st.column_config.NumberColumn(
-                                "moved", format="%+d",
-                                help="Positions gained (+) or lost (-) compared with a ranking where every "
-                                     "ingredient counts the same. This is the effect of the weights"),
-                            "taste": st.column_config.ProgressColumn(
-                                "taste", min_value=0, max_value=1, help="How close it is to the recipes you like")})
 
-# ---------- Recipe details ----------
-st.subheader("Recipe details")
-row = st.selectbox("Recipe", ranked, format_func=lambda r: r["recipe"])
-info, ingredients = recipe_details(driver, row["recipe_id"])
+# ---------- Tonight ----------
+def tonight():
+    one_away = sum(1 for row in ranked if len(row["missing"]) == 1)
+    st.subheader(f"{cookable} recipes ready to cook, {one_away} one ingredient away")
 
-# "lard instead of butter (0.85)" -> {"butter": ("lard", "0.85")}
-swaps = {}
-for swap in row["swaps"]:
-    substitute, rest = swap.split(" instead of ")
-    ingredient, score = rest.rstrip(")").rsplit(" (", 1)
-    swaps[ingredient] = (substitute, score)
+    for start in (0, 3):
+        for column, row in zip(st.columns(3), ranked[start:start + 3]):
+            with column:
+                card(row, button=True)
 
-status = {name: "✅ have" for name in row["have"]}
-status |= {ingredient: f"🔁 use {substitute}" for ingredient, (substitute, _) in swaps.items()}
-status |= {name: "❌ missing" for name in row["missing"]}
+    with st.expander(f"All {len(ranked)} recipes you can cook or almost cook"):
+        st.dataframe(table[columns], hide_index=True,
+                     column_config={"match": st.column_config.ProgressColumn(
+                                        "match", min_value=0, max_value=1,
+                                        help="Share of the recipe you have, weighted by ingredient importance"),
+                                    "moved": st.column_config.NumberColumn(
+                                        "moved", format="%+d",
+                                        help="Positions gained (+) or lost (-) compared with a ranking where every "
+                                             "ingredient counts the same. This is the effect of the weights"),
+                                    "taste": st.column_config.ProgressColumn(
+                                        "taste", min_value=0, max_value=1,
+                                        help="How close it is to the recipes you like")})
 
-details = pd.DataFrame(ingredients)
-details["status"] = [status.get(i, "staple" if s else "✅ have (optional)" if i in pantry else "optional")
-                     for i, s in zip(details["ingredient"], details["is_staple"])]
-details["amount"] = [f"{q:g} {u}" if pd.notna(q) else u.replace("_", " ")
-                     for q, u in zip(details["quantity"], details["unit"])]
+    # ----- One recipe in detail -----
+    st.subheader("Recipe details")
+    names = [r["recipe"] for r in ranked]
+    if st.session_state.get("dish") not in names:
+        st.session_state.dish = names[0]
+    row = ranked[names.index(st.selectbox("Recipe", names, key="dish"))]
+    info, ingredients = recipe_details(driver, row["recipe_id"])
 
-st.write(f"**{info['name']}** · {info['category']}" + (f" · {info['area']}" if info["area"] else ""))
-st.dataframe(details[["ingredient", "amount", "importance", "status"]], hide_index=True,
-             column_config={"importance": st.column_config.ProgressColumn("importance", min_value=0, max_value=1)})
+    # "lard instead of butter (0.85)" -> {"butter": ("lard", "0.85")}
+    swaps = {}
+    for swap in row["swaps"]:
+        substitute, rest = swap.split(" instead of ")
+        ingredient, score = rest.rstrip(")").rsplit(" (", 1)
+        swaps[ingredient] = (substitute, score)
 
-# The recipe as a graph, straight from Neo4j. The recipe is in the middle and the ingredients around it:
-# the closer, bigger and thicker, the more important the ingredient is for this recipe.
-COLORS = {"have": "#0ca30c", "swap": "#fab219", "missing": "#d03b3b", "optional": "#c3c2b7"}
-TIERS = ["optional", "supporting", "important", "essential"]    # importance 0-0.2, 0.3-0.5, 0.6-0.8, 0.9-1
+    status = {name: "✅ have" for name in row["have"]}
+    status |= {ingredient: f"🔁 use {substitute}" for ingredient, (substitute, _) in swaps.items()}
+    status |= {name: "❌ missing" for name in row["missing"]}
 
-graph = from_neo4j(recipe_graph(driver, row["recipe_id"], pantry))
-nodes = {node.id: node for node in graph.nodes}
-importance = {rel.target: rel.properties["importance"] for rel in graph.relationships
-              if rel.properties["type"] == "CONTAINS"}
-state = {}
-for position, node_id in enumerate(sorted(importance, key=importance.get, reverse=True)):
-    node, weight = nodes[node_id], importance[node_id]
-    name = node.properties["name"]
-    state[node_id] = ("have" if name in pantry or node.properties["is_staple"] else "swap" if name in swaps
-                      else "missing" if name in row["missing"] else "optional")
-    angle = 2 * math.pi * position / len(importance) - math.pi / 2      # most important at the top, then clockwise
-    distance = 220 + 200 * (1 - weight)
-    node.x, node.y = distance * math.cos(angle), distance * math.sin(angle)
-    node.caption, node.caption_size, node.size, node.color = name, 3, 22 + 24 * weight, COLORS[state[node_id]]
+    details = pd.DataFrame(ingredients)
+    details["status"] = [status.get(i, "staple" if s else "✅ have (optional)" if i in pantry else "optional")
+                         for i, s in zip(details["ingredient"], details["is_staple"])]
+    details["amount"] = [f"{q:g} {u}" if pd.notna(q) else u.replace("_", " ")
+                         for q, u in zip(details["quantity"], details["unit"])]
 
-for node in graph.nodes:
-    if "Recipe" in node.properties["labels"]:
-        node.caption, node.size, node.color, node.x, node.y = node.properties["name"], 62, "#2a4d8f", 0, 0
-    elif node.id not in importance:     # a substitute that is not in the recipe, placed by the first swap below
-        node.caption, node.caption_size, node.size, node.color = node.properties["name"], 3, 26, COLORS["have"]
+    st.write(f"**{info['name']}** · {info['category']}" + (f" · {info['area']}" if info["area"] else ""))
+    st.dataframe(details[["ingredient", "amount", "importance", "status"]], hide_index=True,
+                 column_config={"importance": st.column_config.ProgressColumn("importance", min_value=0, max_value=1)})
 
-for rel in graph.relationships:
-    rel.caption_size = 3
-    if rel.properties["type"] == "CONTAINS":
-        rel.caption = TIERS[round(importance[rel.target] * 10) // 3]
-        rel.width, rel.color = 1 + 9 * importance[rel.target], COLORS[state[rel.target]]
+    # The recipe as a graph, straight from Neo4j. The recipe is in the middle and the ingredients around it:
+    # the closer, bigger and thicker, the more important the ingredient is for this recipe.
+    COLORS = {"have": "#0ca30c", "swap": "#fab219", "missing": "#d03b3b", "optional": "#c3c2b7"}
+    TIERS = ["optional", "supporting", "important", "essential"]    # importance 0-0.2, 0.3-0.5, 0.6-0.8, 0.9-1
+
+    graph = from_neo4j(recipe_graph(driver, row["recipe_id"], pantry))
+    nodes = {node.id: node for node in graph.nodes}
+    importance = {rel.target: rel.properties["importance"] for rel in graph.relationships
+                  if rel.properties["type"] == "CONTAINS"}
+    state = {}
+    for position, node_id in enumerate(sorted(importance, key=importance.get, reverse=True)):
+        node, weight = nodes[node_id], importance[node_id]
+        name = node.properties["name"]
+        state[node_id] = ("have" if name in pantry or node.properties["is_staple"] else "swap" if name in swaps
+                          else "missing" if name in row["missing"] else "optional")
+        angle = 2 * math.pi * position / len(importance) - math.pi / 2      # most important at the top, then clockwise
+        distance = 220 + 200 * (1 - weight)
+        node.x, node.y = distance * math.cos(angle), distance * math.sin(angle)
+        node.caption, node.caption_size, node.size, node.color = name, 3, 22 + 24 * weight, COLORS[state[node_id]]
+
+    for node in graph.nodes:
+        if "Recipe" in node.properties["labels"]:
+            node.caption, node.size, node.color, node.x, node.y = node.properties["name"], 62, "#2a4d8f", 0, 0
+        elif node.id not in importance:     # a substitute that is not in the recipe, placed by the first swap below
+            node.caption, node.caption_size, node.size, node.color = node.properties["name"], 3, 26, COLORS["have"]
+
+    for rel in graph.relationships:
+        rel.caption_size = 3
+        if rel.properties["type"] == "CONTAINS":
+            rel.caption = TIERS[round(importance[rel.target] * 10) // 3]
+            rel.width, rel.color = 1 + 9 * importance[rel.target], COLORS[state[rel.target]]
+        else:
+            ingredient, substitute = nodes[rel.source], nodes[rel.target]
+            if substitute.x is None:
+                substitute.x, substitute.y = ingredient.x * 1.6, ingredient.y * 1.6
+            rel.caption, rel.width, rel.color = "swap", 2, COLORS["swap"]
+
+    graph.set_legend(nodes={"You have it": COLORS["have"], "Swap from your pantry": COLORS["swap"],
+                            "Missing": COLORS["missing"], "Optional, you can skip it": COLORS["optional"]})
+    st.caption("The closer, bigger and thicker an ingredient, the more it matters for this recipe. "
+               "Grey ingredients can be left out. Drag and zoom to explore.")
+    st.iframe(graph.render(layout="free", height="560px", show_search_button=False, show_layout_button=False).data,
+              height=580)
+
+    with st.expander("Instructions"):
+        st.write(info["instructions"])
+        if info["source_url"]:
+            st.write(f"[Original recipe]({info['source_url']})")
+
+# ---------- Next shop ----------
+def shop():
+    col1, col2 = st.columns(2)
+    col1.metric("Recipes you can cook now", cookable)
+    if steps:
+        col2.metric("After buying 3 more ingredients", steps[-1]["cookable_total"],
+                    f"+{steps[-1]['cookable_total'] - cookable}")
+
+    if best:
+        top = best[0]
+        if top["completes"] > 0:
+            st.subheader(f"Buy {top['ingredient']} and {top['completes']} new recipes open up")
+            st.caption("It is the only thing missing from each of them.")
+            for column, name in zip(st.columns(4), top["unlocked"]):
+                if photo(recipe_ids[name]):
+                    column.image(photo(recipe_ids[name]), width="stretch")
+                column.caption(name)
+        else:
+            st.subheader(f"Buy {top['ingredient']}")
+            st.caption(f"It does not complete a recipe on its own, but it leaves {top['nearly']} recipes "
+                       f"one ingredient away.")
+        st.button(f"Add {top['ingredient']} to my pantry", on_click=add_to_pantry, args=[top["ingredient"]])
+
+        st.markdown("**Other good options**")
+        st.dataframe(pd.DataFrame(best)[["ingredient", "value", "completes", "nearly"]], hide_index=True,
+                     column_config={"value": st.column_config.Column(
+                                        "value", help="What the ranking uses: the recipes it unlocks, weighted by "
+                                                      "size, how close they are to your likes and variety"),
+                                    "completes": "recipes completed",
+                                    "nearly": st.column_config.Column("recipes 1 step away",
+                                                                      help="Recipes left missing only one ingredient")})
     else:
-        ingredient, substitute = nodes[rel.source], nodes[rel.target]
-        if substitute.x is None:
-            substitute.x, substitute.y = ingredient.x * 1.6, ingredient.y * 1.6
-        rel.caption, rel.width, rel.color = "swap", 2, COLORS["swap"]
+        st.write("No ingredient brings a new recipe within reach.")
 
-graph.set_legend(nodes={"You have it": COLORS["have"], "Swap from your pantry": COLORS["swap"],
-                        "Missing": COLORS["missing"], "Optional, you can skip it": COLORS["optional"]})
-st.caption("The closer, bigger and thicker an ingredient, the more it matters for this recipe. "
-           "Grey ingredients can be left out. Drag and zoom to explore.")
-st.iframe(graph.render(layout="free", height="560px", show_search_button=False, show_layout_button=False).data,
-          height=580)
+    if steps:
+        st.markdown("**Shopping list (top 3)**")
+        st.dataframe(pd.DataFrame(steps)[["step", "ingredient", "completes", "cookable_total"]], hide_index=True,
+                     column_config={"completes": "new recipes",
+                                    "cookable_total": st.column_config.ProgressColumn(
+                                        "recipes you can cook", format="%d", min_value=0,
+                                        max_value=steps[-1]["cookable_total"])})
+        st.caption("Greedy: each step buys the best ingredient given what you already have.")
 
-with st.expander("Instructions"):
-    st.write(info["instructions"])
-    if info["source_url"]:
-        st.write(f"[Original recipe]({info['source_url']})")
+# ---------- This week ----------
+def week():
+    if plan:
+        to_buy = sorted({ingredient for day in plan for ingredient in day["missing"]})
+        st.subheader(f"{len(plan)} dinners from your pantry, {len(to_buy)} things to buy")
+        for column, day in zip(st.columns(len(plan)), plan):
+            with column:
+                card(day, label=f"Day {day['day']}")
+        st.write(f"**Shopping for the week:** {', '.join(to_buy) or 'nothing'}")
+        st.caption("Main dishes only. Each day takes the best match that is not too similar to the days before. "
+                   "What you buy for one day counts as available for the next ones.")
+    else:
+        st.write("No main dishes match. Try adding ingredients or showing recipes that miss more.")
+
+# ---------- My kitchen ----------
+def kitchen():
+    # Cuisine profile: every recipe within reach adds its match to its area
+    areas = Counter()
+    for row in ranked:
+        if row["area"]:
+            areas[row["area"]] += row["match"]
+    if areas:
+        st.subheader(f"Your kitchen leans {areas.most_common(1)[0][0]}")
+        st.bar_chart(pd.DataFrame(areas.most_common(6), columns=["cuisine", "score"]), x="cuisine", y="score",
+                     horizontal=True, sort=False)
+        st.caption("Score = sum of the match of the recipes within reach, by cuisine.")
+
+    st.subheader("Why the weights matter")
+    st.dataframe(table[["recipe", "plain_match", "match", "moved"]].head(10), hide_index=True,
+                 column_config={"plain_match": st.column_config.ProgressColumn("counting", min_value=0, max_value=1),
+                                "match": st.column_config.ProgressColumn("weighted", min_value=0, max_value=1),
+                                "moved": st.column_config.NumberColumn("positions moved", format="%+d")})
+    st.caption("Counting treats every ingredient the same, which is what pantry apps do. "
+               "Weighted uses the importance of each ingredient in the recipe.")
+
+
+# ---------- The four pages go in the header ----------
+st.navigation([st.Page(tonight, title="Tonight", default=True), st.Page(shop, title="Next shop"),
+               st.Page(week, title="This week"), st.Page(kitchen, title="My kitchen")], position="top").run()

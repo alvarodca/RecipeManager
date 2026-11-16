@@ -8,7 +8,7 @@ tags: []
 
 Pick your ingredients and get the recipes you can cook, the best ingredient to buy next, a 3-item shopping list and a 5-day meal plan.
 
-- `app2.py`: Streamlit dashboard
+- `app2.py`: Streamlit dashboard with four pages in the top bar: Tonight (recipe cards and one recipe in detail), Next shop (what to buy), This week (meal plan) and My kitchen (cuisine profile and the effect of the weights). Recipe pictures come from TheMealDB
 - `database/recommend.py`: the logic
 - `database/check_recommend.py`: checks the results are exact
 
@@ -79,6 +79,9 @@ Your pantry always includes the staples, so oil can stand in for butter.
 | **moved** (recipes table) | Positions gained or lost compared with the ranking where every ingredient counts the same. It shows the effect of the weights |
 | **taste** (recipes table) | Only shown when you picked recipes you like |
 | **Recipes table** | Recipes where you have or can swap at least one ingredient and miss at most `max_missing`. Sorted by fewest missing, then highest match × (1 + 2 × taste), then name |
+| **Recipe cards** | Picture, weighted match and one line: what to buy, what to swap and how many optional ingredients you can skip |
+| **Your kitchen leans ...** | For every recipe within reach, its match is added to its cuisine (area). The highest total names the kitchen |
+| **Why the weights matter** | The top recipes with their match by plain counting next to the weighted match |
 | **5-day meal plan** | See below |
 | **Recipe graph** | The selected recipe queried from Neo4j (`recipe_graph`) and drawn with `neo4j-viz`. The recipe is in the middle; the closer, bigger and thicker an ingredient, the higher its importance. Colour = have / swap / missing / optional, and a "swap" line links an ingredient to its substitute in your pantry |
 | **Recipe details** | Every ingredient of the recipe, staples included, with amount and importance (as a bar). Status: ✅ have, 🔁 use a substitute, ❌ missing, staple, or optional (not required and not in your pantry) |
