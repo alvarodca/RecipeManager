@@ -7,9 +7,12 @@
 
 Rules:
   - Staples (salt, black pepper, oil, water, ice) are always assumed to be in the pantry.
-  - An ingredient only counts if its importance is >= min_importance (see STRICTNESS).
+  - An ingredient is required if its importance is >= min_importance (see STRICTNESS).
+    A recipe is cookable when no required ingredient is missing.
   - With substitutes on, a missing ingredient is covered if the pantry has a substitute
     with score >= MIN_SUB_SCORE ("lard instead of butter").
+  - The match of a recipe is weighted by importance: missing the chicken costs more than missing the garnish.
+  - An ingredient to buy is ranked by the value of the recipes it unlocks, not by how many (see recipe_value).
 
 Usage: python database/recommend.py egg flour milk
 """
@@ -17,6 +20,7 @@ import os
 import sys
 from collections import Counter, defaultdict
 
+import networkx as nx
 from dotenv import load_dotenv
 from neo4j import GraphDatabase
 
@@ -28,6 +32,9 @@ STRICTNESS = {
 }
 DEFAULT_IMPORTANCE = 0.4
 MIN_SUB_SCORE = 0.7
+FULL_RECIPE_SIZE = 5    # recipes with fewer ingredients than this are worth less when unlocked
+TASTE_WEIGHT = 2        # a recipe very close to the ones you like is worth up to 1 + TASTE_WEIGHT times more
+NEARLY_CREDIT = 0.1     # share of a recipe's value for taking it from 2 missing ingredients to 1
 STAPLES = {'salt', 'black pepper', 'oil', 'water', 'ice'}
 
 
@@ -51,19 +58,33 @@ def list_ingredients(driver):
 
 
 def load_recipes(driver, min_importance=DEFAULT_IMPORTANCE):
-    """Every recipe with its counted ingredients. Each ingredient has its substitutes, best first."""
-    return run(driver, '''
+    """Every recipe with all its non-staple ingredients. Each ingredient has its importance, whether it is
+    required (importance >= min_importance) and its substitutes, best first.
+    Recipes without any required ingredient are dropped."""
+    recipes = run(driver, '''
         MATCH (r:Recipe)-[c:CONTAINS]->(i:Ingredient {is_staple: false})
-        WHERE c.importance >= $min_importance
         OPTIONAL MATCH (i)-[s:CAN_SUBSTITUTE]->(sub:Ingredient)
         WHERE s.score >= $min_score
-        WITH r, i, sub, s ORDER BY s.score DESC
-        WITH r, i, collect(sub.name) AS subs
-        OPTIONAL MATCH (r)-[:IN_CATEGORY]->(:Category)-[:PART_OF]->(m:MacroCategory)
-        RETURN r.recipe_id AS recipe_id, r.name AS recipe, m.name AS macro_category,
-               collect({name: i.name, subs: subs}) AS ingredients
+        WITH r, i, c, sub, s ORDER BY s.score DESC
+        WITH r, i, c,
+             [x IN collect(CASE WHEN sub IS NULL THEN NULL
+                                ELSE {name: sub.name, score: s.score} END)
+              WHERE x IS NOT NULL] AS subs
+        OPTIONAL MATCH (r)-[:IN_CATEGORY]->(cat:Category)
+        OPTIONAL MATCH (cat)-[:PART_OF]->(m:MacroCategory)
+        OPTIONAL MATCH (r)-[:FROM_AREA]->(area:Area)
+        RETURN r.recipe_id AS recipe_id,
+               r.name AS recipe,
+               cat.name AS category,
+               m.name AS macro_category,
+               area.name AS area,
+               collect({name: i.name, importance: c.importance, subs: subs}) AS ingredients
         ORDER BY recipe
-    ''', min_importance=min_importance, min_score=MIN_SUB_SCORE)
+    ''', min_score=MIN_SUB_SCORE)
+    for recipe in recipes:
+        for ingredient in recipe['ingredients']:
+            ingredient['required'] = ingredient['importance'] >= min_importance
+    return [recipe for recipe in recipes if any(i['required'] for i in recipe['ingredients'])]
 
 
 def recipe_details(driver, recipe_id):
@@ -83,6 +104,157 @@ def recipe_details(driver, recipe_id):
     ''', recipe_id=recipe_id)[0]
     return info, ingredients
 
+# Building NetworkX Graph Layer, Neo4J does not incorporate methods such as Louvain or PageRank
+def build_graph_context(recipes, seed=42):
+    """
+    Builds a NetworkX graph of Recipes, Ingredients, Categories and Areas.
+    Uses Louvain community detection for an initial partitition into culinary clusters.
+    """
+    G = nx.Graph()
+
+    # Storing the recipes
+    for r in recipes:
+        r_node = ("R", r["recipe_id"])
+        G.add_node(r_node, kind="recipe", name=r["recipe"])
+
+        # Category
+        if r.get("category"):
+            c_node = ("C", r["category"])
+            G.add_node(c_node, kind="category")
+            G.add_edge(r_node, c_node, weight=0.7)
+
+        # Area, no unknown values are stored
+        if r.get("area"):
+            a_node = ("A", r["area"])
+            G.add_node(a_node, kind="area")
+            G.add_edge(r_node, a_node, weight = 0.8)
+
+        for ing in r["ingredients"]:
+            i_node = ("I", ing["name"])
+            G.add_node(i_node, kind="ingredient")
+            G.add_edge(r_node, i_node, weight=float(ing.get("importance", DEFAULT_IMPORTANCE)))
+
+    # Louvain communities, no predefined k
+    node_to_comm = {}
+    communities = []
+    if G.number_of_nodes() > 0:
+        communities = nx.community.louvain_communities(
+            G, weight ="weight", resolution =1.1, seed=seed # resolution higher than 1 favors smaller clusters
+        )
+        # Assigining each of the nodes to a specific community
+        for comm_id, members in enumerate(communities):
+            for node in members:
+                node_to_comm[node] = comm_id
+
+    return {
+        "graph": G,
+        "node_to_comm":node_to_comm,
+        "communities": communities,
+        "ppr": {}
+    }
+
+# Following code computes Personalized Page Rank at a specific recipe node
+def recipe_ppr(context, recipe_id, alpha = 0.85):
+    """
+    Computes personalized page rank, additionally, if it is already computed it caches it
+    The main difference between personalized page rank and page rank is that page rank is node independent,
+    however, here we personalize it by setting preference nodes which work as our initial nodes, which allows
+    for obtaining their page rank values. Additionally, it always resets to the initial recipe,
+    therefore the main ingredients of that recipe obtain an elevated probability mass.
+    """
+    cache = context["ppr"]
+    if recipe_id in cache:
+        return cache[recipe_id]
+
+    # Initializing the graph to compute personalized page rank
+    G = context["graph"]
+    r_node = ("R", recipe_id)
+    if r_node not in G:
+        cache[recipe_id] = {}
+        return cache[recipe_id]
+
+    scores = nx.pagerank(G, alpha=alpha, personalization={r_node: 1.0}, weight="weight")
+    cache[recipe_id] = scores
+    return scores 
+
+def rank_substitutes(context, recipe_id, candidate_subs):
+    """
+    Provides a composite rank for each of the substitutes.
+    This combines the provided score by the Gemini API with the additional scores provided by
+    both PageRank and Louvain which provide context into our actual app. (Context - aware)
+    """
+
+    # If no possible substitutes are passed, returns an empty list
+    if not candidate_subs:
+        return []
+
+    # Obtaining personalized page rank
+    ppr = recipe_ppr(context, recipe_id)
+
+    # Obtains the page rank per substitute ingredient
+    raw_ppr = [ppr.get(('I', s['name']), 0.0) for s in candidate_subs]
+
+    # Computes max value for normalization
+    max_ppr = max(raw_ppr) if raw_ppr else 0.0
+
+    # Extracts the community obtained by Louvain
+    node_to_comm = context["node_to_comm"]
+    r_comm = node_to_comm.get(("R", recipe_id))
+    
+
+    # Assigining the score
+    scored = []
+
+    # Iterating through the ingredient substitutes as well as the page rank method
+    for sub, ppr_val in zip(candidate_subs, raw_ppr):
+        # Staples are not provided, default value
+        if ('I', sub['name']) not in context['graph']:
+            context_fit = 0.5
+            same_cluster = False
+        else:
+            # Normalizes page rank. Closest candidate get a value of 1, just in case, if all values are 0, defaults to 0.5
+            ppr_fit = (ppr_val / max_ppr) if max_ppr > 0 else 0.5
+
+            # Checks if the louvain community is in the same culinary cluster as the recipe
+            s_comm = node_to_comm.get(('I', sub['name']))
+            same_cluster = (r_comm is not None and r_comm == s_comm)
+
+            # Context Score (0.65 for PR and 0.35 for Louvain communities)
+            context_fit = 0.65 * ppr_fit + 0.35 * (1.0 if same_cluster else 0.0)
+
+        # Final score will have 80 from LLM and 20 from context
+        final_score = round(sub['score'] * (0.80 + 0.20 * context_fit), 3)
+
+        scored.append({
+            'name': sub['name'],
+            'base_score': sub['score'],
+            'final_score': final_score,
+            'same_cluster': same_cluster,
+        })
+
+    return sorted(scored, key=lambda x: (-x['final_score'], -x['base_score'], x['name']))
+
+
+def taste_scores(context, liked_ids):
+    """How close every recipe is to the recipes you like, from 0 to 1.
+    Personalized PageRank that restarts at the liked recipes: the walk reaches other recipes through shared
+    ingredients (weighted by importance), category and area. Recipes are then scored by their position in
+    that ranking (best = 1), because the raw PageRank values are too skewed to use directly."""
+    graph = context['graph']
+    seeds = {('R', recipe_id): 1.0 for recipe_id in liked_ids if ('R', recipe_id) in graph}
+    if not seeds:
+        return {}
+    ppr = nx.pagerank(graph, personalization=seeds, weight='weight')
+    others = sorted((node for node in graph if node[0] == 'R' and node not in seeds), key=ppr.get)
+    scores = {node[1]: position / len(others) for position, node in enumerate(others, start=1)}
+    return scores | {node[1]: 1.0 for node in seeds}
+
+
+def recipe_value(recipe, taste=None):
+    """What a recipe is worth when it gets unlocked. 1 for a normal recipe,
+    less for very small ones (a 2-ingredient side), more for recipes close to the ones you like."""
+    size = min(1, len(recipe['ingredients']) / FULL_RECIPE_SIZE)
+    return size * (1 + TASTE_WEIGHT * (taste or {}).get(recipe['recipe_id'], 0))
 
 
 def with_staples(pantry):
@@ -90,19 +262,33 @@ def with_staples(pantry):
     return set(pantry) | STAPLES
 
 
-def check_recipe(recipe, pantry, use_subs=True):
-    """Splits the recipe's ingredients into have / swaps (covered by a substitute) / missing"""
+def check_recipe(recipe, pantry, use_subs=True, sub_context=None):
+    """Splits the recipe's ingredients into have / swaps (covered by a substitute) / missing, and scores the match.
+
+    match = sum(importance x cover) / sum(importance), with cover = 1 if you have the ingredient,
+    the substitute's score if you swap it, 0 otherwise. Only required ingredients go into missing.
+    sub_context adds the PageRank and Louvain scores (context aware) to choose between substitutes."""
     have, swaps, missing = [], [], []
+    covered = total = 0
     for ingredient in recipe['ingredients']:
-        name = ingredient['name']
-        sub = next((s for s in ingredient['subs'] if s in pantry), None) if use_subs else None
+        name, importance = ingredient['name'], ingredient['importance']
+        total += importance
+
+        subs = [s for s in ingredient['subs'] if s['name'] in pantry] if use_subs else []
+        if subs and sub_context and name not in pantry:
+            # ranked over all the substitutes of the ingredient, so the scores do not depend on the pantry
+            ranked = rank_substitutes(sub_context, recipe['recipe_id'], ingredient['subs'])
+            subs = [{'name': s['name'], 'score': s['final_score']} for s in ranked if s['name'] in pantry]
+
         if name in pantry:
             have.append(name)
-        elif sub:
-            swaps.append(f"{sub} instead of {name}")
-        else:
+            covered += importance
+        elif subs:
+            swaps.append(f"{subs[0]['name']} instead of {name} ({subs[0]['score']:.2f})")
+            covered += importance * subs[0]['score']
+        elif ingredient['required']:
             missing.append(name)
-    return have, swaps, missing
+    return have, swaps, missing, covered / total
 
 
 def count_cookable(recipes, pantry, use_subs=True):
@@ -110,60 +296,80 @@ def count_cookable(recipes, pantry, use_subs=True):
     return sum(1 for recipe in recipes if not check_recipe(recipe, pantry, use_subs)[2])
 
 
-def rank_recipes(recipes, pantry, use_subs=True, max_missing=2):
-    """Recipes where you have something and miss at most max_missing, fewest missing first"""
+def rank_recipes(recipes, pantry, use_subs=True, max_missing=2, sub_context=None, taste=None):
+    """Recipes where you have something and miss at most max_missing.
+    Fewest missing first, then the weighted match (raised for recipes close to the ones you like)."""
     pantry = with_staples(pantry)
+    taste = taste or {}
     rows = []
     for recipe in recipes:
-        have, swaps, missing = check_recipe(recipe, pantry, use_subs)
+        have, swaps, missing, match = check_recipe(recipe, pantry, use_subs, sub_context)
         if (have or swaps) and len(missing) <= max_missing:
             rows.append({
                 'recipe_id': recipe['recipe_id'],
                 'recipe': recipe['recipe'],
                 'type': recipe['macro_category'],
-                'match': (len(have) + len(swaps)) / len(recipe['ingredients']),
+                'match': match,
+                'taste': taste.get(recipe['recipe_id'], 0),
                 'have': have,
                 'swaps': swaps,
                 'missing': missing,
             })
-    return sorted(rows, key=lambda row: (len(row['missing']), -row['match'], row['recipe']))
+    return sorted(rows, key=lambda row: (len(row['missing']),
+                                         -row['match'] * (1 + TASTE_WEIGHT * row['taste']),
+                                         row['recipe']))
 
 
-def best_next_ingredients(recipes, pantry, use_subs=True, top_n=5):
-    """For every ingredient you could buy, counts the recipes it would complete (exact).
-    An ingredient completes a recipe if it covers all its missing ingredients, directly or as a substitute.
-    Ties are broken by 'nearly': recipes left with only 1 missing ingredient after buying it."""
+def best_next_ingredients(recipes, pantry, use_subs=True, top_n=5, taste=None):
+    """Ranks every ingredient you could buy by the value of the recipes it unlocks.
+
+    An ingredient completes a recipe if it covers all its missing ingredients, directly or as a substitute
+    ('completes' is the exact count). Its value adds up, over those recipes:
+      - recipe_value: small recipes count less, recipes close to your likes count more
+      - x the substitute's score when it completes the recipe as a substitute (sugar beats honey-for-sugar)
+      - / k for the k-th recipe of the same category (the 4th dessert adds less than the 1st)
+    plus NEARLY_CREDIT of the value of every recipe it takes from 2 missing ingredients to 1 ('nearly')."""
     pantry = with_staples(pantry)
-    completes, nearly = Counter(), Counter()
-    unlocked = defaultdict(list)
+    completes, nearly, partial = Counter(), Counter(), Counter()
+    unlocked = defaultdict(list)    # ingredient -> [(value, category, recipe)]
 
     for recipe in recipes:
         missing = check_recipe(recipe, pantry, use_subs)[2]
         if not missing or len(missing) > 2:
             continue
+        value = recipe_value(recipe, taste)
         subs = {i['name']: i['subs'] for i in recipe['ingredients']}
-        # what you could buy to cover each missing ingredient: itself or one of its substitutes
-        options = [{m} | set(subs[m]) if use_subs else {m} for m in missing]
+        # what you could buy to cover each missing ingredient: itself (1) or one of its substitutes (its score)
+        options = [{m: 1.0} | ({s['name']: s['score'] for s in subs[m]} if use_subs else {}) for m in missing]
+        buy_all = set.intersection(*map(set, options))
 
-        for x in set.intersection(*options) - pantry:
+        for x in buy_all - pantry:
             completes[x] += 1
-            unlocked[x].append(recipe['recipe'])
+            unlocked[x].append((value * min(option[x] for option in options), recipe['category'], recipe['recipe']))
         if len(missing) == 2:
-            for x in set.union(*options) - set.intersection(*options) - pantry:
+            for x in set.union(*map(set, options)) - buy_all - pantry:
                 nearly[x] += 1
+                partial[x] += NEARLY_CREDIT * value
 
-    candidates = set(completes) | set(nearly)
-    ranked = sorted(candidates, key=lambda x: (-completes[x], -nearly[x], x))
-    return [{'ingredient': x, 'completes': completes[x], 'nearly': nearly[x], 'unlocked': unlocked[x]}
-            for x in ranked[:top_n]]
+    rows = []
+    for x in set(completes) | set(nearly):
+        best_first = sorted(unlocked[x], key=lambda u: -u[0])
+        value, seen = partial[x], Counter()
+        for unlocked_value, category, _ in best_first:
+            seen[category] += 1
+            value += unlocked_value / seen[category]
+        rows.append({'ingredient': x, 'value': round(value, 2), 'completes': completes[x], 'nearly': nearly[x],
+                     'unlocked': [recipe for _, _, recipe in best_first]})
+    rows.sort(key=lambda row: (-row['value'], -row['completes'], row['ingredient']))
+    return rows[:top_n]
 
 
-def shopping_list(recipes, pantry, use_subs=True, k=3):
-    """Greedy: buy the best ingredient, add it to the pantry, repeat k times"""
+def shopping_list(recipes, pantry, use_subs=True, k=3, taste=None):
+    """Greedy: buy the most valuable ingredient, add it to the pantry, repeat k times"""
     pantry = set(pantry)
     steps = []
     for step in range(1, k + 1):
-        best = best_next_ingredients(recipes, pantry, use_subs, top_n=1)
+        best = best_next_ingredients(recipes, pantry, use_subs, top_n=1, taste=taste)
         if not best:
             break
         best = best[0]
@@ -179,18 +385,20 @@ if __name__ == '__main__':
     driver = get_driver()
     recipes = load_recipes(driver)
     driver.close()
+    sub_context = build_graph_context(recipes)
 
     print(f"Pantry: {', '.join(pantry)} (+ staples), importance >= {DEFAULT_IMPORTANCE}, substitutes on")
     print(f"Can cook now: {count_cookable(recipes, pantry)} recipes\n")
 
     print("Recipes you can cook or almost cook:")
-    for row in rank_recipes(recipes, pantry)[:15]:
+    for row in rank_recipes(recipes, pantry, sub_context=sub_context)[:15]:
         extra = f"  swaps: {', '.join(row['swaps'])}" if row['swaps'] else ""
-        print(f"  {row['recipe']:<40} missing: {', '.join(row['missing']) or '-'}{extra}")
+        print(f"  {row['recipe']:<40} {row['match']:.0%}  missing: {', '.join(row['missing']) or '-'}{extra}")
 
     print("\nBest next ingredients:")
     for row in best_next_ingredients(recipes, pantry):
-        print(f"  {row['ingredient']:<20} completes {row['completes']}, nearly {row['nearly']}  {row['unlocked'][:4]}")
+        print(f"  {row['ingredient']:<20} value {row['value']:<5} completes {row['completes']}, "
+              f"nearly {row['nearly']}  {row['unlocked'][:4]}")
 
     print("\nShopping list:")
     for row in shopping_list(recipes, pantry):

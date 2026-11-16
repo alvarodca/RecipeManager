@@ -20,7 +20,7 @@ Pick your ingredients and get the recipes you can cook, the best ingredient to b
    NEO4J_USERNAME=neo4j
    NEO4J_PASSWORD=...
    ```
-2. `pip install neo4j pandas pyarrow streamlit python-dotenv`
+2. `pip install neo4j pandas pyarrow streamlit python-dotenv networkx scipy`
 3. Load the graph once: `python database/load_neo4j.py --reset`
 
 ## Run
@@ -33,28 +33,36 @@ python database/recommend.py egg flour milk
 ## Rules
 
 - Salt, black pepper, oil, water and ice are always assumed to be in your pantry.
-- Only ingredients with importance ≥ 0.4 count by default. You can change this in the sidebar.
+- An ingredient is required if its importance is ≥ 0.4 by default. You can change this in the sidebar. A recipe is cookable when no required ingredient is missing.
 - A substitute in your pantry can cover a missing ingredient, for example lard instead of butter.
-- The best ingredient is exact. The 3-item shopping list is greedy.
+- The match of a recipe is weighted by importance, and a swap counts for its substitute score.
+- The best ingredient is ranked by the value of the recipes it unlocks, not by how many. The "recipes completed" count next to it is exact. The 3-item shopping list is greedy.
 
 ## How it's calculated
 
-**Loading the data.** One Cypher query (`load_recipes`) gets every recipe with its non-staple ingredients that have importance ≥ the setting, each ingredient's substitutes with score ≥ 0.7 (best first), and the recipe type. Everything else is plain Python over that list.
+**Loading the data.** One Cypher query (`load_recipes`) gets every recipe with all its non-staple ingredients and their importance, each ingredient's substitutes with score ≥ 0.7 (best first), and the recipe's category, type and area. Ingredients with importance ≥ the setting are marked as required. Everything else is plain Python over that list.
 
-**Checking a recipe** (`check_recipe`). Each counted ingredient goes into one of three lists:
+**Checking a recipe** (`check_recipe`). Each ingredient goes into one of three lists:
 - **have**: it's in your pantry
 - **swap**: it isn't in your pantry, but one of its substitutes is (the best one is used)
-- **missing**: neither
+- **missing**: neither, and the ingredient is required
+
+It also returns the **match**: `sum(importance × cover) / sum(importance)`, where cover is 1 for have, the substitute's score for a swap and 0 otherwise. Missing the chicken costs more than missing the garnish.
+
+**Taste** (`taste_scores`). If you pick recipes you like, a personalized PageRank restarts at those recipes and walks the recipe–ingredient–category–area graph. Every recipe gets a taste from 0 to 1 by its position in that ranking.
+
+**Value of a recipe** (`recipe_value`). `min(1, ingredients / 5) × (1 + 2 × taste)`: 1 for a normal recipe, less for very small ones, up to 3 for recipes close to your likes.
 
 Your pantry always includes the staples, so oil can stand in for butter.
 
 ### Sidebar settings
 | Setting | What it does |
 |---|---|
-| Which ingredients must you have? | Sets the minimum importance: every ingredient = 0, skip optional extras = 0.4, main ingredients only = 0.6. The recipes are reloaded with that cut-off |
+| Which ingredients must you have? | Sets the minimum importance for an ingredient to be required: every ingredient = 0, skip optional extras = 0.4, main ingredients only = 0.6 |
 | Allow substitutes | When off, nothing goes into swap. Every ingredient you don't have counts as missing |
 | Show recipes missing up to | `max_missing` for the recipes table (0 to 3) |
 | Recipe types | Keeps only recipes whose MacroCategory is selected (Meat, Dessert, ...). This filters every result on the page |
+| Recipes you like | Optional. Gives every recipe a taste score, used to rank recipes and to value what an ingredient unlocks |
 
 ### Results
 | What you see | How it's calculated |
@@ -62,21 +70,28 @@ Your pantry always includes the staples, so oil can stand in for butter.
 | **Recipes you can cook now** | Number of recipes with nothing missing |
 | **After buying 3 more ingredients** | The cookable total after the last shopping list step. The `+N` is that total minus the current one |
 | **Best ingredient to buy** | See below |
+| **value** | What the ingredients to buy are ranked by, see below |
 | **recipes completed** | How many recipes become cookable if you buy that ingredient |
-| **recipes 1 step away** | Recipes missing 2 ingredients where that ingredient covers one of them, so they'd be missing only 1. Used to break ties |
+| **recipes 1 step away** | Recipes missing 2 ingredients where that ingredient covers one of them, so they'd be missing only 1 |
 | **Shopping list** | Greedy: take the best ingredient, add it to the pantry and repeat 3 times. "new recipes" = recipes completed at that step, "recipes you can cook" = running total |
 | **Add to my pantry** | Adds the best ingredient to your pantry, and everything recalculates |
-| **match** (recipes table) | (have + swaps) ÷ counted ingredients in the recipe |
-| **Recipes table** | Recipes where you have or can swap at least one ingredient and miss at most `max_missing`. Sorted by fewest missing, then highest match, then name |
-| **Recipe details** | Every ingredient of the recipe, staples included, with amount and importance. Status: ✅ have, 🔁 use a substitute, ❌ missing, staple, or optional (below the cut-off) |
+| **match** (recipes table) | Importance-weighted share of the recipe you have, see `check_recipe` above |
+| **taste** (recipes table) | Only shown when you picked recipes you like |
+| **Recipes table** | Recipes where you have or can swap at least one ingredient and miss at most `max_missing`. Sorted by fewest missing, then highest match × (1 + 2 × taste), then name |
+| **Recipe details** | Every ingredient of the recipe, staples included, with amount and importance. Status: ✅ have, 🔁 use a substitute, ❌ missing, staple, or optional (not required and not in your pantry) |
 
 ### Best ingredient to buy (`best_next_ingredients`)
 1. Skip recipes that are already cookable or miss more than 2 ingredients.
 2. For each missing ingredient, list what you could buy to cover it: the ingredient itself, or one of its substitutes when substitutes are on.
 3. An ingredient **completes** the recipe if it appears in all of those lists, so it covers every missing ingredient at once.
-4. Add +1 for each recipe it completes, and rank by completes, then by "1 step away", then alphabetically.
+4. Each completed recipe adds its value instead of +1:
+   - the recipe's value (size and taste, see above)
+   - × the substitute's score when the ingredient completes it as a substitute, so sugar beats honey-for-sugar
+   - ÷ k for the k-th recipe of the same category, so the 4th dessert adds less than the 1st
+5. Each recipe it takes from 2 missing to 1 adds 0.1 of its value. This lets the shopping list buy towards recipes that need two ingredients.
+6. Rank by value, then by completes, then alphabetically.
 
-This is exact. `check_recommend.py` tries buying every ingredient with pandas, straight from the parquet files, and gets the same counts.
+The "recipes completed" count is exact. `check_recommend.py` tries buying every ingredient with pandas, straight from the parquet files, and gets the same counts.
 
 ## Looking at the data in Neo4j
 
