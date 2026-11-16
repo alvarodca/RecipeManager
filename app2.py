@@ -67,8 +67,8 @@ if not pantry:
     st.stop()
 
 # ---------- What to buy ----------
-best = best_next_ingredients(recipes, pantry, use_subs, top_n=5, taste=taste)
-steps = shopping_list(recipes, pantry, use_subs, k=3, taste=taste)
+best = best_next_ingredients(recipes, pantry, use_subs, top_n=5, taste=taste, sub_context=sub_context)
+steps = shopping_list(recipes, pantry, use_subs, k=3, taste=taste, sub_context=sub_context)
 
 col1, col2 = st.columns(2)
 col1.metric("Recipes you can cook now", count_cookable(recipes, pantry, use_subs))

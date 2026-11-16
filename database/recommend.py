@@ -320,7 +320,7 @@ def rank_recipes(recipes, pantry, use_subs=True, max_missing=2, sub_context=None
                                          row['recipe']))
 
 
-def best_next_ingredients(recipes, pantry, use_subs=True, top_n=5, taste=None):
+def best_next_ingredients(recipes, pantry, use_subs=True, top_n=5, taste=None, sub_context=None):
     """Ranks every ingredient you could buy by the value of the recipes it unlocks.
 
     An ingredient completes a recipe if it covers all its missing ingredients, directly or as a substitute
@@ -340,7 +340,14 @@ def best_next_ingredients(recipes, pantry, use_subs=True, top_n=5, taste=None):
         value = recipe_value(recipe, taste)
         subs = {i['name']: i['subs'] for i in recipe['ingredients']}
         # what you could buy to cover each missing ingredient: itself (1) or one of its substitutes (its score)
-        options = [{m: 1.0} | ({s['name']: s['score'] for s in subs[m]} if use_subs else {}) for m in missing]
+        # with sub_context the substitutes use their context aware score
+        options = []
+        for m in missing:
+            option = {m: 1.0}
+            if use_subs and subs[m]:
+                ranked = rank_substitutes(sub_context, recipe['recipe_id'], subs[m]) if sub_context else subs[m]
+                option |= {s['name']: s['final_score'] if 'final_score' in s else s['score'] for s in ranked}
+            options.append(option)
         buy_all = set.intersection(*map(set, options))
 
         for x in buy_all - pantry:
@@ -364,12 +371,12 @@ def best_next_ingredients(recipes, pantry, use_subs=True, top_n=5, taste=None):
     return rows[:top_n]
 
 
-def shopping_list(recipes, pantry, use_subs=True, k=3, taste=None):
+def shopping_list(recipes, pantry, use_subs=True, k=3, taste=None, sub_context=None):
     """Greedy: buy the most valuable ingredient, add it to the pantry, repeat k times"""
     pantry = set(pantry)
     steps = []
     for step in range(1, k + 1):
-        best = best_next_ingredients(recipes, pantry, use_subs, top_n=1, taste=taste)
+        best = best_next_ingredients(recipes, pantry, use_subs, top_n=1, taste=taste, sub_context=sub_context)
         if not best:
             break
         best = best[0]
@@ -396,10 +403,10 @@ if __name__ == '__main__':
         print(f"  {row['recipe']:<40} {row['match']:.0%}  missing: {', '.join(row['missing']) or '-'}{extra}")
 
     print("\nBest next ingredients:")
-    for row in best_next_ingredients(recipes, pantry):
+    for row in best_next_ingredients(recipes, pantry, sub_context=sub_context):
         print(f"  {row['ingredient']:<20} value {row['value']:<5} completes {row['completes']}, "
               f"nearly {row['nearly']}  {row['unlocked'][:4]}")
 
     print("\nShopping list:")
-    for row in shopping_list(recipes, pantry):
+    for row in shopping_list(recipes, pantry, sub_context=sub_context):
         print(f"  {row['step']}. {row['ingredient']:<20} +{row['completes']} recipes, {row['cookable_total']} cookable in total")
