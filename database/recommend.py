@@ -4,6 +4,7 @@
 2. rank_recipes          -> recipes you can cook or almost cook with your pantry
 3. best_next_ingredients -> the ingredients that complete the most recipes if you buy them
 4. shopping_list         -> greedy: buy the best one, add it to the pantry, repeat
+5. meal_plan             -> 5 different main dishes for the week, starting from what you have
 
 Rules:
   - Staples (salt, black pepper, oil, water, ice) are always assumed to be in the pantry.
@@ -34,6 +35,8 @@ DEFAULT_IMPORTANCE = 0.4
 MIN_SUB_SCORE = 0.7
 FULL_RECIPE_SIZE = 5    # recipes with fewer ingredients than this are worth less when unlocked
 TASTE_WEIGHT = 2        # a recipe very close to the ones you like is worth up to 1 + TASTE_WEIGHT times more
+MAIN_TYPES = {'Meat', 'Seafood', 'Plant-Based', 'Mains / Starches'}    # macro categories used by the meal plan
+VARIETY_PENALTY = 0.5   # how much the meal plan avoids a dish similar to one already planned
 NEARLY_CREDIT = 0.1     # share of a recipe's value for taking it from 2 missing ingredients to 1
 STAPLES = {'salt', 'black pepper', 'oil', 'water', 'ice'}
 
@@ -103,6 +106,17 @@ def recipe_details(driver, recipe_id):
                c.name AS category, a.name AS area
     ''', recipe_id=recipe_id)[0]
     return info, ingredients
+
+def recipe_graph(driver, recipe_id, pantry):
+    """One recipe as a graph, for the visual: the recipe, its ingredients (CONTAINS, with importance)
+    and, for the ingredients you do not have, the substitutes in your pantry (CAN_SUBSTITUTE, with score)"""
+    return driver.execute_query('''
+        MATCH (r:Recipe {recipe_id: $recipe_id})-[c:CONTAINS]->(i:Ingredient)
+        OPTIONAL MATCH (i)-[s:CAN_SUBSTITUTE]->(sub:Ingredient)
+        WHERE NOT i.name IN $pantry AND sub.name IN $pantry AND s.score >= $min_score
+        RETURN r, c, i, s, sub
+    ''', recipe_id=recipe_id, pantry=list(with_staples(pantry)), min_score=MIN_SUB_SCORE)
+
 
 # Building NetworkX Graph Layer, Neo4J does not incorporate methods such as Louvain or PageRank
 def build_graph_context(recipes, seed=42):
@@ -310,6 +324,7 @@ def rank_recipes(recipes, pantry, use_subs=True, max_missing=2, sub_context=None
                 'recipe': recipe['recipe'],
                 'type': recipe['macro_category'],
                 'match': match,
+                'plain_match': (len(have) + len(swaps)) / len(recipe['ingredients']),   # every ingredient counts 1
                 'taste': taste.get(recipe['recipe_id'], 0),
                 'have': have,
                 'swaps': swaps,
@@ -387,6 +402,35 @@ def shopping_list(recipes, pantry, use_subs=True, k=3, taste=None, sub_context=N
     return steps
 
 
+def similarity(a, b):
+    """How alike two recipes are, from 0 to 1: half shared ingredients (Jaccard), half same category"""
+    a_names, b_names = ({i['name'] for i in recipe['ingredients']} for recipe in (a, b))
+    return 0.5 * len(a_names & b_names) / len(a_names | b_names) + 0.5 * (a['category'] == b['category'])
+
+
+def meal_plan(recipes, pantry, use_subs=True, max_missing=2, sub_context=None, taste=None, days=5):
+    """One main dish per day. Greedy with variety (maximal marginal relevance): each day takes the dish with the best
+
+        score = match x (1 + TASTE_WEIGHT x taste) - VARIETY_PENALTY x similarity to the closest dish already planned
+
+    What you buy for one day stays in the pantry, so later days prefer dishes that reuse the same shopping."""
+    mains = {r['recipe_id']: r for r in recipes if r['macro_category'] in MAIN_TYPES}
+    pantry, planned, plan = set(pantry), [], []
+    for day in range(1, days + 1):
+        rows = rank_recipes(mains.values(), pantry, use_subs, max_missing, sub_context, taste)
+        if not rows:
+            break
+        for row in rows:
+            closest = max((similarity(mains[row['recipe_id']], other) for other in planned), default=0)
+            row['score'] = row['match'] * (1 + TASTE_WEIGHT * row['taste']) - VARIETY_PENALTY * closest
+        best = max(rows, key=lambda row: row['score'])
+        best['day'] = day
+        plan.append(best)
+        planned.append(mains.pop(best['recipe_id']))
+        pantry |= set(best['missing'])
+    return plan
+
+
 if __name__ == '__main__':
     pantry = sys.argv[1:] or ['egg', 'flour', 'milk']
     driver = get_driver()
@@ -410,3 +454,7 @@ if __name__ == '__main__':
     print("\nShopping list:")
     for row in shopping_list(recipes, pantry, sub_context=sub_context):
         print(f"  {row['step']}. {row['ingredient']:<20} +{row['completes']} recipes, {row['cookable_total']} cookable in total")
+
+    print("\nMeal plan:")
+    for row in meal_plan(recipes, pantry, sub_context=sub_context):
+        print(f"  Day {row['day']}: {row['recipe']:<40} {row['match']:.0%}  buy: {', '.join(row['missing']) or '-'}")

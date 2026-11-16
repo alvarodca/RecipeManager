@@ -6,7 +6,7 @@ tags: []
 
 # What can I cook, and what should I buy next?
 
-Pick your ingredients and get the recipes you can cook, the best ingredient to buy next, and a 3-item shopping list.
+Pick your ingredients and get the recipes you can cook, the best ingredient to buy next, a 3-item shopping list and a 5-day meal plan.
 
 - `app2.py`: Streamlit dashboard
 - `database/recommend.py`: the logic
@@ -20,7 +20,7 @@ Pick your ingredients and get the recipes you can cook, the best ingredient to b
    NEO4J_USERNAME=neo4j
    NEO4J_PASSWORD=...
    ```
-2. `pip install neo4j pandas pyarrow streamlit python-dotenv networkx scipy`
+2. `pip install neo4j pandas pyarrow streamlit python-dotenv networkx scipy neo4j-viz`
 3. Load the graph once: `python database/load_neo4j.py --reset`
 
 ## Run
@@ -76,9 +76,12 @@ Your pantry always includes the staples, so oil can stand in for butter.
 | **Shopping list** | Greedy: take the best ingredient, add it to the pantry and repeat 3 times. "new recipes" = recipes completed at that step, "recipes you can cook" = running total |
 | **Add to my pantry** | Adds the best ingredient to your pantry, and everything recalculates |
 | **match** (recipes table) | Importance-weighted share of the recipe you have, see `check_recipe` above |
+| **moved** (recipes table) | Positions gained or lost compared with the ranking where every ingredient counts the same. It shows the effect of the weights |
 | **taste** (recipes table) | Only shown when you picked recipes you like |
 | **Recipes table** | Recipes where you have or can swap at least one ingredient and miss at most `max_missing`. Sorted by fewest missing, then highest match × (1 + 2 × taste), then name |
-| **Recipe details** | Every ingredient of the recipe, staples included, with amount and importance. Status: ✅ have, 🔁 use a substitute, ❌ missing, staple, or optional (not required and not in your pantry) |
+| **5-day meal plan** | See below |
+| **Recipe graph** | The selected recipe queried from Neo4j (`recipe_graph`) and drawn with `neo4j-viz`. The recipe is in the middle; the closer, bigger and thicker an ingredient, the higher its importance. Colour = have / swap / missing / optional, and a "swap" line links an ingredient to its substitute in your pantry |
+| **Recipe details** | Every ingredient of the recipe, staples included, with amount and importance (as a bar). Status: ✅ have, 🔁 use a substitute, ❌ missing, staple, or optional (not required and not in your pantry) |
 
 ### Best ingredient to buy (`best_next_ingredients`)
 1. Skip recipes that are already cookable or miss more than 2 ingredients.
@@ -92,6 +95,14 @@ Your pantry always includes the staples, so oil can stand in for butter.
 6. Rank by value, then by completes, then alphabetically.
 
 The "recipes completed" count is exact. `check_recommend.py` tries buying every ingredient with pandas, straight from the parquet files, and gets the same counts.
+
+### 5-day meal plan (`meal_plan`)
+1. Only main dishes are candidates (Meat, Seafood, Plant-Based, Mains / Starches), with at most `max_missing` missing ingredients.
+2. Each day takes the dish with the best `match × (1 + 2 × taste) − 0.5 × similarity`, where similarity is measured against the closest dish already planned: half shared ingredients (Jaccard), half same category.
+3. What you buy for one day is added to the pantry, so the next days prefer dishes that reuse the same shopping.
+4. The shopping for the week is everything missing across the 5 days.
+
+This is greedy (maximal marginal relevance), not the best possible week. Quantities are not tracked, so an ingredient is never used up.
 
 ## Looking at the data in Neo4j
 
