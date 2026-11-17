@@ -15,12 +15,23 @@ Part 2  The PageRank + Louvain context (context-aware substitutes) and its cold 
         when a pantry is entered: best ingredients, shopping list, meal plan and recipes table.
           on demand    before the fix: empty cache, one nx.pagerank per recipe the first time it is needed
           precomputed  now: recommend.precompute_ppr fills the cache in build_graph_context, checked against networkx
+          node2vec     the alternative graph method (recommend.build_graph_context(method='node2vec')), same pages
 Part 3  Scaling: Part 1 on synthetic datasets with 1k to 100k recipes
 Part 4  (--neo4j) Cypher: scan every recipe vs start from the pantry nodes, timed on the server
+Part 5  Quality: Personalized PageRank + Louvain (current) vs node2vec embeddings + k-means, same graph
+          5.1 taste       simulated users on a masked graph: 25% of the recipes per area lose their area and
+                          category edges; 5 liked recipes of an area/category, rank the masked recipes
+          5.2 substitutes does the graph alone find the Gemini substitutes of an ingredient? (link prediction)
+          5.3 in the app  context-aware substitute choice: how often each method changes it, agreement,
+                          blind A/B file of the disagreements for manual rating
+          5.4 clusters    Louvain vs k-means: modularity, NMI with area and macro category
+          5.5 app effect  same pantries + liked recipes: overlap of tables, best ingredient, meal plan variety
+          5.6 stability   node2vec is random: agreement between training seeds
+        node2vec settings: DeepWalk (p=1, q=1), q=0.5 (walks outward), q=2 (walks stay local), 3 seeds each
 
 Usage (from the project root):
-    python benchmarks/time_complexity.py                  # parts 1-3
-    python benchmarks/time_complexity.py --parts 1 2      # only some parts
+    python benchmarks/time_complexity.py                  # parts 1-3 and 5
+    python benchmarks/time_complexity.py --parts 2 5      # only some parts
     python benchmarks/time_complexity.py --quick          # small smoke test
     python benchmarks/time_complexity.py --parts 4 --neo4j
 Results: benchmarks/results/*.csv and *.png (results/before_fix/ = run before the three fixes)
@@ -534,6 +545,22 @@ def part2(recipes, pantries):
     total = sum(1 for r in recipes for i in r['ingredients'] if len(i['subs']) > 1)
     print(f"  the context changes the top substitute in {changed}/{total} cases ({changed / total:.1%})")
 
+    # the alternative: node2vec instead of PageRank + Louvain (no PageRank cache, vectors are trained at start-up)
+    t = time.perf_counter()
+    n2v = R.build_graph_context(recipes, method='node2vec')
+    n2v_build_s = time.perf_counter() - t
+    n2v_s = []
+    for p in pantries:
+        t = time.perf_counter()
+        app_page(recipes, p, n2v)
+        n2v_s.append(time.perf_counter() - t)
+    _, n2v_warm_ms = timed(lambda: app_page(recipes, pantries[0], n2v), 5)
+    n2v_changed = sum(R.rank_substitutes(n2v, r['recipe_id'], i['subs'], i['name'])[0]['name'] != i['subs'][0]['name']
+                      for r in recipes for i in r['ingredients'] if len(i['subs']) > 1)
+    print(f"  node2vec: build_graph_context {n2v_build_s:.2f} s (walks {n2v['n2v']['walk_s']:.2f} s, "
+          f"word2vec {n2v['n2v']['train_s'] - n2v['n2v']['walk_s']:.2f} s), changes the top substitute in "
+          f"{n2v_changed}/{total} cases ({n2v_changed / total:.1%})")
+
     df = pd.DataFrame([
         {'variant': 'on demand (before)', 'startup_s': build_s - pre_s, 'first_page_s': statistics.median(cold_s),
          'first_page_max_s': max(cold_s), 'later_pages_s': on_demand_warm_ms / 1000,
@@ -541,6 +568,9 @@ def part2(recipes, pantries):
         {'variant': 'precomputed (now)', 'startup_s': build_s, 'first_page_s': statistics.median(now_s),
          'first_page_max_s': max(now_s), 'later_pages_s': now_warm_ms / 1000,
          'pagerank_runs_first_page': 0, 'identical': same},
+        {'variant': 'node2vec (alternative)', 'startup_s': n2v_build_s, 'first_page_s': statistics.median(n2v_s),
+         'first_page_max_s': max(n2v_s), 'later_pages_s': n2v_warm_ms / 1000, 'pagerank_runs_first_page': 0,
+         'identical': False},
         {'variant': 'no graph context', 'startup_s': 0.0, 'first_page_s': plain_ms / 1000,
          'first_page_max_s': np.nan, 'later_pages_s': plain_ms / 1000, 'pagerank_runs_first_page': 0,
          'identical': False},
@@ -548,8 +578,9 @@ def part2(recipes, pantries):
     df.to_csv(OUT / 'part2_pagerank.csv', index=False)
     print(df.round(3).to_string(index=False))
 
-    fig, ax = plt.subplots(figsize=(7, 4))
-    ax.bar(df['variant'], df['first_page_s'], color=['#c0392b', '#27ae60', '#7f8c8d'])
+    fig, ax = plt.subplots(figsize=(8.5, 4))
+    ax.bar(df['variant'], df['first_page_s'], color=['#c0392b', COLORS['graph'], COLORS['n2v'], '#7f8c8d'])
+    ax.tick_params(axis='x', labelsize=8)
     ax.set_yscale('log'); ax.set_ylabel('first page after start-up (s, log)')
     ax.set_title('Context-aware substitutes: cost of the first page')
     for k, v in enumerate(df['first_page_s']):
@@ -681,10 +712,386 @@ def part4(recipes, pantries, repeats):
 
 
 # ============================================================================================
+# Part 5: Personalized PageRank + Louvain (current) vs node2vec + k-means, quality
+# ============================================================================================
+
+N2V_CONFIGS = {                       # p = return, q = in-out; this graph is bipartite (see database/embeddings.py)
+    'DeepWalk p=1 q=1': {'p': 1.0, 'q': 1.0},
+    'node2vec q=0.5': {'p': 1.0, 'q': 0.5},   # walks move outward: cuisine-level similarity
+    'node2vec q=2': {'p': 1.0, 'q': 2.0},     # walks stay local: nodes with the same neighbours
+}
+APP_N2V = 'node2vec q=0.5'            # = embeddings.N2V_DEFAULTS, what method='node2vec' uses in the app
+COLORS = {'graph': '#2a78d6', 'n2v': '#1baf7a', 'baseline': '#a3a29b', 'ink': '#52514e'}   # dataviz slots 1, 3, gray
+
+
+def ranking_metrics(scores, relevant, k=10):
+    """Standard ranking metrics for one query: candidates sorted by score (best first, ties by position)"""
+    scores = np.nan_to_num(np.asarray(scores, dtype=float), nan=-np.inf)
+    rel = np.asarray(relevant, dtype=bool)
+    hits = np.flatnonzero(rel[np.lexsort((np.arange(len(scores)), -scores))])    # 0-based ranks of the relevant
+    n_rel, n_neg = len(hits), len(scores) - len(hits)
+    if not n_rel:
+        return None
+    dcg = sum(1 / np.log2(h + 2) for h in hits if h < k)
+    idcg = sum(1 / np.log2(j + 2) for j in range(min(k, n_rel)))
+    return {'AP': float(np.mean(np.arange(1, n_rel + 1) / (hits + 1))),
+            'NDCG@10': dcg / idcg,
+            'Hit@10': float(hits[0] < k),
+            'Recall@10': float((hits < k).sum() / n_rel),
+            'MRR': 1 / (hits[0] + 1),
+            'AUC': float(1 - np.mean(hits - np.arange(n_rel)) / n_neg) if n_neg else np.nan}
+
+
+def n2v_context(base, name, seed):
+    """A copy of base (same graph and Louvain) with node2vec trained for one configuration and seed"""
+    ctx = R.add_node2vec(dict(base), seed=seed, **N2V_CONFIGS[name])
+    return R.with_method(ctx, 'node2vec')
+
+
+def masked_split(recipes, frac=0.25, min_size=10, seed=SEED):
+    """frac of the recipes of every area with >= min_size recipes go to the test set and lose their area AND
+    category edges, so they are only connected to their ingredients. Nothing can find them through a label."""
+    rng = random.Random(seed)
+    by_area = defaultdict(list)
+    for r in recipes:
+        if r['area']:
+            by_area[r['area']].append(r['recipe_id'])
+    test = set()
+    for ids in by_area.values():
+        if len(ids) >= min_size:
+            test |= set(rng.sample(sorted(ids), round(frac * len(ids))))
+    masked = [r | {'area': None, 'category': None} if r['recipe_id'] in test else r for r in recipes]
+    return masked, test
+
+
+def taste_queries(recipes, test, label, trials, n_liked=5, min_test=3, seed=SEED):
+    """Simulated users: 5 liked recipes that share a label (area or category) and are not masked.
+    Relevant = the masked recipes with that label. Returns [(label value, liked ids)]"""
+    rng = random.Random(seed)
+    train, held = defaultdict(list), defaultdict(list)
+    for r in recipes:
+        if r[label]:
+            (held if r['recipe_id'] in test else train)[r[label]].append(r['recipe_id'])
+    return [(value, rng.sample(sorted(train[value]), n_liked))
+            for value in sorted(held) if len(held[value]) >= min_test and len(train[value]) >= n_liked
+            for _ in range(trials)]
+
+
+def batched_ppr(G, seed_nodes, alpha=0.85, tol=1e-6, max_iter=100):
+    """Personalized PageRank from many seed nodes at once (same matrix and dangling rule as recommend.precompute_ppr).
+    Returns the node list and a (seeds x nodes) array."""
+    nodes = list(G)
+    N, index = len(nodes), {n: k for k, n in enumerate(nodes)}
+    A = nx.to_scipy_sparse_array(G, nodelist=nodes, weight='weight', dtype=float)
+    S = A.sum(axis=1)
+    dangling = S == 0
+    PT = sp.csr_array(sp.diags_array(np.divide(1.0, S, out=np.zeros(N), where=~dangling)) @ A).T.tocsr()
+    pers = np.zeros((len(seed_nodes), N))
+    pers[np.arange(len(seed_nodes)), [index[n] for n in seed_nodes]] = 1.0
+    X = np.full((len(seed_nodes), N), 1.0 / N)
+    for _ in range(max_iter):
+        new = alpha * ((PT @ X.T).T + X[:, dangling].sum(axis=1, keepdims=True) * pers) + (1 - alpha) * pers
+        done = (np.abs(new - X).sum(axis=1) < N * tol).all()
+        X = new
+        if done:
+            break
+    return nodes, X
+
+
+def summarise_metrics(df, by, metrics):
+    """mean over queries per (method, seed), then mean and std over the seeds"""
+    per_seed = df.groupby(by + ['method', 'seed'])[metrics].mean()
+    out = per_seed.groupby(by + ['method']).agg(['mean', 'std'])
+    out.columns = [f'{m} {s}' for m, s in out.columns]
+    return out.round(3)
+
+
+def method_order(names):
+    first = ['random', 'ingredient Jaccard', 'co-occurrence', 'popularity', 'PPR (current)']
+    return [m for m in first if m in names] + [m for m in N2V_CONFIGS if m in names]
+
+
+def bar_color(name):
+    return COLORS['graph'] if name.startswith('PPR') else COLORS['n2v'] if name in N2V_CONFIGS else COLORS['baseline']
+
+
+def hbar_panels(summary, panels, path, title):
+    """One horizontal bar chart per (task, metric); mean over seeds with the seed std as a whisker"""
+    fig, axes = plt.subplots(1, len(panels), figsize=(4.2 * len(panels), 3.6), sharey=True)
+    axes = np.atleast_1d(axes)
+    for ax, (task, metric) in zip(axes, panels):
+        d = summary.loc[task] if task is not None else summary
+        order = method_order(list(d.index))[::-1]
+        mean, std = d.loc[order, f'{metric} mean'], d.loc[order, f'{metric} std'].fillna(0)
+        y = np.arange(len(order))
+        ax.barh(y, mean, height=0.6, color=[bar_color(m) for m in order], edgecolor='white', linewidth=2)
+        ax.errorbar(mean, y, xerr=std, fmt='none', ecolor=COLORS['ink'], elinewidth=1, capsize=2)
+        for yy, v, s in zip(y, mean, std):
+            ax.text(v + s + 0.01, yy, f'{v:.2f}', va='center', fontsize=8, color=COLORS['ink'])
+        ax.set_yticks(y, order, fontsize=8)
+        ax.set_xlim(0, 1.12)
+        ax.set_title(f'{task}: {metric}' if task else metric, fontsize=10)
+        ax.grid(axis='x', alpha=.25)
+        ax.spines[['top', 'right']].set_visible(False)
+    fig.suptitle(title, fontsize=11)
+    fig.tight_layout(); fig.savefig(path, dpi=150); plt.close(fig)
+
+
+def part5(recipes, pantries, seeds, trials):
+    print(f"\n=== Part 5: PageRank + Louvain (current) vs node2vec + k-means, quality "
+          f"(node2vec {list(N2V_CONFIGS)}, seeds {seeds}) ===")
+    by_id = {r['recipe_id']: r for r in recipes}
+    ing_sets = {r['recipe_id']: {i['name'] for i in r['ingredients']} for r in recipes}
+    rng = np.random.default_rng(SEED)
+    train_rows = []
+
+    # ---- 5.1 taste on a masked graph ----
+    masked, test = masked_split(recipes)
+    base_m = R.build_graph_context(masked)          # PPR + Louvain on the masked graph
+    n2v_m = {}
+    for name in N2V_CONFIGS:
+        for s in seeds:
+            n2v_m[name, s] = n2v_context(base_m, name, s)
+            train_rows.append({'graph': 'masked', 'config': name, 'seed': s, 'walk_s': n2v_m[name, s]['n2v']['walk_s'],
+                               'train_s': n2v_m[name, s]['n2v']['train_s']})
+    candidates = sorted(test)
+    cand_nodes = [('R', c) for c in candidates]
+    rows = []
+    for label in ['area', 'category']:
+        queries = taste_queries(recipes, test, label, trials)
+        for qid, (value, liked) in enumerate(queries):
+            relevant = [by_id[c][label] == value for c in candidates]
+            seed_nodes = {('R', x): 1.0 for x in liked}
+            scored = {('random', 0): rng.random(len(candidates)),
+                      ('ingredient Jaccard', 0): [np.mean([len(ing_sets[c] & ing_sets[x]) / len(ing_sets[c] | ing_sets[x])
+                                                           for x in liked]) for c in candidates]}
+            ppr = R.taste_raw(base_m, seed_nodes, 'ppr')
+            scored['PPR (current)', 0] = [ppr[n] for n in cand_nodes]
+            for (name, s), ctx in n2v_m.items():
+                raw = R.taste_raw(ctx, seed_nodes, 'node2vec')
+                scored[name, s] = [raw[n] for n in cand_nodes]
+            for (method, s), sc in scored.items():
+                m = ranking_metrics(sc, relevant)
+                rows.append({'task': f'same {label}', 'query': qid, 'target': value, 'method': method, 'seed': s,
+                             'n_relevant': sum(relevant)} | m)
+        print(f"  5.1 taste, same {label}: {len(queries)} queries over {len({q[0] for q in queries})} "
+              f"{'categories' if label == 'category' else 'areas'}, {len(candidates)} masked candidate recipes")
+    taste_df = pd.DataFrame(rows)
+    taste_df.to_csv(OUT / 'part5_taste.csv', index=False)
+    taste_sum = summarise_metrics(taste_df, ['task'], ['NDCG@10', 'AP', 'AUC'])
+    print(taste_sum.to_string())
+    hbar_panels(taste_sum, [('same area', 'NDCG@10'), ('same area', 'AUC'), ('same category', 'NDCG@10'),
+                            ('same category', 'AUC')], OUT / 'part5_taste.png',
+                'Taste: 5 liked recipes, find the masked recipes of the same area / category')
+
+    # ---- full graph contexts for the rest ----
+    base = R.build_graph_context(recipes)
+    G = base['graph']
+    n2v_full = {}
+    for name in N2V_CONFIGS:
+        for s in seeds:
+            n2v_full[name, s] = n2v_context(base, name, s)
+            train_rows.append({'graph': 'full', 'config': name, 'seed': s, 'walk_s': n2v_full[name, s]['n2v']['walk_s'],
+                               'train_s': n2v_full[name, s]['n2v']['train_s']})
+    train_df = pd.DataFrame(train_rows)
+    print("  node2vec training time (s), median over seeds:")
+    print(train_df.groupby(['graph', 'config'])[['walk_s', 'train_s']].median().round(2).to_string())
+
+    # ---- 5.2 substitutes as link prediction ----
+    ingredients = [n for n in G if n[0] == 'I']
+    ing_index = {n: k for k, n in enumerate(ingredients)}
+    truth = {}
+    for r in recipes:
+        for i in r['ingredients']:
+            subs = {('I', s['name']) for s in i['subs'] if ('I', s['name']) in G and s['name'] != i['name']}
+            if subs:
+                truth[('I', i['name'])] = subs
+    queries = sorted(truth)
+    nodes, X = batched_ppr(G, queries)
+    col = [nodes.index(n) for n in ingredients]
+    incidence = np.zeros((len(ingredients), len(recipes)))
+    for k, r in enumerate(recipes):
+        for i in r['ingredients']:
+            incidence[ing_index[('I', i['name'])], k] = i['importance']
+    incidence /= np.maximum(np.linalg.norm(incidence, axis=1, keepdims=True), 1e-12)
+    cooc = incidence @ incidence.T
+    degree = np.array([G.degree(n, weight='weight') for n in ingredients])
+    rows = []
+    for qid, q in enumerate(queries):
+        relevant = [n in truth[q] for n in ingredients]
+        own = ing_index[q]
+        scored = {('random', 0): rng.random(len(ingredients)), ('popularity', 0): degree.astype(float),
+                  ('co-occurrence', 0): cooc[own].copy(), ('PPR (current)', 0): X[qid, col].copy()}
+        for (name, s), ctx in n2v_full.items():
+            emb = ctx['n2v']
+            scored[name, s] = emb['vectors'][[emb['index'][n] for n in ingredients]] @ emb['vectors'][emb['index'][q]]
+        for (method, s), sc in scored.items():
+            sc = np.asarray(sc, dtype=float)
+            sc[own] = -np.inf                         # the ingredient itself is not a candidate
+            m = ranking_metrics(sc, relevant)
+            rows.append({'query': q[1], 'method': method, 'seed': s, 'n_relevant': sum(relevant)} | m)
+    subs_df = pd.DataFrame(rows)
+    subs_df.to_csv(OUT / 'part5_substitutes.csv', index=False)
+    subs_df['task'] = 'substitutes'
+    subs_sum = summarise_metrics(subs_df, ['task'], ['Hit@10', 'Recall@10', 'MRR'])
+    print(f"\n  5.2 substitutes: {len(queries)} ingredients with Gemini substitutes (score >= {R.MIN_SUB_SCORE}), "
+          f"ranked among {len(ingredients) - 1} ingredients")
+    print(subs_sum.to_string())
+    hbar_panels(subs_sum, [('substitutes', 'Hit@10'), ('substitutes', 'Recall@10'), ('substitutes', 'MRR')],
+                OUT / 'part5_substitutes.png', 'Substitutes: rank all ingredients, are the Gemini substitutes on top?')
+
+    # ---- 5.3 the context-aware substitute in the app ----
+    app_n2v = n2v_full[APP_N2V, seeds[0]]
+    pairs = [(r, i) for r in recipes for i in r['ingredients'] if len(i['subs']) > 1]
+    rows = []
+    for r, i in pairs:
+        p = R.rank_substitutes(base, r['recipe_id'], i['subs'], i['name'])
+        n = R.rank_substitutes(app_n2v, r['recipe_id'], i['subs'], i['name'])
+        others = [R.rank_substitutes(n2v_full[APP_N2V, s], r['recipe_id'], i['subs'], i['name'])[0]['name']
+                  for s in seeds[1:]]
+        order_p, order_n = [x['name'] for x in p], [x['name'] for x in n]
+        tau = kendall_tau(order_p, order_n)
+        rows.append({'recipe': r['recipe'], 'area': r['area'], 'category': r['category'], 'ingredient': i['name'],
+                     'n_subs': len(i['subs']), 'gemini_top': i['subs'][0]['name'], 'ppr_top': order_p[0],
+                     'n2v_top': order_n[0], 'kendall_tau': tau,
+                     'n2v_top_same_other_seeds': np.mean([o == order_n[0] for o in others]) if others else np.nan})
+    ctx_df = pd.DataFrame(rows)
+    ctx_df.to_csv(OUT / 'part5_context_substitutes.csv', index=False)
+    print(f"\n  5.3 context-aware substitutes in the app ({len(pairs)} recipe-ingredient pairs with >= 2 substitutes):")
+    print(f"    top substitute changed vs Gemini:  PPR {np.mean(ctx_df.ppr_top != ctx_df.gemini_top):.1%}, "
+          f"node2vec {np.mean(ctx_df.n2v_top != ctx_df.gemini_top):.1%}")
+    print(f"    PPR and node2vec pick the same top substitute: {np.mean(ctx_df.ppr_top == ctx_df.n2v_top):.1%}, "
+          f"mean Kendall tau of the full order {ctx_df.kendall_tau.mean():.2f}")
+    if len(seeds) > 1:
+        print(f"    node2vec top substitute unchanged with another training seed: "
+              f"{ctx_df.n2v_top_same_other_seeds.mean():.1%}")
+    disagree = ctx_df[ctx_df.ppr_top != ctx_df.n2v_top].sample(frac=1, random_state=SEED).head(60).reset_index(drop=True)
+    flip = np.random.default_rng(SEED).random(len(disagree)) < 0.5
+    blind = disagree[['recipe', 'area', 'category', 'ingredient']].copy()
+    blind['option_a'] = np.where(flip, disagree.n2v_top, disagree.ppr_top)
+    blind['option_b'] = np.where(flip, disagree.ppr_top, disagree.n2v_top)
+    blind['better (a/b/same)'] = ''
+    blind.to_csv(OUT / 'part5_sub_disagreements_blind.csv', index_label='id')
+    pd.DataFrame({'option_a': np.where(flip, 'node2vec', 'PPR'), 'option_b': np.where(flip, 'PPR', 'node2vec')}
+                 ).to_csv(OUT / 'part5_sub_disagreements_key.csv', index_label='id')
+    print(f"    {len(blind)} disagreements for blind rating: part5_sub_disagreements_blind.csv (key in *_key.csv)")
+
+    # ---- 5.4 clusters ----
+    from sklearn.metrics import normalized_mutual_info_score as nmi
+    recipe_nodes = [('R', r['recipe_id']) for r in recipes]
+    with_area = [n for n in recipe_nodes if by_id[n[1]]['area']]
+    with_macro = [n for n in recipe_nodes if by_id[n[1]]['macro_category']]
+
+    def cluster_row(method, s, node_to_comm):
+        groups = defaultdict(set)
+        for node, c in node_to_comm.items():
+            groups[c].add(node)
+        return {'method': method, 'seed': s, 'clusters': len(groups),
+                'largest_share': max(map(len, groups.values())) / len(node_to_comm),
+                'modularity': nx.community.modularity(G, list(groups.values()), weight='weight'),
+                'NMI area': nmi([by_id[n[1]]['area'] for n in with_area], [node_to_comm[n] for n in with_area]),
+                'NMI macro': nmi([by_id[n[1]]['macro_category'] for n in with_macro],
+                                 [node_to_comm[n] for n in with_macro])}
+
+    rows = [cluster_row('Louvain (current)', 0, base['node_to_comm'])]
+    rows += [cluster_row(f'k-means on {name}', s, ctx['n2v_comm']) for (name, s), ctx in n2v_full.items()]
+    clus_df = pd.DataFrame(rows)
+    clus_df.to_csv(OUT / 'part5_clusters.csv', index=False)
+    print("\n  5.4 clusters (k-means uses as many clusters as Louvain found):")
+    print(clus_df.groupby('method').mean(numeric_only=True).drop(columns='seed').round(3).to_string())
+
+    # ---- 5.5 effect on what the app shows ----
+    rows = []
+    like_rng = random.Random(SEED)
+    for pid, pantry in enumerate(pantries):
+        liked = like_rng.sample([r['recipe_id'] for r in recipes], 3)
+        tp, tn = R.taste_scores(base, liked), R.taste_scores(app_n2v, liked)
+        top_p, top_n = (set(sorted((i for i in t if i not in liked), key=lambda i: -t[i])[:10]) for t in (tp, tn))
+        common = sorted(set(tp) - set(liked))
+        rp = R.rank_recipes(recipes, pantry, True, 2, base, tp)
+        rn = R.rank_recipes(recipes, pantry, True, 2, app_n2v, tn)
+        bp = R.best_next_ingredients(recipes, pantry, True, 5, tp, base)
+        bn = R.best_next_ingredients(recipes, pantry, True, 5, tn, app_n2v)
+        sp_ = [x['ingredient'] for x in R.shopping_list(recipes, pantry, True, 3, tp, base)]
+        sn = [x['ingredient'] for x in R.shopping_list(recipes, pantry, True, 3, tn, app_n2v)]
+        ids_p, ids_n = [x['recipe_id'] for x in rp], [x['recipe_id'] for x in rn]
+        row = {'pantry_id': pid, 'pantry_size': len(pantry),
+               'taste top-10 overlap': len(top_p & top_n) / 10,
+               'taste spearman': float(pd.Series([tp[i] for i in common]).corr(pd.Series([tn[i] for i in common]),
+                                                                              method='spearman')),
+               'table top-10 overlap': len(set(ids_p[:10]) & set(ids_n[:10])) / max(1, min(10, len(ids_p))),
+               'table kendall tau': kendall_tau(ids_p, ids_n),
+               'same best ingredient': bool(bp and bn and bp[0]['ingredient'] == bn[0]['ingredient']),
+               'best top-5 overlap': len({x['ingredient'] for x in bp} & {x['ingredient'] for x in bn}) / max(1, len(bp)),
+               'same shopping list': sp_ == sn}
+        for label, ctx, taste, variety in [('PPR + Jaccard variety (current)', base, tp, 'jaccard'),
+                                           ('node2vec + Jaccard variety', app_n2v, tn, 'jaccard'),
+                                           ('node2vec + node2vec variety', app_n2v, tn, 'node2vec')]:
+            plan = R.meal_plan(recipes, pantry, True, 2, ctx, taste, variety=variety)
+            sets = [ing_sets[x['recipe_id']] for x in plan]
+            jac = [len(a & b) / len(a | b) for k, a in enumerate(sets) for b in sets[k + 1:]]
+            rows.append(row | {'plan': label, 'days': len(plan),
+                               'mean match': np.mean([x['match'] for x in plan]) if plan else np.nan,
+                               'mean pairwise Jaccard': np.mean(jac) if jac else np.nan,
+                               'categories': len({by_id[x['recipe_id']]['category'] for x in plan}),
+                               'areas': len({by_id[x['recipe_id']]['area'] for x in plan}),
+                               'items to buy': len({m for x in plan for m in x['missing']})})
+    app_df = pd.DataFrame(rows)
+    app_df.to_csv(OUT / 'part5_app_effect.csv', index=False)
+    agree = app_df.drop_duplicates('pantry_id')
+    print(f"\n  5.5 same {len(pantries)} pantries with 3 liked recipes each, PPR vs node2vec ({APP_N2V}):")
+    print(agree[['taste top-10 overlap', 'taste spearman', 'table top-10 overlap', 'table kendall tau',
+                 'same best ingredient', 'best top-5 overlap', 'same shopping list']].mean().round(3).to_string())
+    print("  meal plan (5 days), mean over pantries (lower Jaccard = more varied):")
+    print(app_df.groupby('plan')[['days', 'mean match', 'mean pairwise Jaccard', 'categories', 'areas',
+                                  'items to buy']].mean().round(3).to_string())
+
+    # ---- 5.6 stability across node2vec seeds ----
+    if len(seeds) > 1:
+        rows = []
+        for liked in [like_rng.sample([r['recipe_id'] for r in recipes], 3) for _ in range(20)]:
+            tops = {s: set(sorted((i for i, v in t.items() if i not in liked), key=lambda i: -t[i])[:10])
+                    for s in seeds for t in [R.taste_scores(n2v_full[APP_N2V, s], liked)]}
+            rows += [len(tops[a] & tops[b]) / 10 for k, a in enumerate(seeds) for b in seeds[k + 1:]]
+        print(f"\n  5.6 stability: taste top-10 overlap between node2vec seeds {np.mean(rows):.1%} "
+              f"(PPR is deterministic: 100%)")
+
+    # ---- embedding map (t-SNE of the recipe vectors, the 3 biggest macro categories coloured) ----
+    from sklearn.manifold import TSNE
+    emb = app_n2v['n2v']
+    xy = TSNE(n_components=2, random_state=SEED, init='pca', perplexity=30).fit_transform(
+        emb['vectors'][[emb['index'][n] for n in recipe_nodes]])
+    macro = [by_id[n[1]]['macro_category'] or 'Other' for n in recipe_nodes]
+    top3 = [m for m, _ in Counter(macro).most_common() if m != 'Other'][:3]
+    fig, ax = plt.subplots(figsize=(6.5, 5.5))
+    other = np.array([m not in top3 for m in macro])
+    ax.scatter(xy[other, 0], xy[other, 1], s=10, color='#c9c8c1', label='Other', linewidths=0)
+    for m, c in zip(top3, ['#2a78d6', '#eb6834', '#1baf7a']):
+        sel = np.array([x == m for x in macro])
+        ax.scatter(xy[sel, 0], xy[sel, 1], s=14, color=c, label=m, edgecolors='white', linewidths=0.5)
+    ax.set_xticks([]); ax.set_yticks([])
+    ax.spines[:].set_visible(False)
+    ax.legend(frameon=False, fontsize=8, loc='best')
+    ax.set_title(f'Recipe vectors ({APP_N2V}), t-SNE', fontsize=10)
+    fig.tight_layout(); fig.savefig(OUT / 'part5_embedding_map.png', dpi=150); plt.close(fig)
+    return taste_df, subs_df, ctx_df, clus_df, app_df
+
+
+def kendall_tau(a, b):
+    """Kendall tau between two rankings, over the items they share (nan if fewer than 2)"""
+    from scipy.stats import kendalltau
+    pos_b = {x: k for k, x in enumerate(b)}
+    shared = [x for x in a if x in pos_b]
+    if len(shared) < 2:
+        return np.nan
+    return float(kendalltau(range(len(shared)), [pos_b[x] for x in shared]).statistic)
+
+
+# ============================================================================================
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('--parts', nargs='+', type=int, default=[1, 2, 3])
+    ap.add_argument('--parts', nargs='+', type=int, default=[1, 2, 3, 5])
     ap.add_argument('--quick', action='store_true', help='few pantries and small sizes, to check it runs')
     ap.add_argument('--no-subs', action='store_true', help='Parts 1 and 3 with substitutes off')
     ap.add_argument('--neo4j', action='store_true', help='needed for part 4 (Aura instance must be running)')
@@ -710,3 +1117,6 @@ if __name__ == '__main__':
             print("\nPart 4 needs --neo4j (and the Aura instance running)")
         else:
             part4(recipes, pantries, repeats=3)
+    if 5 in args.parts:
+        part5(recipes, pantries[:3] if args.quick else pantries[::2], seeds=[42] if args.quick else [42, 43, 44],
+              trials=3 if args.quick else 10)

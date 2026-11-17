@@ -15,7 +15,13 @@ Rules:
   - The match of a recipe is weighted by importance: missing the chicken costs more than missing the garnish.
   - An ingredient to buy is ranked by the value of the recipes it unlocks, not by how many (see recipe_value).
 
+Graph method (build_graph_context(..., method=...)), for taste and the context-aware substitutes:
+  - 'ppr' (default):  Personalized PageRank + Louvain communities
+  - 'node2vec':       node2vec embeddings (database/embeddings.py) + k-means clusters
+  Everything else (cookable, best ingredient, shopping list) is exact set logic and does not change.
+
 Usage: python database/recommend.py egg flour milk
+       python database/recommend.py --node2vec egg flour milk
 """
 import os
 import sys
@@ -26,6 +32,11 @@ import scipy.sparse as sp
 import networkx as nx
 from dotenv import load_dotenv
 from neo4j import GraphDatabase
+
+try:
+    from . import embeddings as n2v          # imported as database.recommend (app.py)
+except ImportError:
+    import embeddings as n2v                 # run as a script, or with database/ on sys.path (benchmarks)
 
 # Importance comes from the enrichment prompt: ~1 essential, ~0.7 important, ~0.4 supporting, ~0.1 optional
 STRICTNESS = {
@@ -41,6 +52,8 @@ MAIN_TYPES = {'Meat', 'Seafood', 'Plant-Based', 'Mains / Starches'}    # macro c
 VARIETY_PENALTY = 0.5   # how much the meal plan avoids a dish similar to one already planned
 NEARLY_CREDIT = 0.1     # share of a recipe's value for taking it from 2 missing ingredients to 1
 STAPLES = {'salt', 'black pepper', 'oil', 'water', 'ice'}
+GRAPH_METHODS = ('ppr', 'node2vec')
+GRAPH_METHOD = 'ppr'    # default graph signal; 'node2vec' is selectable (see build_graph_context)
 
 
 def get_driver():
@@ -110,11 +123,17 @@ def recipe_details(driver, recipe_id):
     return info, ingredients
 
 # Building NetworkX Graph Layer, Neo4J does not incorporate methods such as Louvain or PageRank
-def build_graph_context(recipes, seed=42):
+def build_graph_context(recipes, seed=42, method=GRAPH_METHOD, n2v_params=None):
     """
     Builds a NetworkX graph of Recipes, Ingredients, Categories and Areas.
     Uses Louvain community detection for an initial partitition into culinary clusters.
+
+    method = 'ppr' (default): also precomputes the Personalized PageRank of every recipe.
+    method = 'node2vec': trains node2vec on the same graph instead (add_node2vec), n2v_params overrides
+    embeddings.N2V_DEFAULTS. taste_scores, rank_substitutes and similar_recipes read context['method'].
     """
+    if method not in GRAPH_METHODS:
+        raise ValueError(f"method must be one of {GRAPH_METHODS}, got {method!r}")
     G = nx.Graph()
 
     # Storing the recipes
@@ -155,10 +174,85 @@ def build_graph_context(recipes, seed=42):
     "graph": G,
     "node_to_comm": node_to_comm,
     "communities": communities,
-    "ppr": {}
+    "ppr": {},
+    "method": method,
     }
-    precompute_ppr(context)
+    if method == 'ppr':
+        precompute_ppr(context)
+    else:
+        add_node2vec(context, seed=seed, **(n2v_params or {}))
     return context
+
+
+# ---------- node2vec (the alternative to PageRank + Louvain) ----------
+
+def add_node2vec(context, seed=42, n_clusters=None, **params):
+    """Trains node2vec on context['graph'] and adds to the context:
+      n2v          the embeddings (embeddings.train_node2vec)
+      n2v_comm     k-means clusters over the vectors, as many as Louvain found unless n_clusters is given
+      n2v_recipe   per recipe: importance-weighted sum of its ingredient vectors and the total weight,
+                   so rank_substitutes can leave the missing ingredient out in O(1)
+    Does not change context['method']: use with_method to switch. Returns the context."""
+    G = context['graph']
+    emb = n2v.train_node2vec(G, seed=seed, **params)
+    context['n2v'] = emb
+    context['n2v_comm'] = n2v.embedding_communities(emb, n_clusters or max(2, len(context['communities'])), seed)
+    recipe_sum = {}
+    for node in G:
+        if node[0] == 'R':
+            ings = [(m, G[node][m]['weight']) for m in G[node] if m[0] == 'I']
+            vec = sum((w * emb['vectors'][emb['index'][m]] for m, w in ings), np.zeros(emb['vectors'].shape[1]))
+            recipe_sum[node[1]] = (vec, sum(w for _, w in ings))
+    context['n2v_recipe'] = recipe_sum
+    context['n2v_cache'] = {}
+    return context
+
+
+def with_method(context, method):
+    """The same context read with another graph method (shares the graph, caches and embeddings).
+    'ppr' fills its PageRank cache on demand if build_graph_context did not precompute it."""
+    if method not in GRAPH_METHODS:
+        raise ValueError(f"method must be one of {GRAPH_METHODS}, got {method!r}")
+    if method == 'node2vec' and 'n2v' not in context:
+        raise ValueError("this context has no node2vec embeddings, call add_node2vec first")
+    return {**context, 'method': method}
+
+
+def _cos(a, b):
+    na, nb = np.linalg.norm(a), np.linalg.norm(b)
+    return float(a @ b / (na * nb)) if na > 0 and nb > 0 else 0.0
+
+
+def n2v_recipe_context(context, recipe_id, leave_out=None):
+    """The 'flavour' of a recipe in embedding space: importance-weighted mean of its ingredient vectors,
+    without leave_out (the ingredient being replaced). Falls back to the recipe's own vector."""
+    emb = context['n2v']
+    vec, total = context['n2v_recipe'].get(recipe_id, (None, 0.0))
+    if vec is not None and leave_out is not None:
+        G, r_node, i_node = context['graph'], ('R', recipe_id), ('I', leave_out)
+        if G.has_edge(r_node, i_node) and (v := n2v.vector(emb, i_node)) is not None:
+            w = G[r_node][i_node]['weight']
+            vec, total = vec - w * v, total - w
+    if vec is None or total <= 1e-9 or not np.any(vec):
+        return n2v.vector(emb, ('R', recipe_id))
+    return vec / total
+
+
+def n2v_substitute_closeness(context, recipe_id, ingredient, names):
+    """How well each candidate fits the recipe: max(0, cos(candidate, recipe context)).
+    The node2vec counterpart of the PageRank mass the recipe sends to the candidate: rank_substitutes divides it
+    by the best candidate, and unrelated (cos <= 0) or unknown candidates get 0, like an ingredient PageRank never
+    reaches. Cached per (recipe, ingredient, candidates), like the PageRank cache."""
+    key = (recipe_id, ingredient, tuple(names))
+    cache = context.setdefault('n2v_cache', {})
+    if key not in cache:
+        target = n2v_recipe_context(context, recipe_id, leave_out=ingredient)
+        if target is None:
+            cache[key] = [0.0] * len(names)
+        else:
+            cos = n2v.cosine_to(context['n2v'], target, [('I', n) for n in names])
+            cache[key] = [0.0 if np.isnan(c) else max(0.0, float(c)) for c in cos]
+    return cache[key]
 
 
 # Following code computes Personalized Page Rank at a specific recipe node
@@ -223,28 +317,38 @@ def precompute_ppr(context, alpha=0.85, tol=1e-6, max_iter=100):
         context["ppr"][nodes[k][1]] = {nodes[j]: float(X[row, j]) for j in ingredients}
     return context
 
-def rank_substitutes(context, recipe_id, candidate_subs):
+def rank_substitutes(context, recipe_id, candidate_subs, ingredient=None):
     """
     Provides a composite rank for each of the substitutes.
     This combines the provided score by the Gemini API with the additional scores provided by
     both PageRank and Louvain which provide context into our actual app. (Context - aware)
+
+    With context['method'] == 'node2vec' the two graph signals come from the embeddings instead:
+    closeness = max(0, cos(substitute, recipe without `ingredient`)) replaces the PageRank value and the
+    k-means cluster replaces the Louvain community. Same weights and normalization as PageRank.
+    `ingredient` (the one being replaced) is only used by node2vec.
     """
 
     # If no possible substitutes are passed, returns an empty list
     if not candidate_subs:
         return []
 
-    # Obtaining personalized page rank
-    ppr = recipe_ppr(context, recipe_id)
+    if context.get('method', 'ppr') == 'node2vec':
+        raw_ppr = n2v_substitute_closeness(context, recipe_id, ingredient, [s['name'] for s in candidate_subs])
+        node_to_comm = context['n2v_comm']
+    else:
+        # Obtaining personalized page rank
+        ppr = recipe_ppr(context, recipe_id)
 
-    # Obtains the page rank per substitute ingredient
-    raw_ppr = [ppr.get(('I', s['name']), 0.0) for s in candidate_subs]
+        # Obtains the page rank per substitute ingredient
+        raw_ppr = [ppr.get(('I', s['name']), 0.0) for s in candidate_subs]
+
+        # Extracts the community obtained by Louvain
+        node_to_comm = context["node_to_comm"]
 
     # Computes max value for normalization
     max_ppr = max(raw_ppr) if raw_ppr else 0.0
 
-    # Extracts the community obtained by Louvain
-    node_to_comm = context["node_to_comm"]
     r_comm = node_to_comm.get(("R", recipe_id))
     
 
@@ -281,19 +385,46 @@ def rank_substitutes(context, recipe_id, candidate_subs):
     return sorted(scored, key=lambda x: (-x['final_score'], -x['base_score'], x['name']))
 
 
-def taste_scores(context, liked_ids):
+def taste_scores(context, liked_ids, method=None):
     """How close every recipe is to the recipes you like, from 0 to 1.
     Personalized PageRank that restarts at the liked recipes: the walk reaches other recipes through shared
     ingredients (weighted by importance), category and area. Recipes are then scored by their position in
-    that ranking (best = 1), because the raw PageRank values are too skewed to use directly."""
+    that ranking (best = 1), because the raw PageRank values are too skewed to use directly.
+
+    node2vec (method, or context['method']): cosine between each recipe and the mean vector of the liked
+    recipes, then the same position-based score, so the rest of the app reads it the same way."""
     graph = context['graph']
     seeds = {('R', recipe_id): 1.0 for recipe_id in liked_ids if ('R', recipe_id) in graph}
     if not seeds:
         return {}
-    ppr = nx.pagerank(graph, personalization=seeds, weight='weight')
-    others = sorted((node for node in graph if node[0] == 'R' and node not in seeds), key=ppr.get)
+    raw = taste_raw(context, seeds, method)
+    others = sorted((node for node in graph if node[0] == 'R' and node not in seeds), key=raw.get)
     scores = {node[1]: position / len(others) for position, node in enumerate(others, start=1)}
     return scores | {node[1]: 1.0 for node in seeds}
+
+
+def taste_raw(context, seeds, method=None):
+    """The raw closeness to the seed recipes that taste_scores ranks by: node -> value (higher = closer).
+    PageRank mass for 'ppr', cosine to the centroid of the seed vectors for 'node2vec'."""
+    method = method or context.get('method', 'ppr')
+    graph = context['graph']
+    if method == 'node2vec':
+        emb = context['n2v']
+        centroid = np.mean([n2v.vector(emb, s) for s in seeds], axis=0)
+        recipes = [node for node in graph if node[0] == 'R']
+        return dict(zip(recipes, n2v.cosine_to(emb, centroid, recipes)))
+    return nx.pagerank(graph, personalization=dict.fromkeys(seeds, 1.0), weight='weight')
+
+
+def similar_recipes(context, recipe_id, k=5, method=None):
+    """The k recipes closest to one recipe ('more like this'), as [(recipe_id, closeness)], best first.
+    PageRank restarting at the recipe, or the cosine of the recipe vectors with node2vec."""
+    node = ('R', recipe_id)
+    if node not in context['graph']:
+        return []
+    raw = taste_raw(context, {node: 1.0}, method)
+    ranked = sorted((n for n in raw if n[0] == 'R' and n != node), key=lambda n: (-raw[n], n[1]))
+    return [(n[1], float(raw[n])) for n in ranked[:k]]
 
 
 def recipe_value(recipe, taste=None):
@@ -323,7 +454,7 @@ def check_recipe(recipe, pantry, use_subs=True, sub_context=None):
         subs = [s for s in ingredient['subs'] if s['name'] in pantry] if use_subs else []
         if subs and sub_context and name not in pantry:
             # ranked over all the substitutes of the ingredient, so the scores do not depend on the pantry
-            ranked = rank_substitutes(sub_context, recipe['recipe_id'], ingredient['subs'])
+            ranked = rank_substitutes(sub_context, recipe['recipe_id'], ingredient['subs'], name)
             subs = [{'name': s['name'], 'score': s['final_score']} for s in ranked if s['name'] in pantry]
 
         if name in pantry:
@@ -394,7 +525,7 @@ def best_next_ingredients(recipes, pantry, use_subs=True, top_n=5, taste=None, s
         for m in missing:
             option = {m: 1.0}
             if use_subs and subs[m]:
-                ranked = rank_substitutes(sub_context, recipe['recipe_id'], subs[m]) if sub_context else subs[m]
+                ranked = rank_substitutes(sub_context, recipe['recipe_id'], subs[m], m) if sub_context else subs[m]
                 option |= {s['name']: s['final_score'] if 'final_score' in s else s['score'] for s in ranked}
             options.append(option)
         buy_all = set.intersection(*map(set, options))
@@ -436,18 +567,31 @@ def shopping_list(recipes, pantry, use_subs=True, k=3, taste=None, sub_context=N
     return steps
 
 
-def similarity(a, b):
-    """How alike two recipes are, from 0 to 1: half shared ingredients (Jaccard), half same category"""
+def similarity(a, b, context=None):
+    """How alike two recipes are, from 0 to 1: half shared ingredients (Jaccard), half same category.
+    With a context that has node2vec embeddings: the cosine of the two recipe vectors (below 0 counts as 0)."""
+    if context is not None and 'n2v' in context:
+        va, vb = (n2v.vector(context['n2v'], ('R', r['recipe_id'])) for r in (a, b))
+        if va is not None and vb is not None:
+            return max(0.0, float(va @ vb))
     a_names, b_names = ({i['name'] for i in recipe['ingredients']} for recipe in (a, b))
     return 0.5 * len(a_names & b_names) / len(a_names | b_names) + 0.5 * (a['category'] == b['category'])
 
 
-def meal_plan(recipes, pantry, use_subs=True, max_missing=2, sub_context=None, taste=None, days=5):
+def meal_plan(recipes, pantry, use_subs=True, max_missing=2, sub_context=None, taste=None, days=5,
+              variety='jaccard'):
     """One main dish per day. Greedy with variety (maximal marginal relevance): each day takes the dish with the best
 
         score = match x (1 + TASTE_WEIGHT x taste) - VARIETY_PENALTY x similarity to the closest dish already planned
 
-    What you buy for one day stays in the pantry, so later days prefer dishes that reuse the same shopping."""
+    What you buy for one day stays in the pantry, so later days prefer dishes that reuse the same shopping.
+    variety = 'jaccard' (default): similarity by shared ingredients and category;
+              'node2vec': cosine of the recipe vectors (needs a sub_context with embeddings)."""
+    if variety not in ('jaccard', 'node2vec'):
+        raise ValueError(f"variety must be 'jaccard' or 'node2vec', got {variety!r}")
+    if variety == 'node2vec' and (sub_context is None or 'n2v' not in sub_context):
+        raise ValueError("variety='node2vec' needs a sub_context with node2vec embeddings")
+    sim_context = sub_context if variety == 'node2vec' else None
     mains = {r['recipe_id']: r for r in recipes if r['macro_category'] in MAIN_TYPES}
     pantry, planned, plan = set(pantry), [], []
     for day in range(1, days + 1):
@@ -455,7 +599,7 @@ def meal_plan(recipes, pantry, use_subs=True, max_missing=2, sub_context=None, t
         if not rows:
             break
         for row in rows:
-            closest = max((similarity(mains[row['recipe_id']], other) for other in planned), default=0)
+            closest = max((similarity(mains[row['recipe_id']], other, sim_context) for other in planned), default=0)
             row['score'] = row['match'] * (1 + TASTE_WEIGHT * row['taste']) - VARIETY_PENALTY * closest
         best = max(rows, key=lambda row: row['score'])
         best['day'] = day
@@ -466,13 +610,16 @@ def meal_plan(recipes, pantry, use_subs=True, max_missing=2, sub_context=None, t
 
 
 if __name__ == '__main__':
-    pantry = sys.argv[1:] or ['egg', 'flour', 'milk']
+    args = sys.argv[1:]
+    method = 'node2vec' if '--node2vec' in args else GRAPH_METHOD
+    pantry = [a for a in args if a != '--node2vec'] or ['egg', 'flour', 'milk']
     driver = get_driver()
     recipes = load_recipes(driver)
     driver.close()
-    sub_context = build_graph_context(recipes)
+    sub_context = build_graph_context(recipes, method=method)
 
-    print(f"Pantry: {', '.join(pantry)} (+ staples), importance >= {DEFAULT_IMPORTANCE}, substitutes on")
+    print(f"Pantry: {', '.join(pantry)} (+ staples), importance >= {DEFAULT_IMPORTANCE}, substitutes on, "
+          f"graph method {method}")
     print(f"Can cook now: {count_cookable(recipes, pantry)} recipes\n")
 
     print("Recipes you can cook or almost cook:")

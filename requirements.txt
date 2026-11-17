@@ -6,3 +6,5 @@ neo4j
 google-generativeai
 networkx
 scipy
+gensim
+scikit-learn
