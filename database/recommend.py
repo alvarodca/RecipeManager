@@ -107,17 +107,6 @@ def recipe_details(driver, recipe_id):
     ''', recipe_id=recipe_id)[0]
     return info, ingredients
 
-def recipe_graph(driver, recipe_id, pantry):
-    """One recipe as a graph, for the visual: the recipe, its ingredients (CONTAINS, with importance)
-    and, for the ingredients you do not have, the substitutes in your pantry (CAN_SUBSTITUTE, with score)"""
-    return driver.execute_query('''
-        MATCH (r:Recipe {recipe_id: $recipe_id})-[c:CONTAINS]->(i:Ingredient)
-        OPTIONAL MATCH (i)-[s:CAN_SUBSTITUTE]->(sub:Ingredient)
-        WHERE NOT i.name IN $pantry AND sub.name IN $pantry AND s.score >= $min_score
-        RETURN r, c, i, s, sub
-    ''', recipe_id=recipe_id, pantry=list(with_staples(pantry)), min_score=MIN_SUB_SCORE)
-
-
 # Building NetworkX Graph Layer, Neo4J does not incorporate methods such as Louvain or PageRank
 def build_graph_context(recipes, seed=42):
     """

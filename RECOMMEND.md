@@ -20,7 +20,7 @@ Pick your ingredients and get the recipes you can cook, the best ingredient to b
    NEO4J_USERNAME=neo4j
    NEO4J_PASSWORD=...
    ```
-2. `pip install neo4j pandas pyarrow streamlit python-dotenv networkx scipy neo4j-viz`
+2. `pip install neo4j pandas pyarrow streamlit python-dotenv networkx scipy`
 3. Load the graph once: `python database/load_neo4j.py --reset`
 
 ## Run
@@ -83,7 +83,7 @@ Your pantry always includes the staples, so oil can stand in for butter.
 | **Your kitchen leans ...** | For every recipe within reach, its match is added to its cuisine (area). The highest total names the kitchen |
 | **Why the weights matter** | The top recipes with their match by plain counting next to the weighted match |
 | **5-day meal plan** | See below |
-| **Recipe graph** | The selected recipe queried from Neo4j (`recipe_graph`) and drawn with `neo4j-viz`. The recipe is in the middle; the closer, bigger and thicker an ingredient, the higher its importance. Colour = have / swap / missing / optional, and a "swap" line links an ingredient to its substitute in your pantry |
+| **Recipe graph** | The selected recipe drawn from its Neo4j ingredients (`orbit` in `app2.py`). The dish is in the middle; the closer, bigger and thicker an ingredient, the higher its importance. Colour = have / swap / missing / can skip. Next to it the same ingredients are listed by level: essential (importance ≥ 0.85), important (≥ 0.55), supporting (≥ 0.25), optional |
 | **Recipe details** | Every ingredient of the recipe, staples included, with amount and importance (as a bar). Status: ✅ have, 🔁 use a substitute, ❌ missing, staple, or optional (not required and not in your pantry) |
 
 ### Best ingredient to buy (`best_next_ingredients`)

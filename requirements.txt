@@ -6,4 +6,3 @@ neo4j
 google-generativeai
 networkx
 scipy
-neo4j-viz

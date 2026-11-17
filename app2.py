@@ -1,24 +1,24 @@
 """What can I cook, what should I buy next, and what do I eat this week?
 
 Four pages in the top bar, one per question:
-  Tonight    -> recipe cards, then one recipe in detail (importance graph from Neo4j)
+  Tonight    -> recipe cards, then one recipe in detail (importance graph)
   Next shop  -> best ingredient to buy and the 3-item shopping list
   This week  -> 5-day meal plan
   My kitchen -> cuisine profile of the pantry and the effect of the importance weights
 
 Run with: streamlit run app2.py
 """
+import base64
 import math
 from collections import Counter
 
 import pandas as pd
 import requests
 import streamlit as st
-from neo4j_viz.neo4j import from_neo4j
 
 from database.recommend import (STRICTNESS, best_next_ingredients, build_graph_context,
                                 count_cookable, get_driver, list_ingredients, load_recipes, meal_plan,
-                                rank_recipes, recipe_details, recipe_graph, shopping_list, taste_scores)
+                                rank_recipes, recipe_details, shopping_list, taste_scores)
 
 
 @st.cache_resource
@@ -58,30 +58,101 @@ def show_dish(recipe):
     st.session_state.dish = recipe
 
 
+# Colours of an ingredient's state, and the importance levels shown in the recipe details
+COLORS = {"have": "#0ca30c", "swap": "#fab219", "missing": "#d03b3b", "optional": "#8a8597"}
+ACCENT, TEXT, TRACK = "#c99fe8", "#efedf3", "#35313f"     # same as .streamlit/config.toml
+TIERS = {"Essential": 0.85, "Important": 0.55, "Supporting": 0.25, "Optional": 0}    # minimum importance of each
+
+
+def as_image(svg):
+    """Streamlit removes <svg> from HTML, so a drawing is embedded as an image"""
+    svg = svg.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" ', 1)
+    return "data:image/svg+xml;base64," + base64.b64encode(svg.encode()).decode()
+
+
+def dot(state):
+    return (f'<span style="display:inline-block;width:9px;height:9px;border-radius:50%;'
+            f'background:{COLORS[state]};margin-right:6px"></span>')
+
+
 def reason(row):
-    """One plain line for a card: what to buy, what to swap and how many ingredients can be left out"""
-    parts = [f"🛒 buy {name}" for name in row["missing"]] or ["✅ ready to cook"]
-    parts += [f"🔁 {swap.rsplit(' (', 1)[0]}" for swap in row["swaps"]]
+    """The lines of a card: what to buy, what to swap and how many ingredients can be left out"""
+    lines = [dot("missing") + f"buy {name}" for name in row["missing"]] or [dot("have") + "ready to cook"]
+    lines += [dot("swap") + swap.rsplit(" (", 1)[0].replace(" instead of ", " for ") for swap in row["swaps"]]
     if row["can_skip"]:
-        parts.append(f"⚪ {row['can_skip']} you can skip")
-    return " · ".join(parts)
+        lines.append(dot("optional") + f"{row['can_skip']} you can skip")
+    return "<br>".join(lines)
 
 
-def card(row, label=None, button=False):
-    """A recipe as a card: picture, name, weighted match and the reason line"""
+def ring(match):
+    """The weighted match as a small ring with the percentage inside"""
+    length = 2 * math.pi * 17
+    return as_image(f"""<svg width="44" height="44" viewBox="0 0 44 44">
+        <circle cx="22" cy="22" r="17" fill="none" stroke="{TRACK}" stroke-width="5"/>
+        <circle cx="22" cy="22" r="17" fill="none" stroke="{ACCENT}" stroke-width="5" stroke-linecap="round"
+                stroke-dasharray="{length * match} {length}" transform="rotate(-90 22 22)"/>
+        <text x="22" y="26" text-anchor="middle" font-size="11" font-weight="600" fill="{TEXT}">{round(match * 100)}</text>
+    </svg>""")
+
+
+def card(row, label="", button=False):
+    """A recipe as a card: picture, name, weighted match and the reason lines"""
+    picture = photo(row["recipe_id"])
     with st.container(border=True):
-        if photo(row["recipe_id"]):
-            st.image(photo(row["recipe_id"]), width="stretch")
-        if label:
-            st.caption(label)
-        st.markdown(f"**{row['recipe']}**")
-        st.progress(row["match"], text=f"match {row['match']:.0%}")
-        st.caption(reason(row))
+        st.html(f"""
+            {f'<img src="{picture}" style="width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:8px">' if picture else ''}
+            <div style="font-size:12px;opacity:.7;margin-top:6px">{label}</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
+                <b>{row["recipe"]}</b><img src="{ring(row["match"])}" width="44" height="44"></div>
+            <div style="font-size:14px;line-height:1.7">{reason(row)}</div>""")
         if button:
             st.button("See this recipe", key=f"see {row['recipe_id']}", on_click=show_dish, args=[row["recipe"]])
 
 
-st.set_page_config(page_title="RecipeManager", page_icon="🍳")
+def orbit(ingredients):
+    """The recipe as a picture. ingredients = [(name, importance, state, note)], most important first.
+    The dish is in the middle: the closer, bigger and thicker an ingredient, the more it matters."""
+    radius = lambda importance: 62 + 118 * (1 - importance)
+    parts = []
+    for level in ("Essential", "Supporting"):      # two dashed rings as a reference
+        parts.append(f'<circle cx="230" cy="200" r="{radius(TIERS[level])}" fill="none" stroke="{TEXT}" '
+                     f'stroke-opacity=".25" stroke-dasharray="3 5"/>')
+    parts.append(f'<text x="230" y="{195 - radius(0.85)}" text-anchor="middle" font-size="10.5" opacity=".7">ESSENTIAL</text>')
+    parts.append(f'<text x="230" y="{195 - radius(0.25)}" text-anchor="middle" font-size="10.5" opacity=".7">'
+                 f'OPTIONAL BEYOND HERE</text>')
+    for position, (name, importance, state, note) in enumerate(ingredients):
+        angle = 2 * math.pi * position / len(ingredients) - math.pi / 2 + 0.35
+        x, y = 230 + radius(importance) * math.cos(angle), 200 + radius(importance) * math.sin(angle)
+        size, side = 6 + 12 * importance, 1 if math.cos(angle) >= 0 else -1
+        parts.append(f"""
+            <line x1="230" y1="200" x2="{x}" y2="{y}" stroke="{COLORS[state]}" stroke-width="{1 + 6 * importance}"
+                  stroke-linecap="round" opacity=".55"/>
+            <circle cx="{x}" cy="{y}" r="{size}" fill="{COLORS[state]}"/>
+            <text x="{x + side * (size + 5)}" y="{y + 4}" text-anchor="{'start' if side == 1 else 'end'}"
+                  font-size="12" font-weight="500">{name}</text>""")
+    parts.append(f'<circle cx="230" cy="200" r="30" fill="{ACCENT}"/>'
+                 f'<text x="230" y="204" text-anchor="middle" font-size="12" font-weight="600" fill="#15131a">dish</text>')
+    return as_image(f'<svg viewBox="0 0 460 400" fill="{TEXT}">{"".join(parts)}</svg>')
+
+
+def importance_list(ingredients):
+    """The same ingredients as a list, grouped by importance level, with a bar for the importance"""
+    html, rest = "", ingredients
+    for level, minimum in TIERS.items():
+        group, rest = [i for i in rest if i[1] >= minimum], [i for i in rest if i[1] < minimum]
+        if group:
+            html += f'<div style="font-size:11.5px;letter-spacing:.07em;opacity:.7;margin-top:12px">{level.upper()}</div>'
+        for name, importance, state, note in group:
+            html += f"""<div style="display:flex;align-items:center;gap:8px;font-size:14px;margin-top:4px">
+                {dot(state)}<span style="width:8.5em">{name}</span>
+                <span style="flex:1;height:6px;border-radius:3px;background:{TRACK}">
+                    <span style="display:block;width:{importance:.0%};height:6px;border-radius:3px;background:{ACCENT}"></span></span>
+                <span style="width:8em;text-align:right;opacity:.7;font-size:13px">{note}</span></div>"""
+    return html
+
+
+st.set_page_config(page_title="RecipeManager", page_icon="🍳", layout="wide")
+st.html("<style>.block-container {max-width: 1100px}</style>")     # wide enough for 4 cards, not the full screen
 driver = connect()
 
 # ---------- Settings ----------
@@ -105,7 +176,7 @@ with st.sidebar:
 recipes = [r for r in all_recipes if not chosen_types or r["macro_category"] in chosen_types]
 
 # ---------- Pantry ----------
-st.title("What can I cook?")
+st.title("RecipeManager")
 st.caption("Salt, black pepper, oil, water and ice are assumed to be in your pantry.")
 
 if "pantry" not in st.session_state:
@@ -140,10 +211,12 @@ columns = ["recipe", "type", "match", "moved"] + (["taste"] if taste else []) + 
 # ---------- Tonight ----------
 def tonight():
     one_away = sum(1 for row in ranked if len(row["missing"]) == 1)
-    st.subheader(f"{cookable} recipes ready to cook, {one_away} one ingredient away")
+    ready = f"{cookable} recipes are ready to cook" if cookable else "Nothing is fully ready yet"
+    st.subheader(f"{ready}. {one_away} are one ingredient away.")
+    st.caption("Pick a recipe to see which ingredients carry it and which you can leave out.")
 
-    for start in (0, 3):
-        for column, row in zip(st.columns(3), ranked[start:start + 3]):
+    for start in (0, 4):
+        for column, row in zip(st.columns(4), ranked[start:start + 4]):
             with column:
                 card(row, button=True)
 
@@ -168,72 +241,40 @@ def tonight():
     row = ranked[names.index(st.selectbox("Recipe", names, key="dish"))]
     info, ingredients = recipe_details(driver, row["recipe_id"])
 
-    # "lard instead of butter (0.85)" -> {"butter": ("lard", "0.85")}
-    swaps = {}
-    for swap in row["swaps"]:
-        substitute, rest = swap.split(" instead of ")
-        ingredient, score = rest.rstrip(")").rsplit(" (", 1)
-        swaps[ingredient] = (substitute, score)
+    # "lard instead of butter (0.85)" -> {"butter": "lard"}
+    swaps = {swap.split(" instead of ")[1].rsplit(" (", 1)[0]: swap.split(" instead of ")[0] for swap in row["swaps"]}
 
-    status = {name: "✅ have" for name in row["have"]}
-    status |= {ingredient: f"🔁 use {substitute}" for ingredient, (substitute, _) in swaps.items()}
-    status |= {name: "❌ missing" for name in row["missing"]}
-
-    details = pd.DataFrame(ingredients)
-    details["status"] = [status.get(i, "staple" if s else "✅ have (optional)" if i in pantry else "optional")
-                         for i, s in zip(details["ingredient"], details["is_staple"])]
-    details["amount"] = [f"{q:g} {u}" if pd.notna(q) else u.replace("_", " ")
-                         for q, u in zip(details["quantity"], details["unit"])]
-
-    st.write(f"**{info['name']}** · {info['category']}" + (f" · {info['area']}" if info["area"] else ""))
-    st.dataframe(details[["ingredient", "amount", "importance", "status"]], hide_index=True,
-                 column_config={"importance": st.column_config.ProgressColumn("importance", min_value=0, max_value=1)})
-
-    # The recipe as a graph, straight from Neo4j. The recipe is in the middle and the ingredients around it:
-    # the closer, bigger and thicker, the more important the ingredient is for this recipe.
-    COLORS = {"have": "#0ca30c", "swap": "#fab219", "missing": "#d03b3b", "optional": "#c3c2b7"}
-    TIERS = ["optional", "supporting", "important", "essential"]    # importance 0-0.2, 0.3-0.5, 0.6-0.8, 0.9-1
-
-    graph = from_neo4j(recipe_graph(driver, row["recipe_id"], pantry))
-    nodes = {node.id: node for node in graph.nodes}
-    importance = {rel.target: rel.properties["importance"] for rel in graph.relationships
-                  if rel.properties["type"] == "CONTAINS"}
-    state = {}
-    for position, node_id in enumerate(sorted(importance, key=importance.get, reverse=True)):
-        node, weight = nodes[node_id], importance[node_id]
-        name = node.properties["name"]
-        state[node_id] = ("have" if name in pantry or node.properties["is_staple"] else "swap" if name in swaps
-                          else "missing" if name in row["missing"] else "optional")
-        angle = 2 * math.pi * position / len(importance) - math.pi / 2      # most important at the top, then clockwise
-        distance = 220 + 200 * (1 - weight)
-        node.x, node.y = distance * math.cos(angle), distance * math.sin(angle)
-        node.caption, node.caption_size, node.size, node.color = name, 3, 22 + 24 * weight, COLORS[state[node_id]]
-
-    for node in graph.nodes:
-        if "Recipe" in node.properties["labels"]:
-            node.caption, node.size, node.color, node.x, node.y = node.properties["name"], 62, "#2a4d8f", 0, 0
-        elif node.id not in importance:     # a substitute that is not in the recipe, placed by the first swap below
-            node.caption, node.caption_size, node.size, node.color = node.properties["name"], 3, 26, COLORS["have"]
-
-    for rel in graph.relationships:
-        rel.caption_size = 3
-        if rel.properties["type"] == "CONTAINS":
-            rel.caption = TIERS[round(importance[rel.target] * 10) // 3]
-            rel.width, rel.color = 1 + 9 * importance[rel.target], COLORS[state[rel.target]]
+    # every non-staple ingredient with its state, most important first (recipe_details sorts them)
+    shown = []
+    for i in ingredients:
+        name = i["ingredient"]
+        if i["is_staple"]:
+            continue
+        elif name in pantry:
+            shown.append((name, i["importance"], "have", "you have it"))
+        elif name in swaps:
+            shown.append((name, i["importance"], "swap", f"use {swaps[name]}"))
+        elif name in row["missing"]:
+            shown.append((name, i["importance"], "missing", "missing"))
         else:
-            ingredient, substitute = nodes[rel.source], nodes[rel.target]
-            if substitute.x is None:
-                substitute.x, substitute.y = ingredient.x * 1.6, ingredient.y * 1.6
-            rel.caption, rel.width, rel.color = "swap", 2, COLORS["swap"]
+            shown.append((name, i["importance"], "optional", "skip it"))
 
-    graph.set_legend(nodes={"You have it": COLORS["have"], "Swap from your pantry": COLORS["swap"],
-                            "Missing": COLORS["missing"], "Optional, you can skip it": COLORS["optional"]})
-    st.caption("The closer, bigger and thicker an ingredient, the more it matters for this recipe. "
-               "Grey ingredients can be left out. Drag and zoom to explore.")
-    st.iframe(graph.render(layout="free", height="560px", show_search_button=False, show_layout_button=False).data,
-              height=580)
+    with st.container(border=True):
+        left, right = st.columns([1.1, 1])
+        left.html(f'<img src="{orbit(shown)}" style="width:100%">')
+        left.html('<div style="font-size:13px;opacity:.8">' + " &nbsp; ".join(dot(state) + text for state, text in [
+            ("have", "you have it"), ("swap", "swap from your pantry"), ("missing", "missing"),
+            ("optional", "you can skip it")]) + "</div>")
+        right.markdown(f"**{info['name']}**")
+        right.caption(" · ".join(filter(None, [info["area"], info["category"], f"match {row['match']:.0%}"]))
+                      + ". The closer to the dish, the more the ingredient matters.")
+        right.html(importance_list(shown))
 
-    with st.expander("Instructions"):
+    with st.expander("Amounts and instructions"):
+        amounts = pd.DataFrame(ingredients)
+        amounts["amount"] = [f"{q:g} {u}" if pd.notna(q) else u.replace("_", " ")
+                             for q, u in zip(amounts["quantity"], amounts["unit"])]
+        st.dataframe(amounts[["ingredient", "amount"]], hide_index=True)
         st.write(info["instructions"])
         if info["source_url"]:
             st.write(f"[Original recipe]({info['source_url']})")

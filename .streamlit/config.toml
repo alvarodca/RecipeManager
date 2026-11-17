@@ -1,0 +1,10 @@
+# Look of the app: dark, with one purple accent
+[theme]
+base = "dark"
+primaryColor = "#c99fe8"
+backgroundColor = "#15131a"
+secondaryBackgroundColor = "#1f1c27"
+textColor = "#efedf3"
+borderColor = "#35313f"
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+headingFont = "Bricolage Grotesque:https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&display=swap"
