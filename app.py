@@ -219,18 +219,40 @@ def ring(match):
 def card(row, label="", button=False, on_open=show_dish, show_match=True):
     """A recipe as a card: picture, name, weighted match and the reason lines"""
     picture = photo(row["recipe_id"])
-    match = f'<img src="{ring(row["match"])}" width="44" height="44">' if show_match else ""
-    lines = f'<div style="font-size:14px;line-height:1.7">{reason(row)}</div>' if show_match else ""
+    match = f'<img src="{ring(row["match"])}" width="44" height="44" style="flex-shrink:0">' if show_match else ""
+    lines = f'<div style="font-size:14px;line-height:1.65">{reason(row)}</div>' if show_match else ""
+    tag = f'<div style="font-size:12px;opacity:.7;margin-bottom:2px">{label}</div>' if label else ""
+    body_height = "min-height:148px;" if show_match else "min-height:48px;"
+    liked = str(row["recipe_id"]) in st.session_state.liked_ids
+
     with st.container(border=True):
         st.html(f"""
             {f'<img src="{picture}" style="width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:8px">' if picture else ''}
-            <div style="font-size:12px;opacity:.7;margin-top:6px">{label}</div>
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
-                <b>{row["recipe"]}</b>{match}</div>
-            {lines}""")
+            <div style="margin-top:8px;{body_height}">
+                {tag}
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px">
+                    <b style="line-height:1.3">{row["recipe"]}</b>{match}
+                </div>
+                {lines}
+            </div>""")
         if button:
-            st.button("See this recipe", key=f"see {row['recipe_id']}", on_click=on_open, args=[row["recipe"]])
-
+            left, right = st.columns([3, 1.2], gap="small")
+            left.button(
+                "View",
+                key=f"see {row['recipe_id']}",
+                on_click=on_open,
+                args=[row["recipe"]],
+                width="stretch",
+            )
+            right.button(
+                "",
+                key=f"card_liked_{row['recipe_id']}" if liked else f"card_like_{row['recipe_id']}",
+                on_click=toggle_like,
+                args=[row["recipe_id"], row["recipe"]],
+                icon=":material/favorite:" if liked else ":material/favorite_border:",
+                help="Remove from my likes" if liked else "Save to my likes",
+                width="stretch",
+            )
 
 def orbit(ingredients):
     """The recipe as a picture. ingredients = [(name, importance, state, note)], most important first.
@@ -309,7 +331,9 @@ st.html("""<style>
         #recipe-details {scroll-margin-top: 5rem}
         iframe[title="Scroll to the recipe"] {height: 0 !important; border: 0; display: block}
         .st-key-likes_store {height: 0 !important; min-height: 0 !important; margin: 0; padding: 0; border: 0; overflow: hidden}
-    </style>""")     # wide enough for 4 cards, not the full screen
+        [class*="st-key-card_like"] button {padding-inline: 0}
+        [class*="st-key-card_liked_"] span[data-testid="stIconMaterial"] {color: #d03b3b}
+    </style>""")    # wide enough for 4 cards, not the full screen
 driver = connect()
 
 # ---------- Settings ----------
@@ -437,10 +461,6 @@ def recipe_row(recipe):
 
 def show_details(row):
     """One recipe in detail: like button, importance graph, amounts, photo and instructions"""
-    liked = str(row["recipe_id"]) in st.session_state.liked_ids
-    st.button("Remove from my likes" if liked else "Save to my likes",
-              key=f"like {row['recipe_id']}", on_click=toggle_like, args=[row["recipe_id"], row["recipe"]],
-              icon=":material/favorite:" if liked else ":material/favorite_border:")
     info, ingredients = recipe_details(driver, row["recipe_id"])
 
     # "lard instead of butter (0.85)" -> {"butter": "lard"}
