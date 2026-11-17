@@ -32,7 +32,8 @@ RECIPE_QUERY = '''
 UNWIND $rows AS row
 MERGE (r:Recipe {recipe_id: row.recipe_id})
 SET r.name = row.name, r.canonical_dish_name = row.canonical_dish_name,
-    r.instructions = row.instructions, r.source_url = row.source_url
+    r.instructions = row.instructions, r.source_url = row.source_url,
+    r.thumbnail = row.thumbnail
 WITH r, row
 MATCH (c:Category {name: row.category})
 MERGE (r)-[:IN_CATEGORY]->(c)

@@ -1,81 +1,655 @@
-import os
+"""What can I cook, what should I buy next, and what do I eat this week?
+
+Five pages in the top bar, one per question:
+  Cook Now      -> recipe cards, then one recipe in detail (importance graph)
+  Shop Smarter  -> best ingredient to buy and the 3-item shopping list
+  Meal Plan     -> 5-day meal plan
+  Liked Recipes -> the recipes saved in this browser
+  How It Works  -> cuisine profile of the pantry and the effect of the importance weights
+
+Run with: streamlit run app.py
+"""
+import base64
+import math
 from collections import Counter
+from pathlib import Path
 
 import pandas as pd
 import streamlit as st
-from dotenv import load_dotenv
-from supabase import create_client
 
-load_dotenv()
+from database.recommend import (STRICTNESS, best_next_ingredients, build_graph_context,
+                                check_recipe, count_cookable, get_driver, list_ingredients, load_recipes,
+                                meal_plan, rank_recipes, recipe_details, shopping_list, taste_scores, with_staples)
 
-ASSUMED_PANTRY = {'salt', 'black pepper', 'oil', 'water', 'ice'}
-PAGE_SIZE = 1000   # Supabase returns at most 1000 rows per request
+
+@st.cache_resource
+def connect():
+    return get_driver()
+
+@st.cache_resource
+def cached_graph_context(min_importance):
+    return build_graph_context(cached_recipes(min_importance))
+
+@st.cache_data
+def cached_recipes(min_importance):
+    return load_recipes(connect(), min_importance)
 
 
 @st.cache_data
-def load_table(name, order_by):
-    client = create_client(os.environ['SUPABASE_URL'], os.environ['SUPABASE_KEY'])
-    rows, start = [], 0
-    while True:
-        query = client.table(name).select('*')
-        for col in order_by:
-            query = query.order(col)
-        batch = query.range(start, start + PAGE_SIZE - 1).execute().data
-        rows += batch
-        if len(batch) < PAGE_SIZE:
-            return pd.DataFrame(rows)
-        start += PAGE_SIZE
+def cached_ingredients():
+    return list_ingredients(connect())
 
 
-recipes = load_table('recipes', ['recipe_id'])
-edges = load_table('recipe_ingredient_edges', ['recipe_id', 'standardized_ingredient'])
+# The radio keeps the STRICTNESS keys. Only the text the user sees changes.
+STRICTNESS_LABELS = {
+    "Every ingredient": "I need everything",
+    "Skip optional extras": "I'll skip garnishes",
+    "Main ingredients only": "Just the core ingredients",
+}
 
-# same cleaning as the notebook: drop staples, then recipes with 2 or fewer ingredients
-edges = edges[~edges['standardized_ingredient'].isin(ASSUMED_PANTRY)]
-recipe_ingredients = edges.groupby('recipe_id')['standardized_ingredient'].apply(set)
-recipe_ingredients = recipe_ingredients[recipe_ingredients.apply(len) > 2]
-recipe_name = recipes.set_index('recipe_id')['name']
-
-
-def recommend(pantry, max_missing=2):
-    rows = []
-    for recipe_id, needed in recipe_ingredients.items():
-        have = needed & pantry
-        missing = needed - pantry
-        if have and len(missing) <= max_missing:
-            rows.append({
-                'recipe': recipe_name[recipe_id],
-                'have': f"{len(have)} of {len(needed)}",
-                'missing': ', '.join(sorted(missing)),
-                'n_missing': len(missing),
-                'score': len(have) / len(needed),
-            })
-
-    ranked = pd.DataFrame(rows, columns=['recipe', 'have', 'missing', 'n_missing', 'score'])
-    ranked = ranked.sort_values(['n_missing', 'score'], ascending=[True, False]).reset_index(drop=True)
-
-    one_away = Counter(r['missing'] for _, r in ranked.iterrows() if r['n_missing'] == 1)
-    return ranked, one_away.most_common(3)
+STARTER_PANTRIES = {
+    "🧁 Baking basics": ["egg", "flour", "milk", "butter", "sugar", "baking powder", "vanilla"],
+    "🎒 Student kitchen": ["egg", "rice", "spaghetti", "onion", "garlic", "tomato", "cheese", "bread"],
+    "🥢 Stir-fry night": ["rice", "soy sauce", "ginger", "garlic", "scallion", "chicken", "bell pepper", "lime"],
+    "🫒 Mediterranean": ["tomato", "garlic", "onion", "lemon", "parsley", "potato", "bell pepper", "cumin"],
+    "🍳 Breakfast": ["egg", "milk", "butter", "bread", "bacon", "cheese"],
+    "🍝 Pasta night": ["spaghetti", "tomato", "garlic", "onion", "parmesan", "basil"],
+    "🍛 Curry": ["chicken", "onion", "garlic", "ginger", "cumin", "tomato", "rice", "yogurt", "cilantro"],
+    "🌮 Taco night": ["beef", "tortilla", "onion", "garlic", "cumin", "cilantro", "lime", "cheese", "tomato"],
+    "🍲 Soup": ["onion", "carrot", "potato", "chicken stock", "garlic", "thyme", "bay leaf"],
+    "🍰 Dessert": ["sugar", "butter", "egg", "flour", "vanilla", "cinnamon", "cream"],
+    "🦐 Shrimp dinner": ["shrimp", "garlic", "lemon", "butter", "rice", "parsley"],
+    "🥗 Salad": ["lettuce", "tomato", "cucumber", "onion", "lemon", "feta", "olive"],
+}
 
 
-st.title("RecipeManager")
-st.caption("I have x ingredients, what can I make with them?")
+@st.cache_data
+def thumbnails():
+    """TheMealDB picture URLs, stored on the recipes. recipe_id is their meal id."""
+    path = Path(__file__).resolve().parent / "data" / "recipes_canonical.parquet"
+    table = pd.read_parquet(path, columns=["recipe_id", "thumbnail"])
+    return dict(zip(table["recipe_id"].astype(int), table["thumbnail"]))
 
-all_ingredients = sorted(set().union(*recipe_ingredients))
-pantry = st.multiselect("What ingredients do you have?", all_ingredients)
 
+def photo(recipe_id):
+    url = thumbnails().get(int(recipe_id))
+    if not isinstance(url, str) or not url:
+        return None
+    return url if url.endswith("/medium") else url + "/medium"
+
+
+def write_pantry_url(pantry):
+    """Write ?p= only when it differs. Used from callbacks and from sync_pantry_url."""
+    pantry = list(pantry)
+    if st.query_params.get_all("p") == pantry:
+        return
+    if pantry:
+        st.query_params["p"] = pantry
+    elif "p" in st.query_params:
+        del st.query_params["p"]
+
+
+def set_pantry(items):
+    """Starter buttons set the pantry and the URL together.
+    Updating the URL here means the next run does not rewrite query params mid-script,
+    which used to abort the first pantry click before the recipes were drawn."""
+    known = set(cached_ingredients())
+    pantry = [item for item in items if item in known]
+    st.session_state.pantry = pantry
+    write_pantry_url(pantry)
+
+
+def sync_pantry_url(pantry):
+    """Keep ?p= in the address bar so a pantry survives refresh and can be shared."""
+    write_pantry_url(pantry)
+
+
+def add_to_pantry(ingredient):
+    pantry = st.session_state.pantry + [ingredient]
+    st.session_state.pantry = pantry
+    write_pantry_url(pantry)
+
+
+def unique_ids(ids):
+    """First occurrence wins, as strings. The sidebar and the recipe button both edit this order."""
+    seen, kept = set(), []
+    for recipe_id in ids:
+        recipe_id = str(recipe_id)
+        if recipe_id not in seen:
+            seen.add(recipe_id)
+            kept.append(recipe_id)
+    return kept
+
+
+def toggle_like(recipe_id, name):
+    """Same saved set as the sidebar. A click counts as loaded, so a late read cannot undo it."""
+    recipe_id = str(recipe_id)
+    saved = unique_ids(st.session_state.get("liked_ids", []))
+    names = list(st.session_state.get("liked", []))
+    if recipe_id in saved:
+        saved = [i for i in saved if i != recipe_id]
+        names = [n for n in names if n != name]
+    else:
+        saved = unique_ids(saved + [recipe_id])
+        if name not in names:
+            names.append(name)
+    st.session_state.likes_ready = True
+    st.session_state.liked_ids = saved
+    st.session_state.liked = names
+
+
+def show_dish(recipe):
+    st.session_state.dish = recipe
+    st.session_state.scroll_to_dish = True
+
+
+def show_liked(recipe):
+    st.session_state.liked_dish = recipe
+    st.session_state.scroll_to_dish = True
+
+
+def open_from_plan(recipe):
+    """The meal plan lives on another page, so show the recipe and go to Cook Now."""
+    st.session_state.dish = recipe
+    st.session_state.scroll_to_dish = True
+    st.switch_page(COOK_PAGE, query_params={"p": list(st.session_state.pantry)})
+
+
+def scroll_to_recipe():
+    """After a card button, move the page down to the recipe details. Once only."""
+    if not st.session_state.pop("scroll_to_dish", False):
+        return
+    st.iframe(
+        """
+        <script>
+          const go = () => {
+            const el = window.parent.document.getElementById("recipe-details");
+            if (el) el.scrollIntoView({behavior: "smooth", block: "start"});
+          };
+          go();
+          setTimeout(go, 400);
+        </script>
+        """,
+        height=1,
+        width="content",
+        alt="Scroll to the recipe",
+    )
+
+
+# Colours of an ingredient's state, and the importance levels shown in the recipe details
+COLORS = {"have": "#0ca30c", "swap": "#fab219", "missing": "#d03b3b", "optional": "#a39e93"}
+ACCENT, TEXT, TRACK = "#2a4d8f", "#2b2b2b", "#e4ddd0"     # same as .streamlit/config.toml
+TIERS = {"Essential": 0.85, "Important": 0.55, "Supporting": 0.25, "Optional": 0}    # minimum importance of each
+
+
+def as_image(svg):
+    """Streamlit removes <svg> from HTML, so a drawing is embedded as an image"""
+    svg = svg.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" ', 1)
+    return "data:image/svg+xml;base64," + base64.b64encode(svg.encode()).decode()
+
+
+def dot(state):
+    return (f'<span style="display:inline-block;width:9px;height:9px;border-radius:50%;'
+            f'background:{COLORS[state]};margin-right:6px"></span>')
+
+
+def reason(row):
+    """The lines of a card: what to buy, what to swap and how many ingredients can be left out"""
+    if len(row["missing"]) > 3:
+        lines = [dot("missing") + f"{len(row['missing'])} ingredients to buy"]
+    else:
+        lines = [dot("missing") + f"buy {name}" for name in row["missing"]] or [dot("have") + "ready to cook"]
+    lines += [dot("swap") + swap.rsplit(" (", 1)[0].replace(" instead of ", " for ") for swap in row["swaps"]]
+    if row["can_skip"]:
+        lines.append(dot("optional") + f"{row['can_skip']} you can skip")
+    return "<br>".join(lines)
+
+
+def ring(match):
+    """The weighted match as a small ring with the percentage inside"""
+    length = 2 * math.pi * 17
+    return as_image(f"""<svg width="44" height="44" viewBox="0 0 44 44">
+        <circle cx="22" cy="22" r="17" fill="none" stroke="{TRACK}" stroke-width="5"/>
+        <circle cx="22" cy="22" r="17" fill="none" stroke="{ACCENT}" stroke-width="5" stroke-linecap="round"
+                stroke-dasharray="{length * match} {length}" transform="rotate(-90 22 22)"/>
+        <text x="22" y="26" text-anchor="middle" font-size="11" font-weight="600" fill="{TEXT}">{round(match * 100)}</text>
+    </svg>""")
+
+
+def card(row, label="", button=False, on_open=show_dish, show_match=True):
+    """A recipe as a card: picture, name, weighted match and the reason lines"""
+    picture = photo(row["recipe_id"])
+    match = f'<img src="{ring(row["match"])}" width="44" height="44">' if show_match else ""
+    lines = f'<div style="font-size:14px;line-height:1.7">{reason(row)}</div>' if show_match else ""
+    with st.container(border=True):
+        st.html(f"""
+            {f'<img src="{picture}" style="width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:8px">' if picture else ''}
+            <div style="font-size:12px;opacity:.7;margin-top:6px">{label}</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
+                <b>{row["recipe"]}</b>{match}</div>
+            {lines}""")
+        if button:
+            st.button("See this recipe", key=f"see {row['recipe_id']}", on_click=on_open, args=[row["recipe"]])
+
+
+def orbit(ingredients):
+    """The recipe as a picture. ingredients = [(name, importance, state, note)], most important first.
+    The dish is in the middle: the closer, bigger and thicker an ingredient, the more it matters."""
+    radius = lambda importance: 62 + 118 * (1 - importance)
+    parts = []
+    for level in ("Essential", "Supporting"):      # two dashed rings as a reference
+        parts.append(f'<circle cx="230" cy="200" r="{radius(TIERS[level])}" fill="none" stroke="{TEXT}" '
+                     f'stroke-opacity=".25" stroke-dasharray="3 5"/>')
+    parts.append(f'<text x="230" y="{195 - radius(0.85)}" text-anchor="middle" font-size="10.5" opacity=".7">ESSENTIAL</text>')
+    parts.append(f'<text x="230" y="{195 - radius(0.25)}" text-anchor="middle" font-size="10.5" opacity=".7">'
+                 f'OPTIONAL BEYOND HERE</text>')
+    for position, (name, importance, state, note) in enumerate(ingredients):
+        angle = 2 * math.pi * position / len(ingredients) - math.pi / 2 + 0.35
+        x, y = 230 + radius(importance) * math.cos(angle), 200 + radius(importance) * math.sin(angle)
+        size, side = 6 + 12 * importance, 1 if math.cos(angle) >= 0 else -1
+        parts.append(f"""
+            <line x1="230" y1="200" x2="{x}" y2="{y}" stroke="{COLORS[state]}" stroke-width="{1 + 6 * importance}"
+                  stroke-linecap="round" opacity=".55"/>
+            <circle cx="{x}" cy="{y}" r="{size}" fill="{COLORS[state]}"/>
+            <text x="{x + side * (size + 5)}" y="{y + 4}" text-anchor="{'start' if side == 1 else 'end'}"
+                  font-size="12" font-weight="500">{name}</text>""")
+    parts.append(f'<circle cx="230" cy="200" r="30" fill="{ACCENT}"/>'
+                 f'<text x="230" y="204" text-anchor="middle" font-size="12" font-weight="600" fill="#fffdf8">dish</text>')
+    return as_image(f'<svg viewBox="0 0 460 400" fill="{TEXT}">{"".join(parts)}</svg>')
+
+
+def importance_list(ingredients):
+    """The same ingredients as a list, grouped by importance level, with a bar for the importance"""
+    html, rest = "", ingredients
+    for level, minimum in TIERS.items():
+        group, rest = [i for i in rest if i[1] >= minimum], [i for i in rest if i[1] < minimum]
+        if group:
+            html += f'<div style="font-size:11.5px;letter-spacing:.07em;opacity:.7;margin-top:12px">{level.upper()}</div>'
+        for name, importance, state, note in group:
+            html += f"""<div style="display:flex;align-items:center;gap:8px;font-size:14px;margin-top:4px">
+                {dot(state)}<span style="width:8.5em">{name}</span>
+                <span style="flex:1;height:6px;border-radius:3px;background:{TRACK}">
+                    <span style="display:block;width:{importance:.0%};height:6px;border-radius:3px;background:{ACCENT}"></span></span>
+                <span style="width:8em;text-align:right;opacity:.7;font-size:13px">{note}</span></div>"""
+    return html
+
+
+# Registered once. The sidebar mounts it; likes stay in this browser, not in the URL.
+# setStateValue only runs once: calling it on every remount queued a rerun that ate the
+# first starter-pantry click (the pantry filled only after a second click).
+_likes_store = st.components.v2.component(
+    "likes_store",
+    js="""
+    export default function(component) {
+      const { data, setStateValue } = component;
+      const key = "liked_recipes";
+      if (!window.__likedRecipesRead) {
+        window.__likedRecipesRead = true;
+        let stored = [];
+        try {
+          const parsed = JSON.parse(localStorage.getItem(key) || "[]");
+          if (Array.isArray(parsed)) stored = parsed.map(String);
+        } catch (e) {
+          stored = [];
+        }
+        setStateValue("stored", stored);
+      }
+      if (data && data.write) {
+        const next = JSON.stringify(data.ids || []);
+        if (localStorage.getItem(key) !== next) localStorage.setItem(key, next);
+      }
+    }
+    """,
+)
+
+
+st.set_page_config(page_title="What can I cook?", page_icon="🍳", layout="wide")
+st.html("""<style>
+        .block-container {max-width: 1100px}
+        #recipe-details {scroll-margin-top: 5rem}
+        iframe[title="Scroll to the recipe"] {height: 0 !important; border: 0; display: block}
+        .st-key-likes_store {height: 0 !important; min-height: 0 !important; margin: 0; padding: 0; border: 0; overflow: hidden}
+    </style>""")     # wide enough for 4 cards, not the full screen
+driver = connect()
+
+# ---------- Settings ----------
+with st.sidebar:
+    st.header("Settings")
+    strictness = st.radio("How strict?", list(STRICTNESS), index=1, format_func=STRICTNESS_LABELS.get,
+                          help="Based on how important each ingredient is to its recipe, from 0 to 1. "
+                               "A looser setting treats garnishes as optional.")
+    use_subs = st.toggle("Allow substitutes", value=True, help="For example lard instead of butter")
+    max_missing = st.slider("Allow up to this many missing ingredients", 0, 3, 2)
+
+    all_recipes = cached_recipes(STRICTNESS[strictness])
+    sub_context = cached_graph_context(STRICTNESS[strictness])
+    types = sorted({r["macro_category"] for r in all_recipes if r["macro_category"]})
+    chosen_types = st.multiselect("Recipe types", types, placeholder="All types")
+
+    recipe_ids = {r["recipe"]: r["recipe_id"] for r in all_recipes}
+    name_by_id = {str(recipe_id): name for name, recipe_id in recipe_ids.items()}
+    if "liked_ids" not in st.session_state:
+        st.session_state.liked_ids = []
+    if "likes_ready" not in st.session_state:
+        st.session_state.likes_ready = False
+
+    # stored is None until the browser answers. Writing before that would save [] over real likes.
+    likes_state = _likes_store(
+        data={"write": st.session_state.likes_ready, "ids": list(st.session_state.liked_ids)},
+        key="likes_store", height=1, width="content", on_stored_change=lambda: None)
+    if not st.session_state.likes_ready:
+        stored = likes_state.get("stored")
+        if isinstance(stored, list):
+            st.session_state.liked_ids = unique_ids(stored)
+            st.session_state.likes_ready = True
+
+    def on_liked_change():
+        # Ids missing from recipe_ids were hidden by a stricter setting. Keep them.
+        st.session_state.likes_ready = True
+        visible = {str(recipe_id) for recipe_id in recipe_ids.values()}
+        selected = [str(recipe_ids[name]) for name in st.session_state.liked if name in recipe_ids]
+        chosen = set(selected)
+        kept = [i for i in st.session_state.liked_ids if i not in visible or i in chosen]
+        st.session_state.liked_ids = unique_ids(kept + selected)
+
+    # Set the widget value before it is created. Hidden likes are not options, so they stay out of it.
+    if st.session_state.likes_ready:
+        visible_names = [name_by_id[i] for i in st.session_state.liked_ids if i in name_by_id]
+        if st.session_state.get("liked") != visible_names:
+            st.session_state.liked = visible_names
+    elif "liked" in st.session_state:
+        still_there = [name for name in st.session_state.liked if name in recipe_ids]
+        if still_there != list(st.session_state.liked):
+            st.session_state.liked = still_there
+
+    st.multiselect("Recipes you like", list(recipe_ids), key="liked", placeholder="Optional", select_all=False,
+                   on_change=on_liked_change,
+                   help="Recipes close to these rank higher and count more when choosing what to buy")
+    hidden = sum(i not in name_by_id for i in st.session_state.liked_ids)
+    if hidden == 1:
+        st.caption("1 liked recipe is hidden by this setting.")
+    elif hidden:
+        st.caption(f"{hidden} liked recipes are hidden by this setting.")
+    id_by_str = {str(recipe_id): recipe_id for recipe_id in recipe_ids.values()}
+    taste = taste_scores(sub_context, [id_by_str[i] for i in st.session_state.liked_ids if i in id_by_str])
+
+recipes = [r for r in all_recipes if not chosen_types or r["macro_category"] in chosen_types]
+
+# ---------- Pantry ----------
+st.title("What can I cook?")
+st.caption("Salt, black pepper, oil, water and ice are assumed to be in your pantry.")
+
+if "pantry" not in st.session_state:
+    known = set(cached_ingredients())
+    st.session_state.pantry = [item for item in st.query_params.get_all("p") if item in known]
+pantry = st.multiselect("Your ingredients", cached_ingredients(), key="pantry", select_all=False)
+
+with st.container(horizontal=True, gap="xsmall"):
+    for name, items in STARTER_PANTRIES.items():
+        st.button(name, on_click=set_pantry, args=[items])
+    st.button("Clear", on_click=set_pantry, args=[[]])
+sync_pantry_url(pantry)
+
+# ---------- Everything is calculated once, the pages only show it ----------
+# The pages are built on every run, also with an empty pantry. Stopping before st.navigation
+# left the first pantry click without pages, so it showed no recipes.
+cookable, ranked, best, steps, plan = 0, [], [], [], []
 if pantry:
-    ranked, buy_one_more = recommend(set(pantry))
+    cookable = count_cookable(recipes, pantry, use_subs)
+    ranked = rank_recipes(recipes, pantry, use_subs, max_missing, sub_context=sub_context, taste=taste)
+    best = best_next_ingredients(recipes, pantry, use_subs, top_n=5, taste=taste, sub_context=sub_context)
+    steps = shopping_list(recipes, pantry, use_subs, k=3, taste=taste, sub_context=sub_context)
+    plan = meal_plan(recipes, pantry, use_subs, max_missing, sub_context, taste)
+    with st.sidebar:
+        st.caption(f"{len(ranked)} recipes match these settings.")
 
-    if buy_one_more:
-        ingredient, n = buy_one_more[0]
-        st.metric("Buy one more ingredient", ingredient, f"completes {n} more recipes")
+table, columns = pd.DataFrame(), []
+if ranked:
+    # where each recipe would be if every ingredient counted the same (the ranking before the weights)
+    plain_order = sorted(ranked, key=lambda r: (len(r["missing"]), -r["plain_match"], r["recipe"]))
+    plain_position = {r["recipe_id"]: position for position, r in enumerate(plain_order)}
 
-    st.subheader(f"{len(ranked)} recipes you can (almost) make")
-    st.dataframe(ranked.drop(columns='n_missing'), hide_index=True,
-                 column_config={'score': st.column_config.ProgressColumn('match', min_value=0, max_value=1)})
-else:
-    st.info("Pick some ingredients to see recipes.")
+    table = pd.DataFrame(ranked)
+    table["moved"] = [plain_position[recipe_id] - position for position, recipe_id in enumerate(table["recipe_id"])]
+    table["missing"] = table["missing"].str.join(", ")
+    table["swaps"] = table["swaps"].str.join(", ")
+    columns = ["recipe", "type", "match", "moved"] + (["taste"] if taste else []) + ["missing", "swaps"]
 
-st.subheader("Most common ingredients")
-st.bar_chart(edges['standardized_ingredient'].value_counts().head(15), horizontal=True)
+
+def nothing_to_show():
+    """The pages that need a pantry say what is missing instead of being blank"""
+    if not pantry:
+        st.info("Pick your ingredients, or start from one of the pantries above.")
+        return True
+    if not ranked:
+        st.write("No recipes match. Try adding ingredients, allowing substitutes or a less strict setting.")
+        return True
+    return False
+
+
+def recipe_row(recipe):
+    """The same fields as a rank_recipes row, for a recipe that may not be in the ranking"""
+    have, swaps, missing, match = check_recipe(recipe, with_staples(pantry), use_subs, sub_context)
+    return {"recipe_id": recipe["recipe_id"], "recipe": recipe["recipe"], "type": recipe["macro_category"],
+            "area": recipe["area"], "match": match, "have": have, "swaps": swaps, "missing": missing,
+            "can_skip": len(recipe["ingredients"]) - len(have) - len(swaps) - len(missing)}
+
+
+def show_details(row):
+    """One recipe in detail: like button, importance graph, amounts, photo and instructions"""
+    liked = str(row["recipe_id"]) in st.session_state.liked_ids
+    st.button("Remove from my likes" if liked else "Save to my likes",
+              key=f"like {row['recipe_id']}", on_click=toggle_like, args=[row["recipe_id"], row["recipe"]],
+              icon=":material/favorite:" if liked else ":material/favorite_border:")
+    info, ingredients = recipe_details(driver, row["recipe_id"])
+
+    # "lard instead of butter (0.85)" -> {"butter": "lard"}
+    swaps = {swap.split(" instead of ")[1].rsplit(" (", 1)[0]: swap.split(" instead of ")[0] for swap in row["swaps"]}
+
+    # every non-staple ingredient with its state, most important first (recipe_details sorts them)
+    shown = []
+    for i in ingredients:
+        name = i["ingredient"]
+        if i["is_staple"]:
+            continue
+        elif name in pantry:
+            shown.append((name, i["importance"], "have", "you have it"))
+        elif name in swaps:
+            shown.append((name, i["importance"], "swap", f"use {swaps[name]}"))
+        elif name in row["missing"]:
+            shown.append((name, i["importance"], "missing", "missing"))
+        else:
+            shown.append((name, i["importance"], "optional", "skip it"))
+
+    with st.container(border=True):
+        left, right = st.columns([1.1, 1])
+        left.html(f'<img src="{orbit(shown)}" style="width:100%">')
+        left.html('<div style="font-size:13px;opacity:.8">' + " &nbsp; ".join(dot(state) + text for state, text in [
+            ("have", "you have it"), ("swap", "swap from your pantry"), ("missing", "missing"),
+            ("optional", "you can skip it")]) + "</div>")
+        right.markdown(f"**{info['name']}**")
+        right.caption(" · ".join(filter(None, [info["area"], info["category"], f"match {row['match']:.0%}"]))
+                      + ". The closer to the dish, the more the ingredient matters.")
+        right.html(importance_list(shown))
+
+    with st.expander("Amounts and instructions", expanded=True):
+        amounts = pd.DataFrame(ingredients)
+        amounts["amount"] = [f"{q:g} {u}" if pd.notna(q) else u.replace("_", " ")
+                             for q, u in zip(amounts["quantity"], amounts["unit"])]
+        picture = photo(row["recipe_id"])
+        if picture and picture.endswith("/medium"):
+            picture = picture.removesuffix("/medium")
+        if picture:
+            shot, sheet = st.columns([1, 1.4])
+            shot.image(picture, width="stretch")
+            sheet.dataframe(amounts[["ingredient", "amount"]], hide_index=True)
+        else:
+            st.dataframe(amounts[["ingredient", "amount"]], hide_index=True)
+        st.write(info["instructions"])
+        if info["source_url"]:
+            st.write(f"[Original recipe]({info['source_url']})")
+    scroll_to_recipe()
+
+# ---------- Tonight ----------
+def tonight():
+    if nothing_to_show():
+        return
+    one_away = sum(1 for row in ranked if len(row["missing"]) == 1)
+    ready = f"{cookable} recipes are ready to cook" if cookable else "Nothing is fully ready yet"
+    st.subheader(f"{ready}. {one_away} are one ingredient away.")
+    st.caption("Pick a recipe to see which ingredients carry it and which you can leave out.")
+
+    for start in (0, 4):
+        for column, row in zip(st.columns(4), ranked[start:start + 4]):
+            with column:
+                card(row, button=True)
+
+    with st.expander(f"All {len(ranked)} recipes you can cook or almost cook"):
+        st.dataframe(table[columns], hide_index=True,
+                     column_config={"match": st.column_config.ProgressColumn(
+                                        "match", min_value=0, max_value=1,
+                                        help="Share of the recipe you have, weighted by ingredient importance"),
+                                    "moved": st.column_config.NumberColumn(
+                                        "moved", format="%+d",
+                                        help="Positions gained (+) or lost (-) compared with a ranking where every "
+                                             "ingredient counts the same. This is the effect of the weights"),
+                                    "taste": st.column_config.ProgressColumn(
+                                        "taste", min_value=0, max_value=1,
+                                        help="How close it is to the recipes you like")})
+
+    # ----- One recipe in detail -----
+    st.html('<div id="recipe-details"></div>')
+    st.subheader("Recipe details")
+    names = [r["recipe"] for r in ranked]
+    if st.session_state.get("dish") not in names:
+        st.session_state.dish = names[0]
+    show_details(ranked[names.index(st.selectbox("Recipe", names, key="dish"))])
+
+# ---------- Next shop ----------
+def shop():
+    if nothing_to_show():
+        return
+    col1, col2 = st.columns(2)
+    col1.metric("Recipes you can cook now", cookable)
+    if steps:
+        col2.metric("After buying 3 more ingredients", steps[-1]["cookable_total"],
+                    f"+{steps[-1]['cookable_total'] - cookable}")
+
+    if best:
+        top = best[0]
+        if top["completes"] > 0:
+            st.subheader(f"Buy {top['ingredient']} and {top['completes']} new recipes open up")
+            st.caption("It is the only thing missing from each of them.")
+            for column, name in zip(st.columns(4), top["unlocked"]):
+                if photo(recipe_ids[name]):
+                    column.image(photo(recipe_ids[name]), width="stretch")
+                column.caption(name)
+        else:
+            st.subheader(f"Buy {top['ingredient']}")
+            st.caption(f"It does not complete a recipe on its own, but it leaves {top['nearly']} recipes "
+                       f"one ingredient away.")
+        st.button(f"Add {top['ingredient']} to my pantry", on_click=add_to_pantry, args=[top["ingredient"]])
+
+        st.markdown("**Other good options**")
+        st.dataframe(pd.DataFrame(best)[["ingredient", "value", "completes", "nearly"]], hide_index=True,
+                     column_config={"value": st.column_config.Column(
+                                        "value", help="What the ranking uses: the recipes it unlocks, weighted by "
+                                                      "size, how close they are to your likes and variety"),
+                                    "completes": "recipes completed",
+                                    "nearly": st.column_config.Column("recipes 1 step away",
+                                                                      help="Recipes left missing only one ingredient")})
+    else:
+        st.write("No ingredient brings a new recipe within reach.")
+
+    if steps:
+        st.markdown("**Shopping list (top 3)**")
+        st.dataframe(pd.DataFrame(steps)[["step", "ingredient", "completes", "cookable_total"]], hide_index=True,
+                     column_config={"completes": "new recipes",
+                                    "cookable_total": st.column_config.ProgressColumn(
+                                        "recipes you can cook", format="%d", min_value=0,
+                                        max_value=steps[-1]["cookable_total"])})
+        st.caption("Greedy: each step buys the best ingredient given what you already have.")
+
+# ---------- This week ----------
+def week():
+    if nothing_to_show():
+        return
+    if plan:
+        to_buy = sorted({ingredient for day in plan for ingredient in day["missing"]})
+        st.subheader(f"{len(plan)} dinners from your pantry, {len(to_buy)} things to buy")
+        for column, day in zip(st.columns(len(plan)), plan):
+            with column:
+                card(day, label=f"Day {day['day']}", button=True, on_open=open_from_plan)
+        st.write(f"**Shopping for the week:** {', '.join(to_buy) or 'nothing'}")
+        st.caption("Main dishes only. Each day takes the best match that is not too similar to the days before. "
+                   "What you buy for one day counts as available for the next ones.")
+    else:
+        st.write("No main dishes match. Try adding ingredients or showing recipes that miss more.")
+
+# ---------- Liked recipes ----------
+def liked():
+    liked_ids = st.session_state.get("liked_ids", [])
+    by_id = {str(recipe["recipe_id"]): recipe for recipe in all_recipes}
+    rows = [recipe_row(by_id[recipe_id]) for recipe_id in liked_ids if recipe_id in by_id]
+    missing = sum(recipe_id not in by_id for recipe_id in liked_ids)
+
+    if not liked_ids:
+        st.info("Save recipes with Save to my likes, or pick them under Recipes you like.")
+        return
+    if not rows:
+        st.info("Your liked recipes are hidden by the current settings.")
+        return
+
+    label = f"{len(rows)} liked recipes"
+    if missing:
+        label += f" ({missing} hidden by this setting)"
+    st.subheader(label)
+    st.caption("Match against your pantry when you have one. Otherwise just the recipes you saved.")
+
+    for start in range(0, len(rows), 4):
+        for column, row in zip(st.columns(4), rows[start:start + 4]):
+            with column:
+                card(row, button=True, on_open=show_liked, show_match=bool(pantry))
+
+    st.html('<div id="recipe-details"></div>')
+    st.subheader("Recipe details")
+    names = [row["recipe"] for row in rows]
+    if st.session_state.get("liked_dish") not in names:
+        st.session_state.liked_dish = names[0]
+    show_details(rows[names.index(st.selectbox("Recipe", names, key="liked_dish"))])
+
+# ---------- My kitchen ----------
+def kitchen():
+    if not ranked:
+        st.info("Pick your ingredients to see how your pantry leans and why the weights matter.")
+        return
+
+    # Cuisine profile: every recipe within reach adds its match to its area
+    areas = Counter()
+    for row in ranked:
+        if row["area"]:
+            areas[row["area"]] += row["match"]
+    if areas:
+        st.subheader(f"Your kitchen leans {areas.most_common(1)[0][0]}")
+        st.bar_chart(pd.DataFrame(areas.most_common(6), columns=["cuisine", "score"]), x="cuisine", y="score",
+                     horizontal=True, sort=False)
+        st.caption("Score = sum of the match of the recipes within reach, by cuisine.")
+
+    st.subheader("Why the weights matter")
+    st.dataframe(table[["recipe", "plain_match", "match", "moved"]].head(10), hide_index=True,
+                 column_config={"plain_match": st.column_config.ProgressColumn("counting", min_value=0, max_value=1),
+                                "match": st.column_config.ProgressColumn("weighted", min_value=0, max_value=1),
+                                "moved": st.column_config.NumberColumn("positions moved", format="%+d")})
+    st.caption("Counting treats every ingredient the same, which is what pantry apps do. "
+               "Weighted uses the importance of each ingredient in the recipe.")
+
+
+# ---------- The five pages go in the header ----------
+COOK_PAGE = st.Page(tonight, title="Cook Now", icon=":material/skillet:", default=True)
+st.navigation([
+    COOK_PAGE,
+    st.Page(shop, title="Shop Smarter", icon=":material/shopping_cart:"),
+    st.Page(week, title="Meal Plan", icon=":material/calendar_month:"),
+    st.Page(liked, title="Liked Recipes", icon=":material/favorite:"),
+    st.Page(kitchen, title="How It Works", icon=":material/insights:"),
+], position="top").run()
