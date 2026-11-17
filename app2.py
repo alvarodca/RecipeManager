@@ -1,19 +1,19 @@
 """What can I cook, what should I buy next, and what do I eat this week?
 
 Four pages in the top bar, one per question:
-  Tonight    -> recipe cards, then one recipe in detail (importance graph)
-  Next shop  -> best ingredient to buy and the 3-item shopping list
-  This week  -> 5-day meal plan
-  My kitchen -> cuisine profile of the pantry and the effect of the importance weights
+  Cook Now     -> recipe cards, then one recipe in detail (importance graph)
+  Shop Smarter -> best ingredient to buy and the 3-item shopping list
+  Meal Plan    -> 5-day meal plan
+  How It Works -> cuisine profile of the pantry and the effect of the importance weights
 
 Run with: streamlit run app2.py
 """
 import base64
 import math
 from collections import Counter
+from pathlib import Path
 
 import pandas as pd
-import requests
 import streamlit as st
 
 from database.recommend import (STRICTNESS, best_next_ingredients, build_graph_context,
@@ -39,15 +39,58 @@ def cached_ingredients():
     return list_ingredients(connect())
 
 
+# The radio keeps the STRICTNESS keys. Only the text the user sees changes.
+STRICTNESS_LABELS = {
+    "Every ingredient": "I need everything",
+    "Skip optional extras": "I'll skip garnishes",
+    "Main ingredients only": "Just the core ingredients",
+}
+
+STARTER_PANTRIES = {
+    "🧁 Baking basics": ["egg", "flour", "milk", "butter", "sugar", "baking powder", "vanilla"],
+    "🎒 Student kitchen": ["egg", "rice", "spaghetti", "onion", "garlic", "tomato", "cheese", "bread"],
+    "🥢 Stir-fry night": ["rice", "soy sauce", "ginger", "garlic", "scallion", "chicken", "bell pepper", "lime"],
+    "🫒 Mediterranean": ["tomato", "garlic", "onion", "lemon", "parsley", "potato", "bell pepper", "cumin"],
+    "🍳 Breakfast": ["egg", "milk", "butter", "bread", "bacon", "cheese"],
+    "🍝 Pasta night": ["spaghetti", "tomato", "garlic", "onion", "parmesan", "basil"],
+    "🍛 Curry": ["chicken", "onion", "garlic", "ginger", "cumin", "tomato", "rice", "yogurt", "cilantro"],
+    "🌮 Taco night": ["beef", "tortilla", "onion", "garlic", "cumin", "cilantro", "lime", "cheese", "tomato"],
+    "🍲 Soup": ["onion", "carrot", "potato", "chicken stock", "garlic", "thyme", "bay leaf"],
+    "🍰 Dessert": ["sugar", "butter", "egg", "flour", "vanilla", "cinnamon", "cream"],
+    "🦐 Shrimp dinner": ["shrimp", "garlic", "lemon", "butter", "rice", "parsley"],
+    "🥗 Salad": ["lettuce", "tomato", "cucumber", "onion", "lemon", "feta", "olive"],
+}
+
+
 @st.cache_data
+def thumbnails():
+    """TheMealDB picture URLs, stored on the recipes. recipe_id is their meal id."""
+    path = Path(__file__).resolve().parent / "data" / "recipes_canonical.parquet"
+    table = pd.read_parquet(path, columns=["recipe_id", "thumbnail"])
+    return dict(zip(table["recipe_id"].astype(int), table["thumbnail"]))
+
+
 def photo(recipe_id):
-    """Picture of a recipe from TheMealDB (our recipe_id is their meal id). None if it cannot be loaded"""
-    try:
-        meals = requests.get("https://www.themealdb.com/api/json/v1/1/lookup.php",
-                             params={"i": recipe_id}, timeout=10).json()["meals"]
-        return meals[0]["strMealThumb"] + "/medium"
-    except Exception:
+    url = thumbnails().get(int(recipe_id))
+    if not isinstance(url, str) or not url:
         return None
+    return url if url.endswith("/medium") else url + "/medium"
+
+
+def set_pantry(items):
+    known = set(cached_ingredients())
+    st.session_state.pantry = [item for item in items if item in known]
+
+
+def sync_pantry_url(pantry):
+    """Keep ?p= in the address bar so a pantry survives refresh and can be shared."""
+    current = st.query_params.get_all("p")
+    if current == list(pantry):
+        return
+    if pantry:
+        st.query_params["p"] = list(pantry)
+    elif "p" in st.query_params:
+        del st.query_params["p"]
 
 
 def add_to_pantry(ingredient):
@@ -56,11 +99,40 @@ def add_to_pantry(ingredient):
 
 def show_dish(recipe):
     st.session_state.dish = recipe
+    st.session_state.scroll_to_dish = True
+
+
+def open_from_plan(recipe):
+    """The meal plan lives on another page, so show the recipe and go to Cook Now."""
+    st.session_state.dish = recipe
+    st.session_state.scroll_to_dish = True
+    st.switch_page(COOK_PAGE, query_params={"p": list(st.session_state.pantry)})
+
+
+def scroll_to_recipe():
+    """After a card button, move the page down to the recipe details. Once only."""
+    if not st.session_state.pop("scroll_to_dish", False):
+        return
+    st.iframe(
+        """
+        <script>
+          const go = () => {
+            const el = window.parent.document.getElementById("recipe-details");
+            if (el) el.scrollIntoView({behavior: "smooth", block: "start"});
+          };
+          go();
+          setTimeout(go, 400);
+        </script>
+        """,
+        height=1,
+        width="content",
+        alt="Scroll to the recipe",
+    )
 
 
 # Colours of an ingredient's state, and the importance levels shown in the recipe details
-COLORS = {"have": "#0ca30c", "swap": "#fab219", "missing": "#d03b3b", "optional": "#8a8597"}
-ACCENT, TEXT, TRACK = "#c99fe8", "#efedf3", "#35313f"     # same as .streamlit/config.toml
+COLORS = {"have": "#0ca30c", "swap": "#fab219", "missing": "#d03b3b", "optional": "#a39e93"}
+ACCENT, TEXT, TRACK = "#2a4d8f", "#2b2b2b", "#e4ddd0"     # same as .streamlit/config.toml
 TIERS = {"Essential": 0.85, "Important": 0.55, "Supporting": 0.25, "Optional": 0}    # minimum importance of each
 
 
@@ -95,7 +167,7 @@ def ring(match):
     </svg>""")
 
 
-def card(row, label="", button=False):
+def card(row, label="", button=False, on_open=show_dish):
     """A recipe as a card: picture, name, weighted match and the reason lines"""
     picture = photo(row["recipe_id"])
     with st.container(border=True):
@@ -106,7 +178,7 @@ def card(row, label="", button=False):
                 <b>{row["recipe"]}</b><img src="{ring(row["match"])}" width="44" height="44"></div>
             <div style="font-size:14px;line-height:1.7">{reason(row)}</div>""")
         if button:
-            st.button("See this recipe", key=f"see {row['recipe_id']}", on_click=show_dish, args=[row["recipe"]])
+            st.button("See this recipe", key=f"see {row['recipe_id']}", on_click=on_open, args=[row["recipe"]])
 
 
 def orbit(ingredients):
@@ -131,7 +203,7 @@ def orbit(ingredients):
             <text x="{x + side * (size + 5)}" y="{y + 4}" text-anchor="{'start' if side == 1 else 'end'}"
                   font-size="12" font-weight="500">{name}</text>""")
     parts.append(f'<circle cx="230" cy="200" r="30" fill="{ACCENT}"/>'
-                 f'<text x="230" y="204" text-anchor="middle" font-size="12" font-weight="600" fill="#15131a">dish</text>')
+                 f'<text x="230" y="204" text-anchor="middle" font-size="12" font-weight="600" fill="#fffdf8">dish</text>')
     return as_image(f'<svg viewBox="0 0 460 400" fill="{TEXT}">{"".join(parts)}</svg>')
 
 
@@ -151,17 +223,22 @@ def importance_list(ingredients):
     return html
 
 
-st.set_page_config(page_title="RecipeManager", page_icon="🍳", layout="wide")
-st.html("<style>.block-container {max-width: 1100px}</style>")     # wide enough for 4 cards, not the full screen
+st.set_page_config(page_title="What can I cook?", page_icon="🍳", layout="wide")
+st.html("""<style>
+        .block-container {max-width: 1100px}
+        #recipe-details {scroll-margin-top: 5rem}
+        iframe[title="Scroll to the recipe"] {height: 0 !important; border: 0; display: block}
+    </style>""")     # wide enough for 4 cards, not the full screen
 driver = connect()
 
 # ---------- Settings ----------
 with st.sidebar:
     st.header("Settings")
-    strictness = st.radio("Which ingredients must you have?", list(STRICTNESS), index=1,
-                          help="Based on how important each ingredient is to its recipe (0 to 1)")
+    strictness = st.radio("How strict?", list(STRICTNESS), index=1, format_func=STRICTNESS_LABELS.get,
+                          help="Based on how important each ingredient is to its recipe, from 0 to 1. "
+                               "A looser setting treats garnishes as optional.")
     use_subs = st.toggle("Allow substitutes", value=True, help="For example lard instead of butter")
-    max_missing = st.slider("Show recipes missing up to", 0, 3, 2)
+    max_missing = st.slider("Allow up to this many missing ingredients", 0, 3, 2)
 
     all_recipes = cached_recipes(STRICTNESS[strictness])
     sub_context = cached_graph_context(STRICTNESS[strictness])
@@ -169,22 +246,29 @@ with st.sidebar:
     chosen_types = st.multiselect("Recipe types", types, placeholder="All types")
 
     recipe_ids = {r["recipe"]: r["recipe_id"] for r in all_recipes}
-    liked = st.multiselect("Recipes you like", list(recipe_ids), placeholder="Optional",
+    liked = st.multiselect("Recipes you like", list(recipe_ids), placeholder="Optional", select_all=False,
                            help="Recipes close to these rank higher and count more when choosing what to buy")
     taste = taste_scores(sub_context, [recipe_ids[name] for name in liked])
 
 recipes = [r for r in all_recipes if not chosen_types or r["macro_category"] in chosen_types]
 
 # ---------- Pantry ----------
-st.title("RecipeManager")
+st.title("What can I cook?")
 st.caption("Salt, black pepper, oil, water and ice are assumed to be in your pantry.")
 
 if "pantry" not in st.session_state:
-    st.session_state.pantry = []
-pantry = st.multiselect("Your ingredients", cached_ingredients(), key="pantry")
+    known = set(cached_ingredients())
+    st.session_state.pantry = [item for item in st.query_params.get_all("p") if item in known]
+pantry = st.multiselect("Your ingredients", cached_ingredients(), key="pantry", select_all=False)
+
+with st.container(horizontal=True, gap="xsmall"):
+    for name, items in STARTER_PANTRIES.items():
+        st.button(name, on_click=set_pantry, args=[items])
+    st.button("Clear", on_click=set_pantry, args=[[]])
+sync_pantry_url(pantry)
 
 if not pantry:
-    st.info("Pick some ingredients to start.")
+    st.info("Pick your ingredients, or start from one of the pantries above.")
     st.stop()
 
 # ---------- Everything is calculated once, the pages only show it ----------
@@ -193,6 +277,9 @@ ranked = rank_recipes(recipes, pantry, use_subs, max_missing, sub_context=sub_co
 best = best_next_ingredients(recipes, pantry, use_subs, top_n=5, taste=taste, sub_context=sub_context)
 steps = shopping_list(recipes, pantry, use_subs, k=3, taste=taste, sub_context=sub_context)
 plan = meal_plan(recipes, pantry, use_subs, max_missing, sub_context, taste)
+
+with st.sidebar:
+    st.caption(f"{len(ranked)} recipes match these settings.")
 
 if not ranked:
     st.write("No recipes match. Try adding ingredients, allowing substitutes or a less strict setting.")
@@ -234,6 +321,7 @@ def tonight():
                                         help="How close it is to the recipes you like")})
 
     # ----- One recipe in detail -----
+    st.html('<div id="recipe-details"></div>')
     st.subheader("Recipe details")
     names = [r["recipe"] for r in ranked]
     if st.session_state.get("dish") not in names:
@@ -270,14 +358,23 @@ def tonight():
                       + ". The closer to the dish, the more the ingredient matters.")
         right.html(importance_list(shown))
 
-    with st.expander("Amounts and instructions"):
+    with st.expander("Amounts and instructions", expanded=True):
         amounts = pd.DataFrame(ingredients)
         amounts["amount"] = [f"{q:g} {u}" if pd.notna(q) else u.replace("_", " ")
                              for q, u in zip(amounts["quantity"], amounts["unit"])]
-        st.dataframe(amounts[["ingredient", "amount"]], hide_index=True)
+        picture = photo(row["recipe_id"])
+        if picture and picture.endswith("/medium"):
+            picture = picture.removesuffix("/medium")
+        if picture:
+            shot, sheet = st.columns([1, 1.4])
+            shot.image(picture, width="stretch")
+            sheet.dataframe(amounts[["ingredient", "amount"]], hide_index=True)
+        else:
+            st.dataframe(amounts[["ingredient", "amount"]], hide_index=True)
         st.write(info["instructions"])
         if info["source_url"]:
             st.write(f"[Original recipe]({info['source_url']})")
+    scroll_to_recipe()
 
 # ---------- Next shop ----------
 def shop():
@@ -329,7 +426,7 @@ def week():
         st.subheader(f"{len(plan)} dinners from your pantry, {len(to_buy)} things to buy")
         for column, day in zip(st.columns(len(plan)), plan):
             with column:
-                card(day, label=f"Day {day['day']}")
+                card(day, label=f"Day {day['day']}", button=True, on_open=open_from_plan)
         st.write(f"**Shopping for the week:** {', '.join(to_buy) or 'nothing'}")
         st.caption("Main dishes only. Each day takes the best match that is not too similar to the days before. "
                    "What you buy for one day counts as available for the next ones.")
@@ -359,5 +456,10 @@ def kitchen():
 
 
 # ---------- The four pages go in the header ----------
-st.navigation([st.Page(tonight, title="Tonight", default=True), st.Page(shop, title="Next shop"),
-               st.Page(week, title="This week"), st.Page(kitchen, title="My kitchen")], position="top").run()
+COOK_PAGE = st.Page(tonight, title="Cook Now", icon=":material/skillet:", default=True)
+st.navigation([
+    COOK_PAGE,
+    st.Page(shop, title="Shop Smarter", icon=":material/shopping_cart:"),
+    st.Page(week, title="Meal Plan", icon=":material/calendar_month:"),
+    st.Page(kitchen, title="How It Works", icon=":material/insights:"),
+], position="top").run()
