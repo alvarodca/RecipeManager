@@ -447,34 +447,12 @@ def show_details(row):
     """One recipe in detail: like button, importance graph, amounts, photo and instructions"""
     info, ingredients = recipe_details(driver, row["recipe_id"])
 
-    # "lard instead of butter (0.85)" -> {"butter": "lard"}
-    swaps = {swap.split(" instead of ")[1].rsplit(" (", 1)[0]: swap.split(" instead of ")[0] for swap in row["swaps"]}
-
-    # every non-staple ingredient with its state, most important first (recipe_details sorts them)
-    shown = []
-    for i in ingredients:
-        name = i["ingredient"]
-        if i["is_staple"]:
-            continue
-        elif name in pantry:
-            shown.append((name, i["importance"], "have", "you have it"))
-        elif name in swaps:
-            shown.append((name, i["importance"], "swap", f"use {swaps[name]}"))
-        elif name in row["missing"]:
-            shown.append((name, i["importance"], "missing", "missing"))
-        else:
-            shown.append((name, i["importance"], "optional", "skip it"))
-
-    with st.container(border=True):
-        left, right = st.columns([1.1, 1])
-        left.html(f'<img src="{orbit(shown)}" style="width:100%">')
-        left.html('<div style="font-size:13px;opacity:.8">' + " &nbsp; ".join(dot(state) + text for state, text in [
-            ("have", "you have it"), ("swap", "swap from your pantry"), ("missing", "missing"),
-            ("optional", "you can skip it")]) + "</div>")
-        right.markdown(f"**{info['name']}**")
-        right.caption(" · ".join(filter(None, [info["area"], info["category"], f"match {row['match']:.0%}"]))
-                      + ". The closer to the dish, the more the ingredient matters.")
-        right.html(importance_list(shown))
+    amounts = pd.DataFrame(ingredients)
+    amounts["amount"] = [f"{q:g} {u}" if pd.notna(q) else u.replace("_", " ")
+                         for q, u in zip(amounts["quantity"], amounts["unit"])]
+    picture = photo(row["recipe_id"])
+    if picture and picture.endswith("/medium"):
+        picture = picture.removesuffix("/medium")
 
     with st.expander("Amounts and instructions", expanded=True):
         amounts = pd.DataFrame(ingredients)
@@ -586,7 +564,9 @@ def shop():
     if steps:
         st.markdown("**Shopping list (top 3)**")
         st.dataframe(pd.DataFrame(steps)[["step", "ingredient", "completes", "cookable_total"]], hide_index=True,
-                     column_config={"completes": "new recipes",
+                     column_config={"completes": st.column_config.NumberColumn(
+                                        "added recipes", format="+%d",
+                                        help="New recipes unlocked by this ingredient"),
                                     "cookable_total": st.column_config.ProgressColumn(
                                         "recipes you can cook", format="%d", min_value=0,
                                         max_value=steps[-1]["cookable_total"])})
@@ -645,6 +625,42 @@ def kitchen():
         st.info("Pick your ingredients to see how your pantry leans and why the weights matter.")
         return
 
+    # Graph with ingredient Importance
+    st.subheader("Ingredient Importance")
+    names = [r["recipe"] for r in ranked]
+    default_dish = st.session_state.get("dish")
+    if st.session_state.get("explain_dish") not in names:
+        st.session_state.explain_dish = default_dish if default_dish in names else names[0]
+    row = ranked[names.index(st.selectbox("Inspect a recipe", names, key="explain_dish"))]
+
+    info, ingredients = recipe_details(driver, row["recipe_id"])
+    swaps = {swap.split(" instead of ")[1].rsplit(" (", 1)[0]: swap.split(" instead of ")[0] for swap in row["swaps"]}
+
+    shown = []
+    for i in ingredients:
+        name = i["ingredient"]
+        if i["is_staple"]:
+            continue
+        elif name in pantry:
+            shown.append((name, i["importance"], "have", "you have it"))
+        elif name in swaps:
+            shown.append((name, i["importance"], "swap", f"use {swaps[name]}"))
+        elif name in row["missing"]:
+            shown.append((name, i["importance"], "missing", "missing"))
+        else:
+            shown.append((name, i["importance"], "optional", "skip it"))
+
+    with st.container(border=True):
+        left, right = st.columns([1.1, 1])
+        left.html(f'<img src="{orbit(shown)}" style="width:100%">')
+        left.html('<div style="font-size:13px;opacity:.8">' + " &nbsp; ".join(dot(state) + text for state, text in [
+            ("have", "you have it"), ("swap", "swap from your pantry"), ("missing", "missing"),
+            ("optional", "you can skip it")]) + "</div>")
+        right.markdown(f"**{info['name']}**")
+        right.caption(" · ".join(filter(None, [info["area"], info["category"], f"match {row['match']:.0%}"]))
+                        + ". The closer to the dish, the more the ingredient matters.")
+        right.html(importance_list(shown))
+
     # Cuisine profile: every recipe within reach adds its match to its area
     areas = Counter()
     for row in ranked:
@@ -664,6 +680,8 @@ def kitchen():
                                 "moved": st.column_config.NumberColumn("positions moved", format="%+d")})
     st.caption("Counting treats every ingredient the same, which is what pantry apps do. "
                "Weighted uses the importance of each ingredient in the recipe.")
+
+   
 
 
 # The pages that go in the header
