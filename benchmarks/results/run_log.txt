@@ -1,7 +1,37 @@
 747 recipes, 6304 recipe-ingredient edges (5516 required, importance >= 0.4), pantry sizes [1, 3, 5, 10, 20]
 
 === Part 1: Q1-Q3 on the real data (747 recipes, 6304 edges, 30 pantries, substitutes on) ===
-  pantry 1/30 done  pantry 2/30 done  pantry 3/30 done  pantry 4/30 done  pantry 5/30 done  pantry 6/30 done  pantry 7/30 done  pantry 8/30 done  pantry 9/30 done  pantry 10/30 done  pantry 11/30 done  pantry 12/30 done  pantry 13/30 done  pantry 14/30 done  pantry 15/30 done  pantry 16/30 done  pantry 17/30 done  pantry 18/30 done  pantry 19/30 done  pantry 20/30 done  pantry 21/30 done  pantry 22/30 done  pantry 23/30 done  pantry 24/30 done  pantry 25/30 done  pantry 26/30 done  pantry 27/30 done  pantry 28/30 done  pantry 29/30 done  pantry 30/30 done               median_ms    p25_ms    p75_ms  all_correct
+  pantry 1/30 done
+  pantry 2/30 done
+  pantry 3/30 done
+  pantry 4/30 done
+  pantry 5/30 done
+  pantry 6/30 done
+  pantry 7/30 done
+  pantry 8/30 done
+  pantry 9/30 done
+  pantry 10/30 done
+  pantry 11/30 done
+  pantry 12/30 done
+  pantry 13/30 done
+  pantry 14/30 done
+  pantry 15/30 done
+  pantry 16/30 done
+  pantry 17/30 done
+  pantry 18/30 done
+  pantry 19/30 done
+  pantry 20/30 done
+  pantry 21/30 done
+  pantry 22/30 done
+  pantry 23/30 done
+  pantry 24/30 done
+  pantry 25/30 done
+  pantry 26/30 done
+  pantry 27/30 done
+  pantry 28/30 done
+  pantry 29/30 done
+  pantry 30/30 done
+               median_ms    p25_ms    p75_ms  all_correct
 query method                                             
 q1    brute        1.893     1.825     1.971         True
       current      2.374     2.344     2.550         True

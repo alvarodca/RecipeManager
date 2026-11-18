@@ -1,0 +1,97 @@
+C:\Users\javie\AppData\Local\Programs\Python\Python311\Lib\site-packages\joblib\externals\loky\backend\context.py:136: UserWarning: Could not find the number of physical cores for the following reason:
+[WinError 2] El sistema no puede encontrar el archivo especificado
+Returning the number of logical cores instead. You can silence this warning by setting LOKY_MAX_CPU_COUNT to the number of cores you want to use.
+  warnings.warn(
+  File "C:\Users\javie\AppData\Local\Programs\Python\Python311\Lib\site-packages\joblib\externals\loky\backend\context.py", line 257, in _count_physical_cores
+    cpu_info = subprocess.run(
+               ^^^^^^^^^^^^^^^
+  File "C:\Users\javie\AppData\Local\Programs\Python\Python311\Lib\subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\javie\AppData\Local\Programs\Python\Python311\Lib\subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "C:\Users\javie\AppData\Local\Programs\Python\Python311\Lib\subprocess.py", line 1538, in _execute_child
+    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+747 recipes, 6304 recipe-ingredient edges (5516 required, importance >= 0.4), pantry sizes [1, 3, 5, 10, 20]
+
+=== Part 2: context-aware substitutes, PageRank + Louvain (15 pantries) ===
+  build_graph_context: 1.32 s (1290 nodes, 7615 edges), of which precompute_ppr 0.99 s
+  on demand (before the fix), first page: median 8.17 s (max 8.97 s), PageRank runs median 745 (max 746)
+  precomputed (now): max |difference| vs networkx 0.0e+00, identical pages: True
+  the context changes the top substitute in 1095/3678 cases (29.8%)
+  node2vec: build_graph_context 5.37 s (walks 0.15 s, word2vec 3.69 s), changes the top substitute in 802/3678 cases (21.8%)
+               variant  startup_s  first_page_s  first_page_max_s  later_pages_s  pagerank_runs_first_page  identical
+    on demand (before)      0.336         8.172             8.974          0.122                       745       True
+     precomputed (now)      1.323         0.132             0.150          0.137                         0       True
+node2vec (alternative)      5.374         0.115             0.236          0.106                         0      False
+      no graph context      0.000         0.041               NaN          0.041                         0      False
+
+=== Part 5: PageRank + Louvain (current) vs node2vec + k-means, quality (node2vec ['DeepWalk p=1 q=1', 'node2vec q=0.5', 'node2vec q=2'], seeds [42, 43, 44]) ===
+  5.1 taste, same area: 170 queries over 17 areas, 107 masked candidate recipes
+  5.1 taste, same category: 100 queries over 10 categories, 107 masked candidate recipes
+                                  NDCG@10 mean  NDCG@10 std  AP mean  AP std  AUC mean  AUC std
+task          method                                                                           
+same area     DeepWalk p=1 q=1           0.473        0.014    0.413   0.009     0.804    0.010
+              PPR (current)              0.449          NaN    0.374     NaN     0.769      NaN
+              ingredient Jaccard         0.390          NaN    0.346     NaN     0.744      NaN
+              node2vec q=0.5             0.456        0.009    0.406   0.006     0.807    0.010
+              node2vec q=2               0.475        0.026    0.414   0.021     0.798    0.003
+              random                     0.086          NaN    0.101     NaN     0.498      NaN
+same category DeepWalk p=1 q=1           0.518        0.012    0.492   0.011     0.800    0.008
+              PPR (current)              0.442          NaN    0.408     NaN     0.738      NaN
+              ingredient Jaccard         0.391          NaN    0.367     NaN     0.756      NaN
+              node2vec q=0.5             0.547        0.020    0.514   0.015     0.812    0.006
+              node2vec q=2               0.540        0.004    0.513   0.003     0.817    0.008
+              random                     0.108          NaN    0.131     NaN     0.488      NaN
+  node2vec training time (s), median over seeds:
+                         walk_s  train_s
+graph  config                           
+full   DeepWalk p=1 q=1    0.17     3.43
+       node2vec q=0.5      0.18     3.54
+       node2vec q=2        0.26     3.58
+masked DeepWalk p=1 q=1    0.17     3.60
+       node2vec q=0.5      0.18     3.53
+       node2vec q=2        0.26     3.59
+
+  5.2 substitutes: 411 ingredients with Gemini substitutes (score >= 0.7), ranked among 491 ingredients
+                              Hit@10 mean  Hit@10 std  Recall@10 mean  Recall@10 std  MRR mean  MRR std
+task        method                                                                                     
+substitutes DeepWalk p=1 q=1        0.234       0.017           0.121          0.010     0.098    0.004
+            PPR (current)           0.122         NaN           0.059            NaN     0.050      NaN
+            co-occurrence           0.163         NaN           0.080            NaN     0.078      NaN
+            node2vec q=0.5          0.229       0.015           0.120          0.007     0.099    0.001
+            node2vec q=2            0.231       0.002           0.119          0.003     0.099    0.003
+            popularity              0.061         NaN           0.026            NaN     0.032      NaN
+            random                  0.083         NaN           0.035            NaN     0.035      NaN
+
+  5.3 context-aware substitutes in the app (3678 recipe-ingredient pairs with >= 2 substitutes):
+    top substitute changed vs Gemini:  PPR 29.8%, node2vec 21.8%
+    PPR and node2vec pick the same top substitute: 66.6%, mean Kendall tau of the full order 0.53
+    node2vec top substitute unchanged with another training seed: 86.8%
+    60 disagreements for blind rating: part5_sub_disagreements_blind.csv (key in *_key.csv)
+
+  5.4 clusters (k-means uses as many clusters as Louvain found):
+                             clusters  largest_share  modularity  NMI area  NMI macro
+method                                                                               
+Louvain (current)                11.0          0.245       0.424     0.331      0.335
+k-means on DeepWalk p=1 q=1      11.0          0.155       0.379     0.338      0.507
+k-means on node2vec q=0.5        11.0          0.173       0.384     0.376      0.470
+k-means on node2vec q=2          11.0          0.137       0.374     0.343      0.482
+
+  5.5 same 15 pantries with 3 liked recipes each, PPR vs node2vec (node2vec q=0.5):
+taste top-10 overlap    0.247
+taste spearman          0.545
+table top-10 overlap    0.887
+table kendall tau       0.818
+same best ingredient    0.667
+best top-5 overlap      0.760
+same shopping list      0.333
+  meal plan (5 days), mean over pantries (lower Jaccard = more varied):
+                                  days  mean match  mean pairwise Jaccard  categories  areas  items to buy
+plan                                                                                                      
+PPR + Jaccard variety (current)  4.333       0.580                  0.158       2.800  3.467         7.200
+node2vec + Jaccard variety       4.333       0.589                  0.188       2.600  3.267         6.667
+node2vec + node2vec variety      4.333       0.593                  0.186       2.467  3.267         6.667
+
+  5.6 stability: taste top-10 overlap between node2vec seeds 45.5% (PPR is deterministic: 100%)

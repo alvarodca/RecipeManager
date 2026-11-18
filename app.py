@@ -17,9 +17,9 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
-from database.recommend import (STRICTNESS, best_next_ingredients, build_graph_context,
-                             count_cookable, get_driver, list_ingredients, load_recipes,
-                                meal_plan, score_recipe, rank_recipes, recipe_details, shopping_list, taste_scores)
+from database.recommend import (GRAPH_METHOD, GRAPH_METHODS, STRICTNESS, best_next_ingredients, build_graph_context,
+                                count_cookable, get_driver, list_ingredients, load_recipes,score_recipe,
+                                meal_plan, rank_recipes, recipe_details, shopping_list, taste_scores)
 
 # As streamlit re runs this file on every button click and widget change, we use cache resources to maintain database queries
 # and graph computations
@@ -31,8 +31,8 @@ def connect():
 
 # NetworkX graph with Louvain and personalized page rank for caching
 @st.cache_resource
-def cached_graph_context(min_importance):
-    return build_graph_context(cached_recipes(min_importance))
+def cached_graph_context(min_importance, method=GRAPH_METHOD):
+    return build_graph_context(cached_recipes(min_importance), method=method)
 
 # Obtains all recipes, ingredients and substitutes
 @st.cache_data
@@ -334,10 +334,14 @@ with st.sidebar:
                                "A looser setting treats garnishes as optional.")
     use_subs = st.toggle("Allow substitutes", value=True, help="For example lard instead of butter")
     max_missing = st.slider("Allow up to this many missing ingredients", 0, 3, 2)
+    graph_method = st.selectbox("Graph method", GRAPH_METHODS, index=GRAPH_METHODS.index(GRAPH_METHOD),
+                                format_func={"ppr": "PageRank + Louvain", "node2vec": "node2vec"}.get,
+                                help="How taste and the substitute choice use the recipe graph. "
+                                     "node2vec trains embeddings the first time (a few seconds).")
 
     # Selects recipes and context required based on current strictness
     all_recipes = cached_recipes(STRICTNESS[strictness])
-    sub_context = cached_graph_context(STRICTNESS[strictness])
+    sub_context = cached_graph_context(STRICTNESS[strictness], graph_method)
     types = sorted({r["macro_category"] for r in all_recipes if r["macro_category"]})
     chosen_types = st.multiselect("Recipe types", types, placeholder="All types")
 
