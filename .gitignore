@@ -5,4 +5,11 @@
 /__pycache__
 *.pyc
 
-*.csv
+# Data
+#*.csv
+
+# Streamlit
+.streamlit/secrets.toml
+
+# VS Code
+*.vscode
