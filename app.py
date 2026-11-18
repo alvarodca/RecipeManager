@@ -184,41 +184,73 @@ def reason(row):
     if len(row["missing"]) > 3:
         lines = [dot("missing") + f"{len(row['missing'])} ingredients to buy"]
     else:
-        lines = [dot("missing") + f"buy {name}" for name in row["missing"]] or [dot("have") + "ready to cook"]
-    lines += [dot("swap") + swap.rsplit(" (", 1)[0].replace(" instead of ", " for ") for swap in row["swaps"]]
+        lines = [dot("missing") + f"buy {name}" for name in row["missing"]]
+    earlier = row.get("bought_earlier", {})                       # ingredient -> day it was bought for
+    swaps = [swap.rsplit(" (", 1)[0].split(" instead of ") for swap in row["swaps"]]   # [substitute, original]
+    swapped_in = {sub for sub, _ in swaps}
+    lines += [dot("have") + f"{name} from Day {day}" for name, day in earlier.items() if name not in swapped_in]
+    lines = lines or [dot("have") + "ready to cook"]
+    lines += [dot("swap") + sub + (f" from Day {earlier[sub]}" if sub in earlier else "") + f" instead of {original}"
+              for sub, original in swaps]
     if row["can_skip"]:
-        lines.append(dot("optional") + f"{row['can_skip']} you can skip")
+        lines.append(dot("optional") + f"{row['can_skip']} optional extra{'s' if row['can_skip'] > 1 else ''}")
     return "<br>".join(lines)
 
-def ring(match):
-    """The weighted match as a small ring with the percentage inside"""
-    length = 2 * math.pi * 17
-    return as_image(f"""<svg width="44" height="44" viewBox="0 0 44 44">
-        <circle cx="22" cy="22" r="17" fill="none" stroke="{TRACK}" stroke-width="5"/>
-        <circle cx="22" cy="22" r="17" fill="none" stroke="{ACCENT}" stroke-width="5" stroke-linecap="round"
-                stroke-dasharray="{length * match} {length}" transform="rotate(-90 22 22)"/>
-        <text x="22" y="26" text-anchor="middle" font-size="11" font-weight="600" fill="{TEXT}">{round(match * 100)}</text>
-    </svg>""")
-
 # Recipes are contained inside the card
-def card(row, label="", button=False,dish_key="dish",  on_open=None, show_match=True):
-    """A recipe as a card: picture, name, weighted match and the reason lines"""
+def day_status(row):
+    """Green, yellow or red for a day of the meal plan: what is left to do before you can cook it"""
+    if row["missing"]:
+        return "missing", f"Buy {len(row['missing'])}"
+    if row.get("bought_earlier"):
+        return "swap", "Uses Day " + ", ".join(str(day) for day in sorted(set(row["bought_earlier"].values())))
+    if row["swaps"]:
+        return "swap", "Swap"
+    return "have", "Ready"
+
+STATUS_TEXT = {"have": "#0a7a0a", "swap": "#9a6400", "missing": "#b52f2f"}   # darker than COLORS, readable on the tint
+
+def status_band(state, label, text):
+    """The top of a meal plan card: the day on the left, the status on the right, on a tint of the status colour"""
+    return (f'<div style="display:flex;justify-content:space-between;gap:8px;padding:6px 10px;margin-bottom:8px;'
+            f'border-radius:8px;background:{COLORS[state]}2e;color:{STATUS_TEXT[state]};font-size:13px;font-weight:600">'
+            f'<span>{label}</span><span>{text}</span></div>')
+
+def week_summary(plan):
+    """How many of the week's ingredients you already have, can swap or need to buy, as a number and a bar"""
+    to_buy = {name for day in plan for name in day["missing"]}
+    have = {name for day in plan for name in day["have"]} - to_buy
+    swapped = {swap.split(" instead of ")[1].rsplit(" (", 1)[0] for day in plan for swap in day["swaps"]} - have - to_buy
+    parts = [("have", len(have), "you have"), ("swap", len(swapped), "covered by a swap"), ("missing", len(to_buy), "to buy")]
+    total = sum(count for _, count, _ in parts) or 1
+    bar = "".join(f'<span style="width:{count / total:.1%};background:{COLORS[state]}"></span>' for state, count, _ in parts)
+    legend = " &nbsp; ".join(dot(state) + f"{count} {text}" for state, count, text in parts)
+    return f"""<div style="display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-bottom:8px">
+        <div style="font-size:30px;font-weight:700">{len(have) + len(swapped)} / {total}
+            <span style="font-size:14px;font-weight:400;opacity:.7">ingredients for the week</span></div>
+        <div style="flex:1;min-width:240px">
+            <div style="display:flex;height:12px;border-radius:6px;overflow:hidden;background:{TRACK}">{bar}</div>
+            <div style="font-size:13px;opacity:.8;margin-top:6px">{legend}</div>
+        </div></div>"""
+
+def card(row, label="", button=False,dish_key="dish",  on_open=None, show_match=True, status=None):
+    """A recipe as a card: picture, name, weighted match and the reason lines. status = (state, text) adds a coloured band on top"""
     picture = photo(row["recipe_id"]) # Thumbnail image
-    match = f'<img src="{ring(row["match"])}" width="44" height="44" style="flex-shrink:0">' if show_match else ""
+    match = f'<div style="font-size:14px;opacity:.65;margin-bottom:6px">{round(row["match"] * 100)}% match</div>' if show_match else ""
     lines = f'<div style="font-size:14px;line-height:1.65">{reason(row)}</div>' if show_match else ""
-    tag = f'<div style="font-size:12px;opacity:.7;margin-bottom:2px">{label}</div>' if label else ""
-    body_height = "min-height:148px;" if show_match else "min-height:48px;"
+    tag = f'<div style="font-size:12px;opacity:.7;margin-bottom:2px">{label}</div>' if label and not status else ""
+    band = status_band(status[0], label, status[1]) if status else ""
+    body_height = "min-height:120px;" if show_match else "min-height:48px;"
     liked = str(row["recipe_id"]) in st.session_state.liked_ids
 
     with st.container(border=True):
         # Thumbnail image with specific styling
         st.html(f"""
+            {band}
             {f'<img src="{picture}" style="width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:8px">' if picture else ''}
             <div style="margin-top:8px;{body_height}">
                 {tag}
-                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px">
-                    <b style="line-height:1.3">{row["recipe"]}</b>{match}
-                </div>
+                <div style="font-weight:600;line-height:1.3;margin-bottom:2px">{row["recipe"]}</div>
+                {match}
                 {lines}
             </div>""")
 
@@ -572,7 +604,8 @@ def shop():
                                         "added recipes", format="+%d",
                                         help="New recipes unlocked by this ingredient"),
                                     "cookable_total": st.column_config.ProgressColumn(
-                                        "recipes you can cook", format="%d", min_value=0,
+                                        "total you can cook", format="%d", min_value=0,
+                                        help="Recipes you can cook after buying everything up to this step",
                                         max_value=steps[-1]["cookable_total"])})
         st.caption("Greedy: each step buys the best ingredient given what you already have.")
 
@@ -583,9 +616,10 @@ def week():
     if plan:
         to_buy = sorted({ingredient for day in plan for ingredient in day["missing"]})
         st.subheader(f"{len(plan)} dinners from your pantry, {len(to_buy)} things to buy")
+        st.html(week_summary(plan))
         for column, day in zip(st.columns(len(plan)), plan):
             with column:
-                card(day, label=f"Day {day['day']}", button=True, on_open=open_from_plan)
+                card(day, label=f"Day {day['day']}", button=True, on_open=open_from_plan, status=day_status(day))
         st.write(f"**Shopping for the week:** {', '.join(to_buy) or 'nothing'}")
         st.caption("Main dishes only. Each day takes the best match that is not too similar to the days before. "
                    "What you buy for one day counts as available for the next ones.")
