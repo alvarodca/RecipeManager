@@ -66,7 +66,7 @@ STARTER_PANTRIES = {
 @st.cache_data
 def thumbnails():
     """TheMealDB picture URLs, stored on the recipes. recipe_id is their meal id."""
-    path = Path(__file__).resolve().parent / "data" / "recipes_canonical.parquet"
+    path = Path(__file__).resolve().parent / "data" / "datasets/recipes_canonical.parquet"
     table = pd.read_parquet(path, columns=["recipe_id", "thumbnail"])
     return dict(zip(table["recipe_id"].astype(int), table["thumbnail"]))
 

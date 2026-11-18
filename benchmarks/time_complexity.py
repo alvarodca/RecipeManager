@@ -57,9 +57,9 @@ SEED = 42
 def load_recipes_parquet(min_importance=R.DEFAULT_IMPORTANCE):
     """Mirror of recommend.load_recipes (the Cypher query) without Neo4j, so timings don't include the network:
     every non-staple ingredient with its importance, 'required' flag and substitutes (best first)"""
-    enriched = pd.read_parquet(DATA / 'recipe_ingredients_enriched.parquet')
-    meta = pd.read_parquet(DATA / 'recipes_canonical.parquet').set_index('recipe_id')
-    subs = pd.read_parquet(DATA / 'ingredient_substitutes.parquet')
+    enriched = pd.read_parquet(DATA / 'datasets/recipe_ingredients_enriched.parquet')
+    meta = pd.read_parquet(DATA / 'datasets/recipes_canonical.parquet').set_index('recipe_id')
+    subs = pd.read_parquet(DATA / 'datasets/ingredient_substitutes.parquet')
     subs = subs[subs['score'] >= R.MIN_SUB_SCORE].sort_values(['ingredient', 'score'], ascending=[True, False],
                                                               kind='stable')
     subs_of = {i: [{'name': s, 'score': float(sc)} for s, sc in zip(g['substitute'], g['score'])]

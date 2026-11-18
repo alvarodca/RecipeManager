@@ -5,4 +5,8 @@
 /__pycache__
 *.pyc
 
+# Data
 *.csv
+
+# Streamlit
+.streamlit/secrets.toml

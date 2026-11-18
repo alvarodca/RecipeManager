@@ -80,9 +80,9 @@ def count(session, pattern):
 
 
 def main(reset):
-    recipes = pd.read_parquet(DATA / 'recipes_canonical.parquet')
-    enriched = pd.read_parquet(DATA / 'recipe_ingredients_enriched.parquet')
-    substitutes = pd.read_parquet(DATA / 'ingredient_substitutes.parquet')
+    recipes = pd.read_parquet(DATA / 'datasets/recipes_canonical.parquet')
+    enriched = pd.read_parquet(DATA / 'datasets/recipe_ingredients_enriched.parquet')
+    substitutes = pd.read_parquet(DATA / 'datasets/ingredient_substitutes.parquet')
 
     # enriched only has one recipe per canonical dish, the one with the most ingredients
     recipes = recipes[recipes['recipe_id'].isin(enriched['recipe_id'])]
