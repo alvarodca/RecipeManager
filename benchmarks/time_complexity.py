@@ -28,9 +28,13 @@ Part 5  Quality: Personalized PageRank + Louvain (current) vs node2vec embedding
           5.5 app effect  same pantries + liked recipes: overlap of tables, best ingredient, meal plan variety
           5.6 stability   node2vec is random: agreement between training seeds
         node2vec settings: DeepWalk (p=1, q=1), q=0.5 (walks outward), q=2 (walks stay local), 3 seeds each
+        no-graph baselines: random, ingredient Jaccard, ingredient TF-IDF cosine (content-based recommender),
+                            co-occurrence and popularity (substitutes)
+Part 6  Does the graph change what the app shows? The same pantries with the graph context off (Gemini scores only,
+        no taste), substitutes only, and substitutes + taste, for PageRank and node2vec
 
 Usage (from the project root):
-    python benchmarks/time_complexity.py                  # parts 1-3 and 5
+    python benchmarks/time_complexity.py                  # parts 1-3, 5 and 6
     python benchmarks/time_complexity.py --parts 2 5      # only some parts
     python benchmarks/time_complexity.py --quick          # small smoke test
     python benchmarks/time_complexity.py --parts 4 --neo4j
@@ -807,7 +811,7 @@ def summarise_metrics(df, by, metrics):
 
 
 def method_order(names):
-    first = ['random', 'ingredient Jaccard', 'co-occurrence', 'popularity', 'PPR (current)']
+    first = ['random', 'popularity', 'ingredient Jaccard', 'ingredient TF-IDF', 'co-occurrence', 'PPR (current)']
     return [m for m in first if m in names] + [m for m in N2V_CONFIGS if m in names]
 
 
@@ -856,6 +860,17 @@ def part5(recipes, pantries, seeds, trials):
                                'train_s': n2v_m[name, s]['n2v']['train_s']})
     candidates = sorted(test)
     cand_nodes = [('R', c) for c in candidates]
+    # content-based baseline without a graph: recipes as importance x IDF ingredient vectors, cosine to the liked ones
+    vocab = sorted({i['name'] for r in recipes for i in r['ingredients']})
+    col_of = {n: k for k, n in enumerate(vocab)}
+    row_of = {r['recipe_id']: k for k, r in enumerate(recipes)}
+    tfidf = np.zeros((len(recipes), len(vocab)))
+    for r in recipes:
+        for i in r['ingredients']:
+            tfidf[row_of[r['recipe_id']], col_of[i['name']]] = i['importance']
+    tfidf *= np.log(len(recipes) / (tfidf > 0).sum(axis=0))
+    tfidf /= np.maximum(np.linalg.norm(tfidf, axis=1, keepdims=True), 1e-12)
+    cand_rows = [row_of[c] for c in candidates]
     rows = []
     for label in ['area', 'category']:
         queries = taste_queries(recipes, test, label, trials)
@@ -864,7 +879,8 @@ def part5(recipes, pantries, seeds, trials):
             seed_nodes = {('R', x): 1.0 for x in liked}
             scored = {('random', 0): rng.random(len(candidates)),
                       ('ingredient Jaccard', 0): [np.mean([len(ing_sets[c] & ing_sets[x]) / len(ing_sets[c] | ing_sets[x])
-                                                           for x in liked]) for c in candidates]}
+                                                           for x in liked]) for c in candidates],
+                      ('ingredient TF-IDF', 0): tfidf[cand_rows] @ tfidf[[row_of[x] for x in liked]].mean(axis=0)}
             ppr = R.taste_raw(base_m, seed_nodes, 'ppr')
             scored['PPR (current)', 0] = [ppr[n] for n in cand_nodes]
             for (name, s), ctx in n2v_m.items():
@@ -1077,6 +1093,67 @@ def part5(recipes, pantries, seeds, trials):
     return taste_df, subs_df, ctx_df, clus_df, app_df
 
 
+# ============================================================================================
+# Part 6: does the graph change what the app shows? (graph context on vs off)
+# ============================================================================================
+
+def swap_names(row):
+    """The substitutes a recipe row uses, without their scores: 'lard instead of butter (0.85)' -> ('lard', 'butter')"""
+    return tuple(sorted(tuple(s.rsplit(' (', 1)[0].split(' instead of ')) for s in row['swaps']))
+
+
+def part6(recipes, pantries):
+    print(f"\n=== Part 6: does the graph change what the app shows? ({len(pantries)} pantries, 3 liked recipes each) ===")
+    base = R.build_graph_context(recipes)
+    n2v = R.build_graph_context(recipes, method='node2vec')
+    like_rng = random.Random(SEED)                          # the same liked recipes as Part 5.5
+    ids = [r['recipe_id'] for r in recipes]
+    rows = []
+    for pid, pantry in enumerate(pantries):
+        liked = like_rng.sample(ids, 3)
+        variants = {'no graph': (None, None),
+                    'PPR, substitutes only': (base, None),
+                    'PPR, substitutes + taste': (base, R.taste_scores(base, liked)),
+                    'node2vec, substitutes only': (n2v, None),
+                    'node2vec, substitutes + taste': (n2v, R.taste_scores(n2v, liked))}
+        out = {}
+        for name, (ctx, taste) in variants.items():
+            table = R.rank_recipes(recipes, pantry, True, 2, ctx, taste)
+            out[name] = {'table': [x['recipe_id'] for x in table],
+                         'swaps': {x['recipe_id']: swap_names(x) for x in table if x['swaps']},
+                         'match': {x['recipe_id']: x['match'] for x in table},
+                         'best': [x['ingredient'] for x in R.best_next_ingredients(recipes, pantry, True, 5, taste, ctx)],
+                         'shop': [x['ingredient'] for x in R.shopping_list(recipes, pantry, True, 3, taste, ctx)],
+                         'plan': [x['recipe_id'] for x in R.meal_plan(recipes, pantry, True, 2, ctx, taste)]}
+        ref = out['no graph']
+        for name, o in out.items():
+            if name == 'no graph':
+                continue
+            with_swap = list(ref['swaps'])
+            rows.append({'pantry_id': pid, 'pantry_size': len(pantry), 'variant': name,
+                         'recipes in table': len(ref['table']),
+                         'recipes with a swap': len(with_swap),
+                         'swap changed': (np.mean([ref['swaps'][r] != o['swaps'].get(r) for r in with_swap])
+                                          if with_swap else np.nan),
+                         'mean |match change|': (np.mean([abs(ref['match'][r] - o['match'][r]) for r in ref['match']])
+                                                 if ref['match'] else np.nan),
+                         'table top-10 overlap': (len(set(ref['table'][:10]) & set(o['table'][:10])) /
+                                                  max(1, min(10, len(ref['table'])))),
+                         'table kendall tau': kendall_tau(ref['table'], o['table']),
+                         'same best ingredient': bool(ref['best'][:1] == o['best'][:1]),
+                         'best top-5 overlap': len(set(ref['best']) & set(o['best'])) / max(1, len(ref['best'])),
+                         'same shopping list': ref['shop'] == o['shop'],
+                         'meal plan days in common': len(set(ref['plan']) & set(o['plan'])) / max(1, len(ref['plan']))})
+    df = pd.DataFrame(rows)
+    df.to_csv(OUT / 'part6_graph_on_off.csv', index=False)
+    cols = ['recipes in table', 'recipes with a swap', 'swap changed', 'mean |match change|', 'table top-10 overlap',
+            'table kendall tau', 'same best ingredient', 'best top-5 overlap', 'same shopping list',
+            'meal plan days in common']
+    print("  compared with the graph off (Gemini scores only, no taste), mean over pantries:")
+    print(df.groupby('variant', sort=False)[cols].mean().round(3).T.to_string())
+    return df
+
+
 def kendall_tau(a, b):
     """Kendall tau between two rankings, over the items they share (nan if fewer than 2)"""
     from scipy.stats import kendalltau
@@ -1091,7 +1168,7 @@ def kendall_tau(a, b):
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('--parts', nargs='+', type=int, default=[1, 2, 3, 5])
+    ap.add_argument('--parts', nargs='+', type=int, default=[1, 2, 3, 5, 6])
     ap.add_argument('--quick', action='store_true', help='few pantries and small sizes, to check it runs')
     ap.add_argument('--no-subs', action='store_true', help='Parts 1 and 3 with substitutes off')
     ap.add_argument('--neo4j', action='store_true', help='needed for part 4 (Aura instance must be running)')
@@ -1120,3 +1197,5 @@ if __name__ == '__main__':
     if 5 in args.parts:
         part5(recipes, pantries[:3] if args.quick else pantries[::2], seeds=[42] if args.quick else [42, 43, 44],
               trials=3 if args.quick else 10)
+    if 6 in args.parts:
+        part6(recipes, pantries[:3] if args.quick else pantries[::2])

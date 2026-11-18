@@ -1,0 +1,13 @@
+query,method,exponent,points
+q1,brute,0.94,4
+q1,current,0.93,5
+q1,local,0.95,5
+q1,matrix,0.8,5
+q2,brute,0.86,4
+q2,current,0.9,5
+q2,local,0.91,5
+q2,matrix,0.88,5
+q3,brute,0.8,4
+q3,current,0.82,5
+q3,local,0.92,5
+q3,matrix,0.82,5

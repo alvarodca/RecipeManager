@@ -17,7 +17,7 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
-from database.recommend import (GRAPH_METHOD, GRAPH_METHODS, STRICTNESS, best_next_ingredients, build_graph_context,
+from database.recommend import (GRAPH_METHOD, GRAPH_METHODS, N2V_CACHE_DIR, STRICTNESS, best_next_ingredients, build_graph_context,
                                 count_cookable, get_driver, list_ingredients, load_recipes,score_recipe,
                                 meal_plan, rank_recipes, recipe_details, shopping_list, taste_scores)
 
@@ -30,9 +30,9 @@ def connect():
     return get_driver()
 
 # NetworkX graph with Louvain and personalized page rank for caching
-@st.cache_resource
+@st.cache_resource(show_spinner="Building the recipe graph (node2vec trains once, then loads from disk)...")
 def cached_graph_context(min_importance, method=GRAPH_METHOD):
-    return build_graph_context(cached_recipes(min_importance), method=method)
+    return build_graph_context(cached_recipes(min_importance), method=method, cache_dir=N2V_CACHE_DIR)
 
 # Obtains all recipes, ingredients and substitutes
 @st.cache_data

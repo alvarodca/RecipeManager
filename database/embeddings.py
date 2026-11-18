@@ -17,11 +17,19 @@ often a walk goes back versus forward: q < 1 walks further (cuisine-level simila
 q > 1 stays around the start (nodes with the same neighbours, structural roles such as butter / lard).
 
 Reproducible: the walks use random.Random(seed), word2vec runs with one worker and a stable hash.
+
+Disk cache (load_cached / save_cached): training takes a few seconds, so the vectors and the k-means clusters
+can be saved to a file named after a hash of the graph (edges and weights), the settings and the seed.
+Same graph + settings + seed -> same file, so a restart loads it instead of training again.
 """
 import bisect
+import hashlib
+import json
+import os
 import random
 import time
 import zlib
+from pathlib import Path
 
 import numpy as np
 
@@ -109,6 +117,50 @@ def embedding_communities(emb, n_clusters, seed=42):
 
     labels = KMeans(n_clusters=n_clusters, n_init=10, random_state=seed).fit_predict(emb['vectors'])
     return {node: int(label) for node, label in zip(emb['nodes'], labels)}
+
+
+CACHE_VERSION = 1      # change it when the walks or the training change, so old files are not used
+
+
+def cache_file(cache_dir, G, seed, params, n_clusters):
+    """The cache file for this graph, settings, seed and number of clusters"""
+    h = hashlib.sha1(json.dumps({'version': CACHE_VERSION, 'params': N2V_DEFAULTS | params, 'seed': seed,
+                                 'clusters': n_clusters}, sort_keys=True).encode())
+    for edge in sorted((*sorted((repr(u), repr(v))), round(float(w), 6)) for u, v, w in G.edges(data='weight', default=1.0)):
+        h.update(repr(edge).encode())
+    return Path(cache_dir) / f"node2vec_{h.hexdigest()[:20]}.npz"
+
+
+def load_cached(cache_dir, G, seed, params, n_clusters):
+    """(embeddings, node -> cluster) from the cache, or (None, None) if there is no usable file"""
+    path = cache_file(cache_dir, G, seed, params, n_clusters)
+    if not path.exists():
+        return None, None
+    try:
+        t = time.perf_counter()
+        with np.load(path, allow_pickle=False) as data:
+            nodes = [tuple(n) for n in json.loads(str(data['nodes']))]
+            vectors, labels = data['vectors'], data['labels']
+        if len(nodes) != G.number_of_nodes() or not all(n in G for n in nodes):
+            return None, None
+        emb = {'nodes': nodes, 'index': {n: k for k, n in enumerate(nodes)}, 'vectors': vectors,
+               'params': N2V_DEFAULTS | params | {'seed': seed}, 'walk_s': 0.0, 'train_s': 0.0,
+               'cached': True, 'load_s': time.perf_counter() - t}
+        return emb, {n: int(c) for n, c in zip(nodes, labels)}
+    except Exception:                  # damaged or old file: train again and overwrite it
+        return None, None
+
+
+def save_cached(cache_dir, G, seed, params, n_clusters, emb, node_to_comm):
+    """Writes the embeddings and clusters (to a temporary file first, so a reader never sees half a file)"""
+    path = cache_file(cache_dir, G, seed, params, n_clusters)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(f'.{os.getpid()}.tmp')
+    with open(tmp, 'wb') as f:
+        np.savez_compressed(f, vectors=emb['vectors'], nodes=np.array(json.dumps(emb['nodes'])),
+                            labels=np.array([node_to_comm[n] for n in emb['nodes']]))
+    os.replace(tmp, path)
+    return path
 
 
 def vector(emb, node):

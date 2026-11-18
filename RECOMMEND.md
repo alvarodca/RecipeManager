@@ -123,6 +123,8 @@ The graph is used for two things only: **taste** and choosing between **substitu
 
 **How node2vec works here.** Walks of 30 steps start 10 times from every node. Each step follows an edge with probability proportional to its weight (importance, 0.7 for category, 0.8 for area), multiplied by 1/p for going back and 1/q for going forward. The graph is bipartite (recipes on one side, everything else on the other), so p and q only set back vs forward. q = 0.5 (the default) explores further. Skip-gram (gensim `Word2Vec`, 64 dimensions, window 5, 5 epochs) then gives nodes that appear near each other in the walks similar vectors. A fixed seed gives the same vectors every run. Defaults are in `embeddings.N2V_DEFAULTS`.
 
+**Saved to disk.** Training takes about 7 s, so the app saves the vectors and clusters in `database/.n2v_cache/` (ignored by git). The file name is a hash of the graph's edges and weights, the settings and the seed. A restart loads the file in a fraction of a second, with exactly the same results. If the data in Neo4j changes, the hash changes and node2vec trains again on its own. To train before opening the app: `python database/recommend.py --warm-cache`. The three strictness settings currently give the same graph, so one file covers them all.
+
 The comparison between the two methods is Part 5 of `benchmarks/time_complexity.py` (`python benchmarks/time_complexity.py --parts 2 5`). Results are in `benchmarks/results/part5_*` and `run_log_node2vec.txt`.
 
 ## Looking at the data in Neo4j

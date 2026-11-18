@@ -22,9 +22,11 @@ Graph method (build_graph_context(..., method=...)), for taste and the context-a
 
 Usage: python database/recommend.py egg flour milk
        python database/recommend.py --node2vec egg flour milk
+       python database/recommend.py --warm-cache     # train node2vec for every strictness setting once
 """
 import os
 import sys
+from pathlib import Path
 from collections import Counter, defaultdict
 import numpy as np
 import scipy.sparse as sp
@@ -53,6 +55,7 @@ NEARLY_CREDIT = 0.1     # share of a recipe's value for taking it from 2 missing
 STAPLES = {'salt', 'black pepper', 'oil', 'water', 'ice'}
 GRAPH_METHODS = ('ppr', 'node2vec')
 GRAPH_METHOD = 'ppr'    # default graph signal; 'node2vec' is selectable (see build_graph_context)
+N2V_CACHE_DIR = Path(__file__).resolve().parent / '.n2v_cache'   # trained node2vec vectors (app and CLI)
 
 
 def get_driver():
@@ -128,7 +131,7 @@ def recipe_details(driver, recipe_id):
     return info, ingredients
 
 # Building NetworkX Graph Layer, Neo4J does not incorporate methods such as Louvain or PageRank
-def build_graph_context(recipes, seed=42, method=GRAPH_METHOD, n2v_params=None):
+def build_graph_context(recipes, seed=42, method=GRAPH_METHOD, n2v_params=None, cache_dir=None):
     """
     Builds a NetworkX graph of Recipes, Ingredients, Categories and Areas.
     Uses Louvain community detection for an initial partitition into culinary clusters.
@@ -136,6 +139,7 @@ def build_graph_context(recipes, seed=42, method=GRAPH_METHOD, n2v_params=None):
     method = 'ppr' (default): also precomputes the Personalized PageRank of every recipe.
     method = 'node2vec': trains node2vec on the same graph instead (add_node2vec), n2v_params overrides
     embeddings.N2V_DEFAULTS. taste_scores, rank_substitutes and similar_recipes read context['method'].
+    cache_dir (node2vec only): load the trained vectors from there, or train and save them (see add_node2vec).
     """
     if method not in GRAPH_METHODS:
         raise ValueError(f"method must be one of {GRAPH_METHODS}, got {method!r}")
@@ -183,20 +187,28 @@ def build_graph_context(recipes, seed=42, method=GRAPH_METHOD, n2v_params=None):
     if method == 'ppr':
         precompute_ppr(context)
     else:
-        add_node2vec(context, seed=seed, **(n2v_params or {}))
+        add_node2vec(context, seed=seed, cache_dir=cache_dir, **(n2v_params or {}))
     return context
 
-def add_node2vec(context, seed=42, n_clusters=None, **params):
+def add_node2vec(context, seed=42, n_clusters=None, cache_dir=None, **params):
     """Trains node2vec on context['graph'] and adds to the context:
       n2v          the embeddings (embeddings.train_node2vec)
       n2v_comm     k-means clusters over the vectors, as many as Louvain found unless n_clusters is given
       n2v_recipe   per recipe: importance-weighted sum of its ingredient vectors and the total weight,
                    so rank_substitutes can leave the missing ingredient out in O(1)
+    With cache_dir, the vectors and clusters are loaded from a file when this exact graph, settings and seed
+    were trained before (milliseconds instead of seconds), otherwise trained and saved there.
     Does not change context['method']: use with_method to switch. Returns the context."""
     G = context['graph']
-    emb = n2v.train_node2vec(G, seed=seed, **params)
+    k = n_clusters or max(2, len(set(context['node_to_comm'].values())))    # as many clusters as Louvain
+    emb, comm = n2v.load_cached(cache_dir, G, seed, params, k) if cache_dir else (None, None)
+    if emb is None:
+        emb = n2v.train_node2vec(G, seed=seed, **params)
+        comm = n2v.embedding_communities(emb, k, seed)
+        if cache_dir:
+            n2v.save_cached(cache_dir, G, seed, params, k, emb, comm)
     context['n2v'] = emb
-    context['n2v_comm'] = n2v.embedding_communities(emb, n_clusters or max(2, len(context['communities'])), seed)
+    context['n2v_comm'] = comm
     recipe_sum = {}
     for node in G:
         if node[0] == 'R':
@@ -658,12 +670,24 @@ def meal_plan(recipes, pantry, use_subs=True, max_missing=2, sub_context=None, t
 
 if __name__ == '__main__':
     args = sys.argv[1:]
+    if '--warm-cache' in args:
+        # trains node2vec once for every strictness setting, so the app loads it from disk from the start
+        import time
+        driver = get_driver()
+        for label, min_importance in STRICTNESS.items():
+            t = time.perf_counter()
+            ctx = build_graph_context(load_recipes(driver, min_importance), method='node2vec', cache_dir=N2V_CACHE_DIR)
+            print(f"{label:<22} {'loaded' if ctx['n2v'].get('cached') else 'trained and saved'} "
+                  f"in {time.perf_counter() - t:.1f} s")
+        driver.close()
+        print(f"node2vec cache: {N2V_CACHE_DIR}")
+        sys.exit()
     method = 'node2vec' if '--node2vec' in args else GRAPH_METHOD
     pantry = [a for a in args if a != '--node2vec'] or ['egg', 'flour', 'milk']
     driver = get_driver()
     recipes = load_recipes(driver)
     driver.close()
-    sub_context = build_graph_context(recipes, method=method)
+    sub_context = build_graph_context(recipes, method=method, cache_dir=N2V_CACHE_DIR)
 
     print(f"Pantry: {', '.join(pantry)} (+ staples), importance >= {DEFAULT_IMPORTANCE}, substitutes on, "
           f"graph method {method}")
