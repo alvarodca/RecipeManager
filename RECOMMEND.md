@@ -8,7 +8,7 @@ tags: []
 
 Pick your ingredients and get the recipes you can cook, the best ingredient to buy next, a 3-item shopping list and a 5-day meal plan.
 
-- `app2.py`: Streamlit dashboard with four pages in the top bar: Tonight (recipe cards and one recipe in detail), Next shop (what to buy), This week (meal plan) and My kitchen (cuisine profile and the effect of the weights). Recipe pictures come from TheMealDB
+- `app.py`: Streamlit dashboard with four pages in the top bar: Tonight (recipe cards and one recipe in detail), Next shop (what to buy), This week (meal plan) and My kitchen (cuisine profile and the effect of the weights). Recipe pictures come from TheMealDB
 - `database/recommend.py`: the logic
 - `database/check_recommend.py`: checks the results are exact
 

@@ -14,66 +14,48 @@ streamlit run app.py
 
 Then open http://localhost:8501
 
-Figma: https://www.figma.com/board/kjflXm2fqTwZvQAnga2pIf/RecipeManager-%E2%80%94-Next-Steps?node-id=0-1&p=f&t=xdaA49TeRLiyJd2q-0
-
-Following text is just a brief step by step of how the project should be made, more as a guideline. Changes can be made at any time.
 
 ## Question/Objective
 
 I have x ingredients what can i make with them?
-## Data Extraction
 
-Tools such as TheMealDB API, Recipe API...
+## Data
 
-Most of the time will be used on normalization, name stripping and having a clean database
+Data is obtained from the [MealDB API](https://www.themealdb.com/api.php).
 
--Lowercase ingredients, trim spaces, and drop empty fields.
--Merge near-duplicates (for example "chicken breast" and "chicken breasts").
--Treat basics like salt, water, and oil as assumed available
+`data_extraction.ipynb`: Obtains the data from the API, sends it to csv files found in datasets
+`data_cleaning.ipnyb`: Performs a small EDA and standardization of recipes and ingredients as well as removing certain ingredients or recipes.
+`data_enrichment.ipnyb`: Enriches our current data providing a substitution score and importance for each ingredient in the recipe
+`manual_checking.ipynb`: Obtains a small subset for all of the different notebooks. To ensure that the LLM API calls are providing reasonable results
 
-Ouput of one row per (recipe, ingredient)
+Datasets -> Contain the initial and preprocessed datasets
+Enrichment Batches -> Contains CSVs with the enriched data
+Manual Checks -> Subsamples of our data with our marks and additional comments
 
-## Exploratory Analysis
+## Benchmarks
 
-- [x] Most frequent ingredients.
-- [x] Number of ingredients per recipe.
-- [ ] Recipes per category and area.
+Compares our graph method to other methods to see if they are correct
 
-- [x] Ingredient co-ocurrence and clustering
+## Database
 
-- [ ] Ranking recipes for recommendations
-  - [ ] the fraction of its ingredients the user has.
-  - [ ] List the missing ingredients and penalize recipes with many missing.
-        - [ ] function that takes a pantry and loops over all recipe_nodes -> Have/Missing/ Score
-  - [ ] Show partial matches (for example "you have 4 of 5") instead of only exact ones.
-  - [ ] Add a "buy one more ingredient" suggestion: the single ingredient that unlocks the most recipes.
+We use Neo4j to store our data.
 
-### Progress (data/data_loading.ipynb)
+`load_neo4j.py` -> Uses our parquet files to conver to a property graph
+`neo4j_tutorial.ipnyb` -> Just a tutorial for reference on working with our dataset on Neo4j (could delete it)
+`recommend.py` -> Contains the actual functions. loading the recipes, ranking them, substitutions...
+`check_recommend.py` -> Ensures our recommend function was implemented correctly (could delete it)
+`README.md` -> Graph Information
 
-Done:
-- Bipartite graph recipes ↔ ingredients, with salt, black pepper, oil, water and ice removed
-- Density and connected components
-- Ingredients per recipe (degree histogram) and most frequent ingredients (degree)
-- Ingredient degree on log–log scale: CCDF gives γ ≈ 2, close to scale-free
-- Removed 16 recipes with 2 or fewer ingredients and the ingredients left isolated
-- Co-occurrence graph with PMI weights and weak edges filtered
-- Centrality (degree, betweenness, PageRank)
-- Louvain communities + modularity, checked against recipe area
-- K-core "core pantry" and small-world check
-- Network plot coloured by community
-
-Not done yet:
-- Recipes per category and area
-- Ranking recipes for recommendations (match fraction, missing ingredients, "you have 4 of 5")
-- "Buy one more ingredient" suggestion
-- Compare co-occurrence graph with vs without hub ingredients
+Outside the database folder the `RECOMMEND.md` file contains additional information for this.
 
 ## Dashboard
 
-Input: an ingredient multi-select.
-Output: a ranked recipe list showing what is missing.
-A "next ingredient to add" suggestion.
-A plot of the ingredient clusters or network, highlighting the user's ingredients.
+Build with streamlit
+
+`app.py` Uses functions from `recommend.py`, provides styling values, the code which makes the dashboard possible
+`streamlit_examples.ipynb`: Contains an explanation of how the streamlit and app works alltogether.
+
+Docs contains a word document with what is implemented and what we have.
 
 ## State-of-the-art comparison
 
@@ -83,5 +65,3 @@ Recipe1M / Recipe1M+ (Salvador et al.).
 A food computing survey (for example Min et al.).
 TheMealDB's own premium multi-ingredient filter.
 
-## Optional elements
-Including a website with rankings from recipes

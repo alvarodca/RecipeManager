@@ -6,7 +6,10 @@
 *.pyc
 
 # Data
-*.csv
+#*.csv
 
 # Streamlit
 .streamlit/secrets.toml
+
+# VS Code
+*.vscode
