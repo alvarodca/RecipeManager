@@ -18,8 +18,11 @@ I have x ingredients what can i make with them?
 Data is obtained from the [MealDB API](https://www.themealdb.com/api.php).
 
 `data_extraction.ipynb`: Obtains the data from the API, sends it to csv files found in datasets
+
 `data_cleaning.ipnyb`: Performs a small EDA and standardization of recipes and ingredients as well as removing certain ingredients or recipes.
+
 `data_enrichment.ipnyb`: Enriches our current data providing a substitution score and importance for each ingredient in the recipe
+
 `manual_checking.ipynb`: Obtains a small subset for all of the different notebooks. To ensure that the LLM API calls are providing reasonable results
 
 Datasets -> Contain the initial and preprocessed datasets
@@ -35,9 +38,13 @@ Compares our graph method to other methods to see if they are correct
 We use Neo4j to store our data.
 
 `load_neo4j.py` -> Uses our parquet files to conver to a property graph
+
 `neo4j_tutorial.ipnyb` -> Just a tutorial for reference on working with our dataset on Neo4j (could delete it)
+
 `recommend.py` -> Contains the actual functions. loading the recipes, ranking them, substitutions...
+
 `check_recommend.py` -> Ensures our recommend function was implemented correctly (could delete it)
+
 `README.md` -> Graph Information
 
 Outside the database folder the `RECOMMEND.md` file contains additional information for this.
@@ -46,7 +53,9 @@ Outside the database folder the `RECOMMEND.md` file contains additional informat
 
 Build with streamlit
 
+
 `app.py` Uses functions from `recommend.py`, provides styling values, the code which makes the dashboard possible
+
 `streamlit_examples.ipynb`: Contains an explanation of how the streamlit and app works alltogether.
 
 Docs contains a word document with what is implemented and what we have.

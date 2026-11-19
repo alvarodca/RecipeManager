@@ -31,6 +31,7 @@ from collections import Counter, defaultdict
 import numpy as np
 import scipy.sparse as sp
 import networkx as nx
+import math
 from dotenv import load_dotenv
 from neo4j import GraphDatabase
 
@@ -50,6 +51,10 @@ MIN_SUB_SCORE = 0.7
 FULL_RECIPE_SIZE = 5    # recipes with fewer ingredients than this are worth less when unlocked
 TASTE_WEIGHT = 2        # a recipe very close to the ones you like is worth up to 1 + TASTE_WEIGHT times more
 MAIN_TYPES = {'Meat', 'Seafood', 'Plant-Based', 'Mains / Starches'}    # macro categories used by the meal plan
+NOT_MAIN_WORDS = (
+    "cake", "pudding", "cookie", "pie", "tart", "brownie",
+    "dessert", "sweet", "dulce", "pancake", "waffle", "muffin","breakfast"
+) # Elements such as Vegan Pie were considered as vegans instead of desserts therefore being recommended.
 VARIETY_PENALTY = 0.5   # how much the meal plan avoids a dish similar to one already planned
 NEARLY_CREDIT = 0.1     # share of a recipe's value for taking it from 2 missing ingredients to 1
 STAPLES = {'salt', 'black pepper', 'oil', 'water', 'ice'}
@@ -74,7 +79,7 @@ def list_ingredients(driver):
     rows = run(driver, "MATCH (i:Ingredient {is_staple: false}) RETURN i.name AS name ORDER BY name")
     return [row['name'] for row in rows]
 
-def load_recipes(driver, min_importance=DEFAULT_IMPORTANCE):
+def load_recipes(driver):
     """
     Loads every recipe with all its non-staple ingredients in one single query. 
     Each ingredient has its importance, whether it is
@@ -102,13 +107,14 @@ def load_recipes(driver, min_importance=DEFAULT_IMPORTANCE):
         ORDER BY recipe
     ''', min_score=MIN_SUB_SCORE)
 
-    # Flag an ingredient with required if its value is higher than the minimum importance
-    for recipe in recipes:
-        for ingredient in recipe['ingredients']:
-            ingredient['required'] = ingredient['importance'] >= min_importance
+    return recipes 
 
-    # Drops any recipe with zero required ingredients
-    return [recipe for recipe in recipes if any(i['required'] for i in recipe['ingredients'])]
+def with_strictness(recipes, min_importance=DEFAULT_IMPORTANCE):
+    """Marks each ingredient required or not, and drops recipes with nothing required."""
+    for r in recipes:
+        for i in r['ingredients']:
+            i['required'] = i['importance'] >= min_importance
+    return [r for r in recipes if any(i['required'] for i in r['ingredients'])]
 
 
 def recipe_details(driver, recipe_id):
@@ -230,11 +236,6 @@ def with_method(context, method):
     return {**context, 'method': method}
 
 
-def _cos(a, b):
-    na, nb = np.linalg.norm(a), np.linalg.norm(b)
-    return float(a @ b / (na * nb)) if na > 0 and nb > 0 else 0.0
-
-
 def n2v_recipe_context(context, recipe_id, leave_out=None):
     """The 'flavour' of a recipe in embedding space: importance-weighted mean of its ingredient vectors,
     without leave_out (the ingredient being replaced). Falls back to the recipe's own vector."""
@@ -265,31 +266,6 @@ def n2v_substitute_closeness(context, recipe_id, ingredient, names):
             cos = n2v.cosine_to(context['n2v'], target, [('I', n) for n in names])
             cache[key] = [0.0 if np.isnan(c) else max(0.0, float(c)) for c in cos]
     return cache[key]
-
-
-# Following code computes Personalized Page Rank at a specific recipe node
-def recipe_ppr(context, recipe_id, alpha = 0.85):
-    """
-    Computes personalized page rank, additionally, if it is already computed it caches it
-    The main difference between personalized page rank and page rank is that page rank is node independent,
-    however, here we personalize it by setting preference nodes which work as our initial nodes, which allows
-    for obtaining their page rank values. Additionally, it always resets to the initial recipe,
-    therefore the main ingredients of that recipe obtain an elevated probability mass.
-    """
-    cache = context["ppr"]
-    if recipe_id in cache:
-        return cache[recipe_id]
-
-    # Initializing the graph to compute personalized page rank
-    G = context["graph"]
-    r_node = ("R", recipe_id)
-    if r_node not in G:
-        cache[recipe_id] = {}
-        return cache[recipe_id]
-
-    scores = nx.pagerank(G, alpha=alpha, personalization={r_node: 1.0}, weight="weight")
-    cache[recipe_id] = scores
-    return scores 
 
 def precompute_ppr(context, alpha=0.85, tol=1e-6, max_iter=100):
     """
@@ -571,7 +547,7 @@ def best_next_ingredients(recipes, pantry, use_subs=True, top_n=5, taste=None, s
             option = {m: 1.0}
             if use_subs and subs[m]:
                 ranked = rank_substitutes(sub_context, recipe['recipe_id'], subs[m], m) if sub_context else subs[m]
-                option |= {s['name']: s['final_score'] if 'final_score' in s else s['score'] for s in ranked}
+                option |= {s['name']: s['score'] for s in ranked}
             options.append(option)
 
         # Finds any single ingredient that covers missing items at once (missing ingredient is 1 in thsi case)
@@ -624,43 +600,49 @@ def shopping_list(recipes, pantry, use_subs=True, k=3, taste=None, sub_context=N
     return steps
 
 
-def similarity(a, b, context=None):
+def similarity(G, a, b):
     """
-    How alike two recipes are, from 0 to 1: half shared ingredients (Jaccard), half same category.
-    With a context that has node2vec embeddings: the cosine of the two recipe vectors (below 0 counts as 0).
+    How alike two recipes are, from 0 to 1: half shared ingredients
+    Uses Adamic-Adar on the recipe graph, normalized so identical dishes score 1.
     """
-    if context is not None and 'n2v' in context:
-        va, vb = (n2v.vector(context['n2v'], ('R', r['recipe_id'])) for r in (a, b))
-        if va is not None and vb is not None:
-            return max(0.0, float(va @ vb))
-    a_names, b_names = ({i['name'] for i in recipe['ingredients']} for recipe in (a, b))
-    return 0.5 * len(a_names & b_names) / len(a_names | b_names) + 0.5 * (a['category'] == b['category'])
+    na, nb = ('R', a['recipe_id']), ('R', b['recipe_id'])
+    # Applies adamic adar
+    (_, _, shared), = nx.adamic_adar_index(G, [(na, nb)])
+    own = lambda node: sum(1 / math.log(G.degree(n)) for n in G[node] if G.degree(n) > 1)
+    norm = math.sqrt(own(na) * own(nb))
+    return shared / norm if norm else 0.0
 
 
-def meal_plan(recipes, pantry, use_subs=True, max_missing=2, sub_context=None, taste=None, days=5,
-              variety='jaccard'):
+def meal_plan(recipes, pantry, use_subs=True, max_missing=2, sub_context=None, taste=None, days=5):
     """
     One main dish per day. Greedy with variety (maximal marginal relevance): each day takes the dish with the best
     score = match x (1 + TASTE_WEIGHT x taste) - VARIETY_PENALTY x similarity to the closest dish already planned
     What you buy for one day stays in the pantry, so later days prefer dishes that reuse the same shopping.
-    variety = 'jaccard' (default): similarity by shared ingredients and category;
-              'node2vec': cosine of the recipe vectors (needs a sub_context with embeddings).
     """
-    if variety not in ('jaccard', 'node2vec'):
-        raise ValueError(f"variety must be 'jaccard' or 'node2vec', got {variety!r}")
-    if variety == 'node2vec' and (sub_context is None or 'n2v' not in sub_context):
-        raise ValueError("variety='node2vec' needs a sub_context with node2vec embeddings")
-    sim_context = sub_context if variety == 'node2vec' else None
-    mains = {r['recipe_id']: r for r in recipes if r['macro_category'] in MAIN_TYPES}
+    
+    # Filtering for main dishes to propose in the meal plan
+    mains = {
+        r['recipe_id']: r for r in recipes
+        if r['macro_category'] in MAIN_TYPES
+        and r.get('category') != 'Dessert'
+        and not any(word in r['recipe'].lower() for word in NOT_MAIN_WORDS)
+    }
+
     pantry, planned, plan = set(pantry), [], []
     bought_on = {}   # ingredient -> the day it is bought for
+
+    # Iterating through each of the weekdays
     for day in range(1, days + 1):
+        # Ranks recipes
         rows = rank_recipes(mains.values(), pantry, use_subs, max_missing, sub_context, taste)
         if not rows:
             break
+        # Orders by score
         for row in rows:
-            closest = max((similarity(mains[row['recipe_id']], other, sim_context) for other in planned), default=0)
+            closest = max((similarity(G, mains[row['recipe_id']], other) for other in planned), default=0)
             row['score'] = row['match'] * (1 + TASTE_WEIGHT * row['taste']) - VARIETY_PENALTY * closest
+
+        # Takes this new meal to provide variety with respect to a different recipe
         best = max(rows, key=lambda row: row['score'])
         best['day'] = day
         used = best['have'] + [swap.split(' instead of ')[0] for swap in best['swaps']]
@@ -674,23 +656,14 @@ def meal_plan(recipes, pantry, use_subs=True, max_missing=2, sub_context=None, t
 
 if __name__ == '__main__':
     args = sys.argv[1:]
-    if '--warm-cache' in args:
-        # trains node2vec once for every strictness setting, so the app loads it from disk from the start
-        import time
-        driver = get_driver()
-        for label, min_importance in STRICTNESS.items():
-            t = time.perf_counter()
-            ctx = build_graph_context(load_recipes(driver, min_importance), method='node2vec', cache_dir=N2V_CACHE_DIR)
-            print(f"{label:<22} {'loaded' if ctx['n2v'].get('cached') else 'trained and saved'} "
-                  f"in {time.perf_counter() - t:.1f} s")
-        driver.close()
-        print(f"node2vec cache: {N2V_CACHE_DIR}")
-        sys.exit()
     method = 'node2vec' if '--node2vec' in args else GRAPH_METHOD
     pantry = [a for a in args if a != '--node2vec'] or ['egg', 'flour', 'milk']
+
     driver = get_driver()
-    recipes = load_recipes(driver)
+    all_recipes = load_recipes(driver)
     driver.close()
+
+    recipes = with_strictness(all_recipes, DEFAULT_IMPORTANCE)
     sub_context = build_graph_context(recipes, method=method, cache_dir=N2V_CACHE_DIR)
 
     print(f"Pantry: {', '.join(pantry)} (+ staples), importance >= {DEFAULT_IMPORTANCE}, substitutes on, "
