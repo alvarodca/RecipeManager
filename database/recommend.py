@@ -653,6 +653,7 @@ def meal_plan(recipes, pantry, use_subs=True, max_missing=2, sub_context=None, t
     sim_context = sub_context if variety == 'node2vec' else None
     mains = {r['recipe_id']: r for r in recipes if r['macro_category'] in MAIN_TYPES}
     pantry, planned, plan = set(pantry), [], []
+    bought_on = {}   # ingredient -> the day it is bought for
     for day in range(1, days + 1):
         rows = rank_recipes(mains.values(), pantry, use_subs, max_missing, sub_context, taste)
         if not rows:
@@ -662,6 +663,9 @@ def meal_plan(recipes, pantry, use_subs=True, max_missing=2, sub_context=None, t
             row['score'] = row['match'] * (1 + TASTE_WEIGHT * row['taste']) - VARIETY_PENALTY * closest
         best = max(rows, key=lambda row: row['score'])
         best['day'] = day
+        used = best['have'] + [swap.split(' instead of ')[0] for swap in best['swaps']]
+        best['bought_earlier'] = {name: bought_on[name] for name in used if name in bought_on}
+        bought_on.update({name: day for name in best['missing']})
         plan.append(best)
         planned.append(mains.pop(best['recipe_id']))
         pantry |= set(best['missing'])

@@ -73,7 +73,7 @@ Your pantry always includes the staples, so oil can stand in for butter.
 | **value** | What the ingredients to buy are ranked by, see below |
 | **recipes completed** | How many recipes become cookable if you buy that ingredient |
 | **recipes 1 step away** | Recipes missing 2 ingredients where that ingredient covers one of them, so they'd be missing only 1 |
-| **Shopping list** | Greedy: take the best ingredient, add it to the pantry and repeat 3 times. "new recipes" = recipes completed at that step, "recipes you can cook" = running total |
+| **Shopping list** | Greedy: take the best ingredient, add it to the pantry and repeat 3 times. "added recipes" = recipes completed at that step, "total you can cook" = running total |
 | **Add to my pantry** | Adds the best ingredient to your pantry, and everything recalculates |
 | **match** (recipes table) | Importance-weighted share of the recipe you have, see `check_recipe` above |
 | **moved** (recipes table) | Positions gained or lost compared with the ranking where every ingredient counts the same. It shows the effect of the weights |
@@ -104,6 +104,8 @@ The "recipes completed" count is exact. `check_recommend.py` tries buying every 
 2. Each day takes the dish with the best `match × (1 + 2 × taste) − 0.5 × similarity`, where similarity is measured against the closest dish already planned: half shared ingredients (Jaccard), half same category.
 3. What you buy for one day is added to the pantry, so the next days prefer dishes that reuse the same shopping.
 4. The shopping for the week is everything missing across the 5 days.
+
+On the page, each day gets a coloured band at the top of its card (`day_status`): red when something is left to buy, yellow when it relies on a swap or on something bought for an earlier day ("Uses Day 1", with a line such as "bread from Day 1"; `meal_plan` keeps these in `bought_earlier`), green when your pantry covers it. Above the days, `week_summary` counts the week's distinct ingredients as have / swap / to buy.
 
 This is greedy (maximal marginal relevance), not the best possible week. Quantities are not tracked, so an ingredient is never used up.
 
