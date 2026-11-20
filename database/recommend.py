@@ -15,14 +15,16 @@ Rules:
   - The match of a recipe is weighted by importance: missing the chicken costs more than missing the garnish.
   - An ingredient to buy is ranked by the value of the recipes it unlocks, not by how many (see recipe_value).
 
-Graph method (build_graph_context(..., method=...)), for taste and the context-aware substitutes:
-  - 'ppr' (default):  Personalized PageRank + Louvain communities
-  - 'node2vec':       node2vec embeddings (database/embeddings.py) + k-means clusters
+Graph method: node2vec (database/embeddings.py), used for taste only (closeness to the liked recipes).
+  - The vectors are read from data/node2vec/*.csv (committed), so the app never trains on start-up.
+  - Substitutes are scored by Gemini alone (SUBSTITUTE_CONTEXT = False): the benchmark found the graph part
+    of the substitute score did no better.
+  - Personalized PageRank + Louvain ('ppr') was the previous method. Its code is kept below but disabled
+    (PPR_ENABLED = False); the benchmarks turn it on to compare the two.
   Everything else (cookable, best ingredient, shopping list) is exact set logic and does not change.
 
 Usage: python database/recommend.py egg flour milk
-       python database/recommend.py --node2vec egg flour milk
-       python database/recommend.py --warm-cache     # train node2vec for every strictness setting once
+       python database/recommend.py --warm-cache     # train node2vec and store the vectors (only after a data change)
 """
 import os
 import sys
@@ -59,8 +61,15 @@ VARIETY_PENALTY = 0.5   # how much the meal plan avoids a dish similar to one al
 NEARLY_CREDIT = 0.1     # share of a recipe's value for taking it from 2 missing ingredients to 1
 STAPLES = {'salt', 'black pepper', 'oil', 'water', 'ice'}
 GRAPH_METHODS = ('ppr', 'node2vec')
-GRAPH_METHOD = 'ppr'    # default graph signal; 'node2vec' is selectable (see build_graph_context)
-N2V_CACHE_DIR = Path(__file__).resolve().parent / '.n2v_cache'   # trained node2vec vectors (app and CLI)
+GRAPH_METHOD = 'node2vec'   # the graph method of the app (taste)
+# Personalized PageRank + Louvain (method='ppr'): disabled, node2vec replaced it. The code is kept for reference
+# and for the benchmarks, which set this to True to compare both methods.
+PPR_ENABLED = False
+# Graph part of the substitute score (PageRank + Louvain, or node2vec + k-means; see rank_substitutes).
+# Off: a substitute is scored by Gemini alone. The benchmark found it changed under 1% of the swaps users see.
+SUBSTITUTE_CONTEXT = False
+# Trained node2vec vectors, one CSV per graph (committed, so the app never trains on start-up)
+N2V_CACHE_DIR = Path(__file__).resolve().parent.parent / 'data' / 'node2vec'
 
 
 def get_driver():
@@ -142,13 +151,13 @@ def build_graph_context(recipes, seed=42, method=GRAPH_METHOD, n2v_params=None, 
     Builds a NetworkX graph of Recipes, Ingredients, Categories and Areas.
     Uses Louvain community detection for an initial partitition into culinary clusters.
 
-    method = 'ppr' (default): also precomputes the Personalized PageRank of every recipe.
-    method = 'node2vec': trains node2vec on the same graph instead (add_node2vec), n2v_params overrides
-    embeddings.N2V_DEFAULTS. taste_scores, rank_substitutes and similar_recipes read context['method'].
-    cache_dir (node2vec only): load the trained vectors from there, or train and save them (see add_node2vec).
+    method = 'node2vec' (default): node2vec vectors of the graph (add_node2vec), n2v_params overrides
+    embeddings.N2V_DEFAULTS. cache_dir: read the stored vectors from there, or train and store them.
+    method = 'ppr' (disabled, needs PPR_ENABLED): Personalized PageRank instead, the previous method.
+    taste_scores, rank_substitutes and similar_recipes read context['method'].
+    The Louvain communities are always computed: their number sets the number of node2vec k-means clusters.
     """
-    if method not in GRAPH_METHODS:
-        raise ValueError(f"method must be one of {GRAPH_METHODS}, got {method!r}")
+    _check_method(method)
     G = nx.Graph()
 
     # Storing the recipes
@@ -191,7 +200,8 @@ def build_graph_context(recipes, seed=42, method=GRAPH_METHOD, n2v_params=None, 
     "method": method,
     }
     if method == 'ppr':
-        precompute_ppr(context)
+        if SUBSTITUTE_CONTEXT:          # only the substitute score reads the per-recipe PageRank
+            precompute_ppr(context)
     else:
         add_node2vec(context, seed=seed, cache_dir=cache_dir, **(n2v_params or {}))
     return context
@@ -202,8 +212,9 @@ def add_node2vec(context, seed=42, n_clusters=None, cache_dir=None, **params):
       n2v_comm     k-means clusters over the vectors, as many as Louvain found unless n_clusters is given
       n2v_recipe   per recipe: importance-weighted sum of its ingredient vectors and the total weight,
                    so rank_substitutes can leave the missing ingredient out in O(1)
-    With cache_dir, the vectors and clusters are loaded from a file when this exact graph, settings and seed
-    were trained before (milliseconds instead of seconds), otherwise trained and saved there.
+    With cache_dir, the vectors and clusters are read from a CSV there when this exact graph, settings and seed
+    were trained before (no training, no gensim or scikit-learn), otherwise trained and written there.
+    Write them ahead of time with: python database/recommend.py --warm-cache
     Does not change context['method']: use with_method to switch. Returns the context."""
     G = context['graph']
     k = n_clusters or max(2, len(set(context['node_to_comm'].values())))    # as many clusters as Louvain
@@ -226,11 +237,17 @@ def add_node2vec(context, seed=42, n_clusters=None, cache_dir=None, **params):
     return context
 
 
+def _check_method(method):
+    if method not in GRAPH_METHODS:
+        raise ValueError(f"method must be one of {GRAPH_METHODS}, got {method!r}")
+    if method == 'ppr' and not PPR_ENABLED:
+        raise ValueError("PageRank + Louvain ('ppr') is disabled, node2vec replaced it (set PPR_ENABLED = True)")
+
+
 def with_method(context, method):
     """The same context read with another graph method (shares the graph, caches and embeddings).
     'ppr' fills its PageRank cache on demand if build_graph_context did not precompute it."""
-    if method not in GRAPH_METHODS:
-        raise ValueError(f"method must be one of {GRAPH_METHODS}, got {method!r}")
+    _check_method(method)
     if method == 'node2vec' and 'n2v' not in context:
         raise ValueError("this context has no node2vec embeddings, call add_node2vec first")
     return {**context, 'method': method}
@@ -266,6 +283,35 @@ def n2v_substitute_closeness(context, recipe_id, ingredient, names):
             cos = n2v.cosine_to(context['n2v'], target, [('I', n) for n in names])
             cache[key] = [0.0 if np.isnan(c) else max(0.0, float(c)) for c in cos]
     return cache[key]
+
+
+# ---------------------------------------------------------------------------------------------------
+# Personalized PageRank: DISABLED (PPR_ENABLED = False). node2vec replaced it; kept for the benchmarks.
+# ---------------------------------------------------------------------------------------------------
+
+# Following code computes Personalized Page Rank at a specific recipe node
+def recipe_ppr(context, recipe_id, alpha = 0.85):
+    """
+    Computes personalized page rank, additionally, if it is already computed it caches it
+    The main difference between personalized page rank and page rank is that page rank is node independent,
+    however, here we personalize it by setting preference nodes which work as our initial nodes, which allows
+    for obtaining their page rank values. Additionally, it always resets to the initial recipe,
+    therefore the main ingredients of that recipe obtain an elevated probability mass.
+    """
+    cache = context["ppr"]
+    if recipe_id in cache:
+        return cache[recipe_id]
+
+    # Initializing the graph to compute personalized page rank
+    G = context["graph"]
+    r_node = ("R", recipe_id)
+    if r_node not in G:
+        cache[recipe_id] = {}
+        return cache[recipe_id]
+
+    scores = nx.pagerank(G, alpha=alpha, personalization={r_node: 1.0}, weight="weight")
+    cache[recipe_id] = scores
+    return scores 
 
 def precompute_ppr(context, alpha=0.85, tol=1e-6, max_iter=100):
     """
@@ -321,7 +367,7 @@ def rank_substitutes(context, recipe_id, candidate_subs, ingredient=None):
     if not candidate_subs:
         return []
 
-    if context.get('method', 'ppr') == 'node2vec':
+    if context.get('method', GRAPH_METHOD) == 'node2vec':
         raw_ppr = n2v_substitute_closeness(context, recipe_id, ingredient, [s['name'] for s in candidate_subs])
         node_to_comm = context['n2v_comm']
     else:
@@ -389,7 +435,8 @@ def taste_scores(context, liked_ids, method=None):
 def taste_raw(context, seeds, method=None):
     """The raw closeness to the seed recipes that taste_scores ranks by: node -> value (higher = closer).
     PageRank mass for 'ppr', cosine to the centroid of the seed vectors for 'node2vec'."""
-    method = method or context.get('method', 'ppr')
+    method = method or context.get('method', GRAPH_METHOD)
+    _check_method(method)
     graph = context['graph']
     if method == 'node2vec':
         emb = context['n2v']
@@ -447,7 +494,7 @@ def check_recipe(recipe, pantry, use_subs=True, sub_context=None):
             # ranked over all the substitutes of the ingredient, so the scores do not depend on the pantry
             pool = (
                 rank_substitutes(sub_context, recipe['recipe_id'], ingredient['subs'], name)
-                if sub_context
+                if sub_context and SUBSTITUTE_CONTEXT
                 else ingredient['subs']
             )
             subs = [s for s in pool if s['name'] in pantry]
@@ -546,7 +593,8 @@ def best_next_ingredients(recipes, pantry, use_subs=True, top_n=5, taste=None, s
         for m in missing:
             option = {m: 1.0}
             if use_subs and subs[m]:
-                ranked = rank_substitutes(sub_context, recipe['recipe_id'], subs[m], m) if sub_context else subs[m]
+                ranked = (rank_substitutes(sub_context, recipe['recipe_id'], subs[m], m)
+                          if sub_context and SUBSTITUTE_CONTEXT else subs[m])
                 option |= {s['name']: s['score'] for s in ranked}
             options.append(option)
 
@@ -656,15 +704,26 @@ def meal_plan(recipes, pantry, use_subs=True, max_missing=2, sub_context=None, t
 
 if __name__ == '__main__':
     args = sys.argv[1:]
-    method = 'node2vec' if '--node2vec' in args else GRAPH_METHOD
-    pantry = [a for a in args if a != '--node2vec'] or ['egg', 'flour', 'milk']
+    if '--warm-cache' in args:
+        # trains node2vec over all recipes and stores the vectors in data/node2vec/, so the app only reads them.
+        # One graph serves every strictness setting. Needed only when the recipes in Neo4j or N2V_DEFAULTS change
+        import time
+        driver = get_driver()
+        t = time.perf_counter()
+        ctx = build_graph_context(load_recipes(driver), method='node2vec', cache_dir=N2V_CACHE_DIR)
+        print(f"{'loaded' if ctx['n2v'].get('cached') else 'trained and saved'} in {time.perf_counter() - t:.1f} s")
+        driver.close()
+        print(f"node2vec vectors: {N2V_CACHE_DIR} (commit this folder so nobody trains on start-up)")
+        sys.exit()
+    method = GRAPH_METHOD
+    pantry = args or ['egg', 'flour', 'milk']
 
     driver = get_driver()
     all_recipes = load_recipes(driver)
     driver.close()
 
     recipes = with_strictness(all_recipes, DEFAULT_IMPORTANCE)
-    sub_context = build_graph_context(recipes, method=method, cache_dir=N2V_CACHE_DIR)
+    sub_context = build_graph_context(all_recipes, method=method, cache_dir=N2V_CACHE_DIR)
 
     print(f"Pantry: {', '.join(pantry)} (+ staples), importance >= {DEFAULT_IMPORTANCE}, substitutes on, "
           f"graph method {method}")

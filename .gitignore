@@ -14,5 +14,4 @@
 # VS Code
 *.vscode
 
-# Trained node2vec vectors (rebuilt automatically)
-database/.n2v_cache/
+*.csv
