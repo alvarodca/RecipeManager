@@ -17,7 +17,7 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
-from database.recommend import (N2V_CACHE_DIR, STRICTNESS, with_strictness, best_next_ingredients, build_graph_context,
+from database.recommend import (GRAPH_METHOD, GRAPH_METHODS, N2V_CACHE_DIR, STRICTNESS, with_strictness, best_next_ingredients, build_graph_context,
                                 count_cookable, get_driver, list_ingredients, load_recipes,score_recipe,
                                 meal_plan, rank_recipes, recipe_details, shopping_list, taste_scores)
 
@@ -56,11 +56,10 @@ STATUS_TEXT = {"have": "#0a7a0a", "swap": "#9a6400", "missing": "#b52f2f"}   # d
 def connect():
     return get_driver()
 
-# NetworkX graph with its node2vec vectors (read from data/node2vec, not trained), used for taste.
-# Built once over all recipes: the graph does not depend on the strictness setting.
-@st.cache_resource(show_spinner="Loading the recipe graph and its node2vec vectors...")
-def cached_graph_context():
-    return build_graph_context(cached_recipes(), method="node2vec", cache_dir=N2V_CACHE_DIR)
+# NetworkX graph with Louvain and personalized page rank for caching
+@st.cache_resource(show_spinner="Building the recipe graph (node2vec trains once, then loads from disk)...")
+def cached_graph_context( method=GRAPH_METHOD):
+    return build_graph_context(cached_recipes(), method=method, cache_dir=N2V_CACHE_DIR)
 
 # Obtains all recipes, ingredients and substitutes
 @st.cache_data
@@ -376,10 +375,14 @@ with st.sidebar:
                                "A looser setting treats garnishes as optional.")
     use_subs = st.toggle("Allow substitutes", value=True, help="For example lard instead of butter")
     max_missing = st.slider("Allow up to this many missing ingredients", 0, 3, 2)
+    graph_method = st.selectbox("Graph method", GRAPH_METHODS, index=GRAPH_METHODS.index(GRAPH_METHOD),
+                                format_func={"ppr": "PageRank + Louvain", "node2vec": "node2vec"}.get,
+                                help="How taste and the substitute choice use the recipe graph. "
+                                     "node2vec trains embeddings the first time (a few seconds).")
 
     # Selects recipes and context required based on current strictness
     all_recipes = with_strictness(cached_recipes(), STRICTNESS[strictness])
-    sub_context = cached_graph_context()
+    sub_context =cached_graph_context(graph_method)
     types = sorted({r["macro_category"] for r in all_recipes if r["macro_category"]})
     chosen_types = st.multiselect("Recipe types", types, placeholder="All types")
 
@@ -678,42 +681,60 @@ def kitchen():
         right.caption(" · ".join(filter(None, [info["area"], info["category"], f"match {row['match']:.0%}"]))
                         + ". The closer to the dish, the more the ingredient matters. The larger the circle, the larger its actual weight")
         right.html(importance_list(shown))
+    # add a little space here
+    st.write("")
+    # Why the weights matter, using the recipe picked above
+    st.subheader("Why the weights matter")
+    st.markdown("Missing the chicken in a curry isn't the same as missing the parsley on top. "
+                "Counting treats both as one missing ingredient. We weight each ingredient by its importance.")
+
+    a, b = st.columns(2)
+    a.metric("Counting", f"{row['plain_match']:.0%}")
+    b.metric("Weighted", f"{row['match']:.0%}", delta=f"{row['match'] - row['plain_match']:+.0%}")
+
+    gaps = [f"{name} ({imp:.2f})" for name, imp, state, _ in shown if state != "have"]
+    if row["match"] >= row["plain_match"]:
+        why = "Weighted is higher because what you don't have isn't very important"
+    else:
+        why = "Weighted is lower because you're missing important ingredients"
+    st.caption(f"{why}: {', '.join(gaps) or 'nothing'}.")
+
     # Cuisine profile: every recipe within reach adds its match to its area
     areas = Counter()
-    for row in ranked:
-        if row["area"]:
-            areas[row["area"]] += row["match"]
+    for r in ranked:
+        if r["area"]:
+            areas[r["area"]] += r["match"]
     if areas:
         st.subheader(f"Your kitchen leans {areas.most_common(1)[0][0]}")
         st.bar_chart(pd.DataFrame(areas.most_common(6), columns=["cuisine", "score"]), x="cuisine", y="score",
                      horizontal=True, sort=False)
         st.caption("Score = sum of the match of the recipes within reach, by cuisine.")
 
-    table, _ = ranking_table()
-    st.subheader("Why the weights matter")
-    st.dataframe(table[["recipe", "plain_match", "match", "moved"]].head(10), hide_index=True,
-                 column_config={"plain_match": st.column_config.ProgressColumn("counting", min_value=0, max_value=1),
-                                "match": st.column_config.ProgressColumn("weighted", min_value=0, max_value=1),
-                                "moved": st.column_config.NumberColumn("positions moved", format="%+d")})
-    st.caption("Counting treats every ingredient the same, which is what pantry apps do. "
-               "Weighted uses the importance of each ingredient in the recipe.")
-
     if best:
         st.subheader("How Shop Smarter ranks ingredients")
-        st.dataframe(
-            pd.DataFrame(best)[["ingredient", "value", "completes", "nearly"]],
-            hide_index=True,
-            column_config={
-                "value": st.column_config.NumberColumn("value score", format="%.2f"),
-                "completes": "recipes completed",
-                "nearly": "recipes 1 step away",
-            },
-        )
-        st.caption(
-            "An ingredient's value score weights the recipes it unlocks by recipe size, cuisine variety, "
-            "and closeness to your liked recipes — so 2 strong matches can outrank 3 weaker ones. "
-            "The 3-item shopping list runs this greedily, updating your pantry after each step."
-        )
+        st.markdown("Each ingredient earns points for the recipes it would let you cook: "
+                    "**about 1 point** for every recipe it completes (more if it's close to recipes you like), "
+                    "and **0.1** for every recipe it brings one step closer. Similar dishes count less "
+                    "(a 2nd dessert is worth ½, a 3rd ⅓), so unlocking five desserts doesn't win automatically.")
+
+        top = pd.DataFrame(best[:3])
+        top["unlocks"] = top["unlocked"].apply(lambda names: ", ".join(names[:3]) + ("…" if len(names) > 3 else ""))
+        st.dataframe(top[["ingredient", "value", "completes", "nearly", "unlocks"]], hide_index=True,
+                     column_config={"value": st.column_config.NumberColumn("points", format="%.2f"),
+                                    "completes": "completes",
+                                    "nearly": "1 step closer",
+                                    "unlocks": "lets you cook"})
+
+        # Explain the ranking with the user's own results (e.g. beef beats pork)
+        first = best[0]
+        most_nearly = max(best, key=lambda r: r["nearly"])
+        if most_nearly is not first:
+            st.caption(f"**{most_nearly['ingredient'].capitalize()}** brings more recipes one step closer "
+                       f"({most_nearly['nearly']} vs {first['nearly']}), but **{first['ingredient']}** finishes "
+                       f"{first['completes']} recipes right away, and a finished recipe is worth ten times a near-miss.")
+
+        st.caption("The 3-item shopping list repeats this: buy the top ingredient, add it to your pantry, then rank again.")
+
 
    
 

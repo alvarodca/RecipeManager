@@ -675,7 +675,7 @@ def meal_plan(recipes, pantry, use_subs=True, max_missing=2, sub_context=None, t
         and r.get('category') != 'Dessert'
         and not any(word in r['recipe'].lower() for word in NOT_MAIN_WORDS)
     }
-
+    G = sub_context["graph"]          
     pantry, planned, plan = set(pantry), [], []
     bought_on = {}   # ingredient -> the day it is bought for
 
