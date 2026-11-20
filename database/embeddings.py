@@ -1,4 +1,5 @@
-"""node2vec embeddings of the recipe graph (the alternative to Personalized PageRank + Louvain).
+"""node2vec embeddings of the recipe graph: the graph method the app uses for taste
+(it replaced Personalized PageRank + Louvain, which is kept in recommend.py but disabled).
 
 node2vec (Grover & Leskovec, 2016) = biased second-order random walks + skip-gram (word2vec).
 Each node gets a vector; nodes that appear close to each other in the walks get similar vectors.
@@ -18,9 +19,10 @@ q > 1 stays around the start (nodes with the same neighbours, structural roles s
 
 Reproducible: the walks use random.Random(seed), word2vec runs with one worker and a stable hash.
 
-Disk cache (load_cached / save_cached): training takes a few seconds, so the vectors and the k-means clusters
-can be saved to a file named after a hash of the graph (edges and weights), the settings and the seed.
-Same graph + settings + seed -> same file, so a restart loads it instead of training again.
+Stored vectors (load_cached / save_cached): training takes minutes (about 4 with 160 walks), so the vectors and the k-means clusters are
+written to a CSV in data/node2vec/, named after a fingerprint of the graph (edges and weights), the settings and
+the seed. Same graph + settings + seed -> same file, so the app reads it instead of training. The folder is
+committed, so nobody trains on start-up; if the data or the settings change, the app trains once and writes a new file.
 """
 import bisect
 import hashlib
@@ -36,7 +38,7 @@ import numpy as np
 N2V_DEFAULTS = {
     'dimensions': 64,
     'walk_length': 30,
-    'num_walks': 10,
+    'num_walks': 160,     # benchmark Part 7: the most stable and accurate setting tested (was 10)
     'p': 1.0,
     'q': 0.5,
     'window': 5,
@@ -119,46 +121,67 @@ def embedding_communities(emb, n_clusters, seed=42):
     return {node: int(label) for node, label in zip(emb['nodes'], labels)}
 
 
-CACHE_VERSION = 1      # change it when the walks or the training change, so old files are not used
+CACHE_VERSION = 2      # change it when the walks, the training or the file format change, so old files are not used
 
 
-def cache_file(cache_dir, G, seed, params, n_clusters):
-    """The cache file for this graph, settings, seed and number of clusters"""
+def fingerprint(G, seed, params, n_clusters):
+    """A hash of the graph (every edge and weight), the settings, the seed and the number of clusters"""
     h = hashlib.sha1(json.dumps({'version': CACHE_VERSION, 'params': N2V_DEFAULTS | params, 'seed': seed,
                                  'clusters': n_clusters}, sort_keys=True).encode())
     for edge in sorted((*sorted((repr(u), repr(v))), round(float(w), 6)) for u, v, w in G.edges(data='weight', default=1.0)):
         h.update(repr(edge).encode())
-    return Path(cache_dir) / f"node2vec_{h.hexdigest()[:20]}.npz"
+    return h.hexdigest()[:20]
+
+
+def cache_file(cache_dir, G, seed, params, n_clusters):
+    """The vectors file for this graph, settings, seed and number of clusters"""
+    return Path(cache_dir) / f"node2vec_{fingerprint(G, seed, params, n_clusters)}.csv"
 
 
 def load_cached(cache_dir, G, seed, params, n_clusters):
-    """(embeddings, node -> cluster) from the cache, or (None, None) if there is no usable file"""
+    """(embeddings, node -> cluster) from the CSV, or (None, None) if there is no usable file.
+    Only pandas and numpy: neither gensim nor scikit-learn is imported."""
+    import pandas as pd
+
     path = cache_file(cache_dir, G, seed, params, n_clusters)
     if not path.exists():
         return None, None
     try:
         t = time.perf_counter()
-        with np.load(path, allow_pickle=False) as data:
-            nodes = [tuple(n) for n in json.loads(str(data['nodes']))]
-            vectors, labels = data['vectors'], data['labels']
+        with open(path, encoding='utf-8') as f:
+            meta = json.loads(f.readline().lstrip('#').strip())
+            df = pd.read_csv(f, dtype={'kind': str, 'name': str}, keep_default_na=False)
+        nodes = [(k, int(n) if k == 'R' else n) for k, n in zip(df['kind'], df['name'])]
         if len(nodes) != G.number_of_nodes() or not all(n in G for n in nodes):
             return None, None
+        vectors = df[[c for c in df.columns if c.startswith('d')]].to_numpy(dtype=float)
         emb = {'nodes': nodes, 'index': {n: k for k, n in enumerate(nodes)}, 'vectors': vectors,
-               'params': N2V_DEFAULTS | params | {'seed': seed}, 'walk_s': 0.0, 'train_s': 0.0,
-               'cached': True, 'load_s': time.perf_counter() - t}
-        return emb, {n: int(c) for n, c in zip(nodes, labels)}
+               'params': meta['params'] | {'seed': meta['seed']}, 'walk_s': 0.0, 'train_s': 0.0,
+               'cached': True, 'load_s': time.perf_counter() - t, 'file': str(path)}
+        return emb, dict(zip(nodes, df['cluster'].astype(int)))
     except Exception:                  # damaged or old file: train again and overwrite it
         return None, None
 
 
 def save_cached(cache_dir, G, seed, params, n_clusters, emb, node_to_comm):
-    """Writes the embeddings and clusters (to a temporary file first, so a reader never sees half a file)"""
+    """Writes the vectors and clusters as CSV: one row per node (kind, name, cluster, d0..dN), full float
+    precision so a reload gives exactly the same results. The first line is a # comment with the settings.
+    Written to a temporary file first, so a reader never sees half a file."""
+    import pandas as pd
+
     path = cache_file(cache_dir, G, seed, params, n_clusters)
     path.parent.mkdir(parents=True, exist_ok=True)
+    df = pd.DataFrame(emb['vectors'], columns=[f'd{k}' for k in range(emb['vectors'].shape[1])])
+    df.insert(0, 'cluster', [node_to_comm[n] for n in emb['nodes']])
+    df.insert(0, 'name', [n[1] for n in emb['nodes']])
+    df.insert(0, 'kind', [n[0] for n in emb['nodes']])
+    meta = {'what': 'node2vec vectors of the recipe graph (database/embeddings.py)',
+            'fingerprint': path.stem.split('_', 1)[1], 'params': N2V_DEFAULTS | params, 'seed': seed,
+            'clusters': n_clusters, 'nodes': len(df), 'train_s': round(emb.get('train_s', 0.0), 2)}
     tmp = path.with_suffix(f'.{os.getpid()}.tmp')
-    with open(tmp, 'wb') as f:
-        np.savez_compressed(f, vectors=emb['vectors'], nodes=np.array(json.dumps(emb['nodes'])),
-                            labels=np.array([node_to_comm[n] for n in emb['nodes']]))
+    with open(tmp, 'w', encoding='utf-8', newline='') as f:
+        f.write('# ' + json.dumps(meta) + '\n')
+        df.to_csv(f, index=False, float_format='%.17g')
     os.replace(tmp, path)
     return path
 

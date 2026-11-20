@@ -32,6 +32,8 @@ Part 5  Quality: Personalized PageRank + Louvain (current) vs node2vec embedding
                             co-occurrence and popularity (substitutes)
 Part 6  Does the graph change what the app shows? The same pantries with the graph context off (Gemini scores only,
         no taste), substitutes only, and substitutes + taste, for PageRank and node2vec
+Part 7  (opt-in, slow) node2vec hyperparameters: which settings make the vectors more stable (same answer with
+        another training seed) and more accurate (the Part 5.1 taste test), and what each costs in training time
 
 Usage (from the project root):
     python benchmarks/time_complexity.py                  # parts 1-3, 5 and 6
@@ -41,6 +43,7 @@ Usage (from the project root):
 Results: benchmarks/results/*.csv and *.png (results/before_fix/ = run before the three fixes)
 """
 import argparse
+import contextlib
 import random
 import statistics
 import sys
@@ -59,6 +62,7 @@ import scipy.sparse as sp
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'database'))
 import recommend as R  # noqa: E402  (the project code, unchanged)
+R.PPR_ENABLED = True   # PageRank + Louvain is disabled in the app (node2vec replaced it); the benchmarks compare both
 
 DATA = ROOT / 'data'
 OUT = Path(__file__).resolve().parent / 'results'
@@ -500,7 +504,7 @@ def app_page(recipes, pantry, ctx):
 def part2(recipes, pantries):
     print(f"\n=== Part 2: context-aware substitutes, PageRank + Louvain ({len(pantries)} pantries) ===")
     t = time.perf_counter()
-    base = R.build_graph_context(recipes)                 # graph + Louvain + precompute_ppr (the app today)
+    base = R.build_graph_context(recipes, method='ppr')   # graph + Louvain + precompute_ppr (the previous method)
     build_s = time.perf_counter() - t
     timing = fresh(base)
     t = time.perf_counter()
@@ -851,7 +855,7 @@ def part5(recipes, pantries, seeds, trials):
 
     # ---- 5.1 taste on a masked graph ----
     masked, test = masked_split(recipes)
-    base_m = R.build_graph_context(masked)          # PPR + Louvain on the masked graph
+    base_m = R.build_graph_context(masked, method='ppr')   # PPR + Louvain on the masked graph
     n2v_m = {}
     for name in N2V_CONFIGS:
         for s in seeds:
@@ -901,7 +905,7 @@ def part5(recipes, pantries, seeds, trials):
                 'Taste: 5 liked recipes, find the masked recipes of the same area / category')
 
     # ---- full graph contexts for the rest ----
-    base = R.build_graph_context(recipes)
+    base = R.build_graph_context(recipes, method='ppr')
     G = base['graph']
     n2v_full = {}
     for name in N2V_CONFIGS:
@@ -1097,6 +1101,17 @@ def part5(recipes, pantries, seeds, trials):
 # Part 6: does the graph change what the app shows? (graph context on vs off)
 # ============================================================================================
 
+@contextlib.contextmanager
+def substitute_context(on=True):
+    """Parts 2 and 6 measure the graph part of the substitute score, which the app has switched off
+    (recommend.SUBSTITUTE_CONTEXT = False). This turns it on for their run only."""
+    old, R.SUBSTITUTE_CONTEXT = R.SUBSTITUTE_CONTEXT, on
+    try:
+        yield
+    finally:
+        R.SUBSTITUTE_CONTEXT = old
+
+
 def swap_names(row):
     """The substitutes a recipe row uses, without their scores: 'lard instead of butter (0.85)' -> ('lard', 'butter')"""
     return tuple(sorted(tuple(s.rsplit(' (', 1)[0].split(' instead of ')) for s in row['swaps']))
@@ -1104,7 +1119,7 @@ def swap_names(row):
 
 def part6(recipes, pantries):
     print(f"\n=== Part 6: does the graph change what the app shows? ({len(pantries)} pantries, 3 liked recipes each) ===")
-    base = R.build_graph_context(recipes)
+    base = R.build_graph_context(recipes, method='ppr')
     n2v = R.build_graph_context(recipes, method='node2vec')
     like_rng = random.Random(SEED)                          # the same liked recipes as Part 5.5
     ids = [r['recipe_id'] for r in recipes]
@@ -1154,6 +1169,77 @@ def part6(recipes, pantries):
     return df
 
 
+# ============================================================================================
+# Part 7: node2vec hyperparameters, stability vs accuracy vs training time
+# ============================================================================================
+
+N2V_GRID = {             # each one changes the old app setting (10 walks per node; the app now uses 160, the best here)
+    'current (10 walks, 5 epochs)': {'num_walks': 10},
+    '40 walks per node': {'num_walks': 40},
+    '20 epochs': {'num_walks': 10, 'epochs': 20},
+    'window 10': {'num_walks': 10, 'window': 10},
+    '128 dimensions': {'num_walks': 10, 'dimensions': 128},
+    '40 walks + 20 epochs': {'num_walks': 40, 'epochs': 20},
+    '80 walks per node': {'num_walks': 80},
+    '160 walks per node': {'num_walks': 160},
+}
+
+
+def top10_neighbours(emb, nodes):
+    """For every node in nodes, the set of its 10 nearest nodes in nodes (cosine)"""
+    V = emb['vectors'][[emb['index'][n] for n in nodes]]
+    S = V @ V.T
+    np.fill_diagonal(S, -np.inf)
+    return [set(row) for row in np.argpartition(-S, 10, axis=1)[:, :10]]
+
+
+def part7(recipes, seeds, trials, grid=None):
+    grid = grid or N2V_GRID
+    print(f"\n=== Part 7: node2vec hyperparameters ({len(grid)} settings x seeds {seeds}) ===")
+    by_id = {r['recipe_id']: r for r in recipes}
+    masked, test = masked_split(recipes)
+    base_m, base = R.build_graph_context(masked, method='ppr'), R.build_graph_context(recipes, method='ppr')
+    candidates = sorted(test)
+    cand_nodes = [('R', c) for c in candidates]
+    queries = [(label, value, liked) for label in ['area', 'category']
+               for value, liked in taste_queries(recipes, test, label, trials)]
+    recipe_nodes = [('R', r['recipe_id']) for r in recipes]
+    like_rng = random.Random(SEED)
+    like_sets = [like_rng.sample([r['recipe_id'] for r in recipes], 3) for _ in range(20)]
+    rows = []
+    for name, params in grid.items():
+        quality, tops, neigh, times = defaultdict(list), {}, {}, []
+        for s in seeds:
+            ctx = R.with_method(R.add_node2vec(dict(base_m), seed=s, **params), 'node2vec')
+            times.append(ctx['n2v']['train_s'])
+            for label, value, liked in queries:
+                raw = R.taste_raw(ctx, {('R', x): 1.0 for x in liked}, 'node2vec')
+                m = ranking_metrics([raw[n] for n in cand_nodes], [by_id[c][label] == value for c in candidates])
+                quality[label, 'NDCG@10'].append(m['NDCG@10'])
+                quality[label, 'AUC'].append(m['AUC'])
+            full = R.with_method(R.add_node2vec(dict(base), seed=s, **params), 'node2vec')
+            tops[s] = []
+            for liked in like_sets:
+                t = R.taste_scores(full, liked)
+                tops[s].append(set(sorted((i for i in t if i not in liked), key=lambda i: -t[i])[:10]))
+            neigh[s] = top10_neighbours(full['n2v'], recipe_nodes)
+        pairs = [(a, b) for k, a in enumerate(seeds) for b in seeds[k + 1:]]
+        rows.append({'setting': name,
+                     'taste top-10 kept': np.mean([len(x & y) / 10 for a, b in pairs for x, y in zip(tops[a], tops[b])]),
+                     'recipe neighbours kept': np.mean([len(x & y) / 10 for a, b in pairs
+                                                        for x, y in zip(neigh[a], neigh[b])]),
+                     'area NDCG@10': np.mean(quality['area', 'NDCG@10']), 'area AUC': np.mean(quality['area', 'AUC']),
+                     'category NDCG@10': np.mean(quality['category', 'NDCG@10']),
+                     'category AUC': np.mean(quality['category', 'AUC']),
+                     'train s': np.median(times)})
+        print(f"  {name}: done ({np.median(times):.1f} s per training)")
+    df = pd.DataFrame(rows).set_index('setting')
+    df.to_csv(OUT / 'part7_n2v_hyperparameters.csv')
+    print("  stability = share of the top 10 that stays the same with another training seed (1 = identical)")
+    print(df.round(3).to_string())
+    return df
+
+
 def kendall_tau(a, b):
     """Kendall tau between two rankings, over the items they share (nan if fewer than 2)"""
     from scipy.stats import kendalltau
@@ -1168,7 +1254,7 @@ def kendall_tau(a, b):
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('--parts', nargs='+', type=int, default=[1, 2, 3, 5, 6])
+    ap.add_argument('--parts', nargs='+', type=int, default=[1, 2, 3, 5, 6])   # 7 is opt-in (slow)
     ap.add_argument('--quick', action='store_true', help='few pantries and small sizes, to check it runs')
     ap.add_argument('--no-subs', action='store_true', help='Parts 1 and 3 with substitutes off')
     ap.add_argument('--neo4j', action='store_true', help='needed for part 4 (Aura instance must be running)')
@@ -1185,7 +1271,8 @@ if __name__ == '__main__':
     if 1 in args.parts:
         part1(recipes, pantries, use_subs, repeats=3 if args.quick else 10)
     if 2 in args.parts:
-        part2(recipes, pantries[:2] if args.quick else pantries[::2])
+        with substitute_context(on=True):
+            part2(recipes, pantries[:2] if args.quick else pantries[::2])
     if 3 in args.parts:
         sizes = [1_000, 3_000] if args.quick else [1_000, 3_000, 10_000, 30_000, 100_000]
         part3(recipes, sizes, n_pantries=3 if args.quick else 6, use_subs=use_subs, budget_s=5 if args.quick else 20)
@@ -1198,4 +1285,8 @@ if __name__ == '__main__':
         part5(recipes, pantries[:3] if args.quick else pantries[::2], seeds=[42] if args.quick else [42, 43, 44],
               trials=3 if args.quick else 10)
     if 6 in args.parts:
-        part6(recipes, pantries[:3] if args.quick else pantries[::2])
+        with substitute_context(on=True):
+            part6(recipes, pantries[:3] if args.quick else pantries[::2])
+    if 7 in args.parts:
+        part7(recipes, seeds=[42, 43] if args.quick else [42, 43, 44], trials=2 if args.quick else 10,
+              grid=dict(list(N2V_GRID.items())[:2]) if args.quick else None)
