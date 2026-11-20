@@ -17,7 +17,7 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
-from database.recommend import (GRAPH_METHOD, GRAPH_METHODS, N2V_CACHE_DIR, STRICTNESS, with_strictness, best_next_ingredients, build_graph_context,
+from database.recommend import (GRAPH_METHOD, N2V_CACHE_DIR, STRICTNESS, with_strictness, best_next_ingredients, build_graph_context,
                                 count_cookable, get_driver, list_ingredients, load_recipes,score_recipe,
                                 meal_plan, rank_recipes, recipe_details, shopping_list, taste_scores)
 
@@ -56,7 +56,7 @@ STATUS_TEXT = {"have": "#0a7a0a", "swap": "#9a6400", "missing": "#b52f2f"}   # d
 def connect():
     return get_driver()
 
-# NetworkX graph with Louvain and personalized page rank for caching
+# Recipe graph with node2vec embeddings, cached
 @st.cache_resource(show_spinner="Building the recipe graph (node2vec trains once, then loads from disk)...")
 def cached_graph_context( method=GRAPH_METHOD):
     return build_graph_context(cached_recipes(), method=method, cache_dir=N2V_CACHE_DIR)
@@ -375,14 +375,10 @@ with st.sidebar:
                                "A looser setting treats garnishes as optional.")
     use_subs = st.toggle("Allow substitutes", value=True, help="For example lard instead of butter")
     max_missing = st.slider("Allow up to this many missing ingredients", 0, 3, 2)
-    graph_method = st.selectbox("Graph method", GRAPH_METHODS, index=GRAPH_METHODS.index(GRAPH_METHOD),
-                                format_func={"ppr": "PageRank + Louvain", "node2vec": "node2vec"}.get,
-                                help="How taste and the substitute choice use the recipe graph. "
-                                     "node2vec trains embeddings the first time (a few seconds).")
 
     # Selects recipes and context required based on current strictness
     all_recipes = with_strictness(cached_recipes(), STRICTNESS[strictness])
-    sub_context =cached_graph_context(graph_method)
+    sub_context = cached_graph_context()
     types = sorted({r["macro_category"] for r in all_recipes if r["macro_category"]})
     chosen_types = st.multiselect("Recipe types", types, placeholder="All types")
 
