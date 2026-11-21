@@ -12,7 +12,7 @@ import pandas as pd
 
 # Obtains basic information from recommend 
 from recommend import (MIN_SUB_SCORE, STAPLES, STRICTNESS, best_next_ingredients, count_cookable,
-                       get_driver, load_recipes)
+                       get_driver, load_recipes, with_strictness)
 
 # Asssumes basic starting pantries
 DATA = Path(__file__).resolve().parent.parent / 'data'
@@ -46,7 +46,7 @@ def brute_cookable(required, pantry, use_subs):
 driver = get_driver()
 for label, min_importance in STRICTNESS.items():
     required = enriched[enriched['importance'] >= min_importance]
-    recipes = load_recipes(driver, min_importance)
+    recipes = with_strictness(load_recipes(driver), min_importance)
 
     for use_subs in [False, True]:
         for pantry in PANTRIES:

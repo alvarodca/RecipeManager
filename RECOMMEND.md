@@ -20,7 +20,7 @@ Pick your ingredients and get the recipes you can cook, the best ingredient to b
    NEO4J_USERNAME=neo4j
    NEO4J_PASSWORD=...
    ```
-2. `pip install neo4j pandas pyarrow streamlit python-dotenv networkx scipy gensim scikit-learn` (gensim and scikit-learn are only needed to train node2vec again, see *Graph method*)
+2. `pip install neo4j pandas pyarrow streamlit python-dotenv networkx scipy gensim scikit-learn` (gensim is only needed to train node2vec again, scikit-learn only for the benchmarks)
 3. Load the graph once: `python database/load_neo4j.py --reset`
 
 ## Run
@@ -49,7 +49,7 @@ python database/recommend.py egg flour milk
 
 It also returns the **match**: `sum(importance × cover) / sum(importance)`, where cover is 1 for have, the substitute's score for a swap and 0 otherwise. Missing the chicken costs more than missing the garnish.
 
-**Taste** (`taste_scores`). If you pick recipes you like, every recipe is compared to them with node2vec vectors of the recipe–ingredient–category–area graph (see *Graph method* below). Every recipe gets a taste from 0 to 1 by its position in that ranking.
+**Taste** (`taste_scores`). If you pick recipes you like, every recipe is compared to them with node2vec vectors of the recipe–ingredient–category–area graph (see *Taste: node2vec* below). Every recipe gets a taste from 0 to 1 by its position in that ranking.
 
 **Value of a recipe** (`recipe_value`). `min(1, ingredients / 5) × (1 + 2 × taste)`: 1 for a normal recipe, less for very small ones, up to 3 for recipes close to your likes.
 
@@ -101,7 +101,7 @@ The "recipes completed" count is exact. `check_recommend.py` tries buying every 
 
 ### 5-day meal plan (`meal_plan`)
 1. Only main dishes are candidates (Meat, Seafood, Plant-Based, Mains / Starches), with at most `max_missing` missing ingredients.
-2. Each day takes the dish with the best `match × (1 + 2 × taste) − 0.5 × similarity`, where similarity is measured against the closest dish already planned: half shared ingredients (Jaccard), half same category.
+2. Each day takes the dish with the best `match × (1 + 2 × taste) − 0.5 × similarity`, where similarity is measured against the closest dish already planned: Adamic-Adar on the recipe graph (shared ingredients, category and area, rare ones counting more), scaled so that a dish compared with itself scores 1.
 3. What you buy for one day is added to the pantry, so the next days prefer dishes that reuse the same shopping.
 4. The shopping for the week is everything missing across the 5 days.
 
@@ -109,28 +109,16 @@ On the page, each day gets a coloured band at the top of its card (`day_status`)
 
 This is greedy (maximal marginal relevance), not the best possible week. Quantities are not tracked, so an ingredient is never used up.
 
-### Graph method: node2vec
-The graph is used for **taste** only. Each recipe's closeness to the recipes you like comes from node2vec vectors of the recipe–ingredient–category–area graph (`database/embeddings.py`). The app has no method selector; `GRAPH_METHOD = 'node2vec'` in `database/recommend.py`. Cookable recipes, the best ingredient and the shopping list are exact set logic and do not use the graph.
+### Taste: node2vec
+The recipe graph links every recipe to its ingredients (weight = importance), its category (0.7) and its area (0.8). It is used for two things: the **taste** score and the variety of the meal plan (Adamic-Adar, above). Cookable recipes, the best ingredient and the shopping list are exact set logic and do not use it. Substitutes use the Gemini score only.
 
-| | node2vec (used) | PageRank + Louvain (`'ppr'`, disabled) |
-|---|---|---|
-| **Taste** (`taste_scores`) | Cosine between each recipe and the average vector of the liked recipes | PageRank that restarts at the liked recipes |
-| | Both: recipes are scored by their position in the ranking (best = 1), so the rest of the app reads taste the same way | |
-| **Substitutes** | Not used: Gemini score only (`SUBSTITUTE_CONTEXT = False`) | Not used |
-| **Similar recipes** (`similar_recipes`, not shown in the app yet) | Nearest recipe vectors | PageRank from the recipe |
-| **Meal-plan variety** (`meal_plan(..., variety=)`) | `'jaccard'` (default, used by the app): shared ingredients and same category; `'node2vec'`: cosine of the recipe vectors | |
+**How the taste score works** (`taste_scores`). Every node of the graph has a node2vec vector. The app averages the vectors of the recipes you like, takes the cosine between that average and every recipe, and scores each recipe by its position in that ranking (closest = 1), so taste is spread evenly from 0 to 1.
 
-**Why node2vec, and why not for substitutes.** In the benchmark's taste test (Part 5.1: hide the area and category of 25% of the recipes, like 5 recipes of one area or category, rank the hidden ones), node2vec beat PageRank on both area (AUC 0.815 vs 0.769) and category (0.826 vs 0.738); node2vec numbers are the 160-walk setting from Part 7, which uses the same hidden recipes and simulated users. For substitutes, the graph part of the score (PageRank or node2vec fit + same cluster, 20% of the final score) did not pick better swaps than the Gemini score alone (Parts 5.3 and 6), so substitutes use Gemini only.
+**How node2vec works here** (`database/embeddings.py`). Walks of 30 steps start 160 times from every node. Each step follows an edge with probability proportional to its weight, multiplied by 1/p for going back and 1/q for going forward. The graph is bipartite (recipes on one side, everything else on the other), so p and q only set back vs forward; q = 0.5 makes the walks go further. Skip-gram (gensim `Word2Vec`, 64 dimensions, window 5, 5 epochs) then gives nodes that appear near each other in the walks similar vectors. A fixed seed gives the same vectors every run. The settings are in `embeddings.SETTINGS`. We tried 10 to 160 walks per node: more walks made the vectors more stable from one training to another (77% of the taste top 10 stayed the same at 160 walks, against 42% at 10).
 
-**PageRank + Louvain is disabled, not deleted.** Its code (`recipe_ppr`, `precompute_ppr` and the `'ppr'` branches) stays in `database/recommend.py`, but `PPR_ENABLED = False` makes `method='ppr'` raise an error. The benchmarks set `PPR_ENABLED = True` to compare both methods. Louvain still runs when the graph is built, because its number of communities sets the number of node2vec k-means clusters.
+**Stored vectors, no training at start-up.** Training takes about a minute, so the vectors are stored in `data/node2vec_vectors.csv`: one row per node (`kind`, `name`, `d0`…`d63`), with the settings and a summary of the graph (nodes, edges, total weight) on the first line. The app reads the file in a few hundredths of a second and does not need gensim. If the recipes in Neo4j change, the summary no longer matches and the app would train on its first start; to avoid that, run `python database/recommend.py --train-node2vec` once and commit the new file.
 
-**How node2vec works here.** Walks of 30 steps start 160 times from every node. Each step follows an edge with probability proportional to its weight (importance, 0.7 for category, 0.8 for area), multiplied by 1/p for going back and 1/q for going forward. The graph is bipartite (recipes on one side, everything else on the other), so p and q only set back vs forward. q = 0.5 explores further. Skip-gram (gensim `Word2Vec`, 64 dimensions, window 5, 5 epochs) then gives nodes that appear near each other in the walks similar vectors. A fixed seed gives the same vectors every run. Defaults are in `embeddings.N2V_DEFAULTS`.
-
-**Why 160 walks per node** (benchmark Part 7, `benchmarks/results/part7_n2v_hyperparameters.csv`). node2vec is random, so a different seed gives different vectors. With 10 walks per node (the old default), only 42% of the taste top 10 stayed the same with another seed. More walks was the only setting that helped: 40 walks kept 63%, 80 kept 71% and 160 kept 77%, and area NDCG@10 rose from 0.46 to 0.51. More epochs, a wider window or 128 dimensions made the vectors no more stable and cost more training time. 160 walks takes about 4 minutes to train, which is fine because the app never trains.
-
-**Stored vectors, no training at start-up.** The vectors and k-means clusters are stored as CSV in `data/node2vec/` (committed): one row per node (`kind`, `name`, `cluster`, `d0`…`d63`), with the settings on the first line. The file name is a hash of the graph's edges and weights, the settings and the seed, so the app reads the file whose graph matches and does not need gensim or scikit-learn. If the recipes in Neo4j or `N2V_DEFAULTS` change, the hash changes and there is no matching file: run `python database/recommend.py --warm-cache` once and commit the new CSV (otherwise the app trains on its first start, about 4 minutes). The three strictness settings currently give the same graph, so one file covers them all.
-
-The comparison between the two methods is Part 5 of `benchmarks/time_complexity.py` (`python benchmarks/time_complexity.py --parts 2 5`). Results are in `benchmarks/results/part5_*` and `run_log_node2vec.txt`.
+**Why node2vec** (`benchmarks/`). `recommendation_quality.ipynb` hides the area and category of 25% of the recipes, simulates users who like 5 recipes of one area or category, and checks where each method ranks the hidden recipes of that area or category. node2vec had the best AUC for areas (0.83, against 0.77 for PageRank and 0.75 for TF-IDF) and for categories (0.79, against 0.71 and 0.74). `speed.ipynb` shows that all three answer in milliseconds (PageRank about 10 ms, the others under 1 ms), so speed does not decide between them.
 
 ## Looking at the data in Neo4j
 

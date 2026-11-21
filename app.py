@@ -17,7 +17,7 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
-from database.recommend import (GRAPH_METHOD, N2V_CACHE_DIR, STRICTNESS, with_strictness, best_next_ingredients, build_graph_context,
+from database.recommend import (STRICTNESS, with_strictness, best_next_ingredients, build_graph_context,
                                 count_cookable, get_driver, list_ingredients, load_recipes,score_recipe,
                                 meal_plan, rank_recipes, recipe_details, shopping_list, taste_scores)
 
@@ -56,10 +56,10 @@ STATUS_TEXT = {"have": "#0a7a0a", "swap": "#9a6400", "missing": "#b52f2f"}   # d
 def connect():
     return get_driver()
 
-# Recipe graph with node2vec embeddings, cached
-@st.cache_resource(show_spinner="Building the recipe graph (node2vec trains once, then loads from disk)...")
-def cached_graph_context( method=GRAPH_METHOD):
-    return build_graph_context(cached_recipes(), method=method, cache_dir=N2V_CACHE_DIR)
+# Recipe graph with its node2vec vectors (read from data/node2vec_vectors.csv), cached
+@st.cache_resource(show_spinner="Loading the recipe graph...")
+def cached_graph_context():
+    return build_graph_context(cached_recipes())
 
 # Obtains all recipes, ingredients and substitutes
 @st.cache_data
@@ -402,7 +402,7 @@ with st.sidebar:
 
     # Selects recipes and context required based on current strictness
     all_recipes = with_strictness(cached_recipes(), STRICTNESS[strictness])
-    sub_context = cached_graph_context()
+    graph_context = cached_graph_context()
     types = sorted({r["macro_category"] for r in all_recipes if r["macro_category"]})
     chosen_types = st.multiselect("Recipe types", types, placeholder="All types")
 
@@ -447,7 +447,7 @@ with st.sidebar:
     elif hidden:
         st.caption(f"{hidden} liked recipes are hidden by this setting.")
     id_by_str = {str(recipe_id): recipe_id for recipe_id in recipe_ids.values()}
-    taste = taste_scores(sub_context, [id_by_str[i] for i in st.session_state.liked_ids if i in id_by_str])
+    taste = taste_scores(graph_context, [id_by_str[i] for i in st.session_state.liked_ids if i in id_by_str])
 
 recipes = [r for r in all_recipes if not chosen_types or r["macro_category"] in chosen_types]
 
@@ -628,7 +628,7 @@ def liked():
     liked_ids = st.session_state.get("liked_ids", [])
     by_id = {str(recipe["recipe_id"]): recipe for recipe in all_recipes}
     rows = [
-        score_recipe(by_id[recipe_id], pantry, use_subs, sub_context, taste)
+        score_recipe(by_id[recipe_id], pantry, use_subs, taste)
         for recipe_id in liked_ids
         if recipe_id in by_id
     ]
@@ -771,10 +771,10 @@ page = st.navigation([
 cookable, ranked, best, steps, plan = 0, [], [], [], []
 if pantry:
     cookable = count_cookable(recipes, pantry, use_subs)
-    ranked = rank_recipes(recipes, pantry, use_subs, max_missing, sub_context=sub_context, taste=taste)
+    ranked = rank_recipes(recipes, pantry, use_subs, max_missing, taste=taste)
     if page.title in ("Shop Smarter", "How It Works"):
-        best = best_next_ingredients(recipes, pantry, use_subs, top_n=5, taste=taste, sub_context=sub_context)
-        steps = shopping_list(recipes, pantry, use_subs, k=3, taste=taste, sub_context=sub_context)
+        best = best_next_ingredients(recipes, pantry, use_subs, top_n=5, taste=taste)
+        steps = shopping_list(recipes, pantry, use_subs, k=3, taste=taste)
     if page.title == "Meal Plan":
-        plan = meal_plan(recipes, pantry, use_subs, max_missing, sub_context, taste)
+        plan = meal_plan(recipes, pantry, graph_context["graph"], use_subs, max_missing, taste)
 page.run()

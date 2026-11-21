@@ -31,7 +31,11 @@ Manual Checks -> Subsamples of our data with our marks and additional comments
 
 ## Benchmarks
 
-Compares our graph method to other methods to see if they are correct
+`recommendation_quality.ipynb`: Compares TF-IDF, PageRank and node2vec for the taste score (finding recipes close to the ones you like)
+
+`speed.ipynb`: How long each of the three methods takes, once at start-up and for every recommendation
+
+`methods.py`: The three methods, shared by both notebooks
 
 ## Database
 
