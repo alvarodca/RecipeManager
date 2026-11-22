@@ -1,4 +1,5 @@
-"""node2vec: a vector for every node of the recipe graph. The app uses them for taste.
+"""
+node2vec: a vector for every node of the recipe graph. The app uses them for taste.
 
 node2vec (Grover & Leskovec, 2016) works in two steps:
   1. Random walks over the graph. Each step follows an edge with a probability proportional to its weight,

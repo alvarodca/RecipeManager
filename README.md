@@ -6,12 +6,22 @@
 streamlit run app.py
 ```
 
-Then open http://localhost:8501
+It automatically opens it in the browser, if not, open http://localhost:8501
 
 
 ## Question/Objective
 
-I have x ingredients what can i make with them?
+I have x ingredients what can i make with them?.
+
+Our current project contains several features which provide the user with information about what they want to make and how they will do it.
+
+- What can I cook now?: Recipes ranked by how much of them you have
+- What should I buy next?: The one ingredient which unlocks the most recipes
+- What's on my list?: The best three items to buy
+- What do I eat this week?: A meal plan consisting on 5 different main dishes.
+
+Finally, our app displays a view of how the app works on the background and how the suggestions are made.
+
 
 ## Data
 
@@ -25,11 +35,15 @@ Data is obtained from the [MealDB API](https://www.themealdb.com/api.php).
 
 `manual_checking.ipynb`: Obtains a small subset for all of the different notebooks. To ensure that the LLM API calls are providing reasonable results
 
+`node2vec_vectors.csv`: Contains the embeddings from the node2vec algorithm.
+
 Datasets -> Contain the initial and preprocessed datasets
 Enrichment Batches -> Contains CSVs with the enriched data
 Manual Checks -> Subsamples of our data with our marks and additional comments
 
 ## Benchmarks
+
+Performs comparisons of different methods to see the potential advantage graph methods could have on our project.
 
 `recommendation_quality.ipynb`: Compares TF-IDF, PageRank and node2vec for the taste score (finding recipes close to the ones you like)
 
@@ -43,26 +57,17 @@ We use Neo4j to store our data.
 
 `load_neo4j.py` -> Uses our parquet files to conver to a property graph
 
-`neo4j_tutorial.ipnyb` -> Just a tutorial for reference on working with our dataset on Neo4j (could delete it)
-
 `recommend.py` -> Contains the actual functions. loading the recipes, ranking them, substitutions...
 
-`check_recommend.py` -> Ensures our recommend function was implemented correctly (could delete it)
+`embeddings.py` -> Applies node2vec algorithm to our current graph. Saves it in a CSV file so the algorithm is not re-run every time.
 
-`README.md` -> Graph Information
-
-Outside the database folder the `RECOMMEND.md` file contains additional information for this.
+`README.md` -> Neo4j Graph Information in detail
 
 ## Dashboard
 
 Build with streamlit
 
-
 `app.py` Uses functions from `recommend.py`, provides styling values, the code which makes the dashboard possible
-
-`streamlit_examples.ipynb`: Contains an explanation of how the streamlit and app works alltogether.
-
-Docs contains a word document with what is implemented and what we have.
 
 ## State-of-the-art comparison
 
@@ -71,4 +76,5 @@ Recipe1M / Recipe1M+ (Salvador et al.).
 "Flavor network and the principles of food pairing" (Ahn et al., 2011).
 A food computing survey (for example Min et al.).
 TheMealDB's own premium multi-ingredient filter.
+LLMs (Claude, Gemini, ChatGPT...)
 
